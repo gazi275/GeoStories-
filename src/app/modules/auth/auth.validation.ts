@@ -29,10 +29,23 @@ const verifyOtp = z.object({
         })
         .email({
             message: "Invalid email format!",
-        }).optional(),
+        }),
     otp: z.number({
         required_error: "OTP is required!",
     }),
+});
+
+const resetPassword = z.object({
+    email: z
+        .string({
+            required_error: "Email is required!",
+        })
+        .email({
+            message: "Invalid email format!",
+        }),
+    newPassword: z.string({
+        required_error: "New password is required!",
+    }).min(8, "Password must be at least 8 characters long"),
 });
 
 const changePassword = z.object({
@@ -41,4 +54,4 @@ const changePassword = z.object({
     }),
 });
 
-export const authValidation = { loginUser, forgotPassword, verifyOtp, changePassword };
+export const authValidation = { loginUser, forgotPassword, verifyOtp, changePassword, resetPassword };

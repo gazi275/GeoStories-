@@ -78,7 +78,7 @@ const resetPasswordController = catchAsync(async (req: Request, res: Response) =
   const body = req.body;
 
   const result = await authService.resetPassword(body);
-  sendResponse(res, {statusCode : StatusCodes.OK, success : true, message : "User login successfully", data : result});
+  sendResponse(res, {statusCode : StatusCodes.OK, success : true, message : "Password reset successfully", data : result});
 })
 
 export const authController = {

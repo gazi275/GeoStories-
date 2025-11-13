@@ -58,7 +58,7 @@ const logInFromDB = async (payload: {
     status: findUser.status,
     fcmToken: findUser.fcmToken,
   };
-  const token = jwtHelpers.generateToken(userInfo, { expiresIn: "24h" });
+  const token = jwtHelpers.generateToken(userInfo, { expiresIn: "30d" });
   return { accessToken: token, ...userInfo };
 };
 
@@ -79,6 +79,8 @@ const verifyOtp = async (payload: { email: string; otp: number }) => {
         name: true,
         email: true,
         role: true,
+        phoneNumber: true,
+        bio: true,
         status: true,
         isVerified: true,
         createdAt: true,
@@ -104,10 +106,36 @@ const forgetPassword = async (payload: { email: string }) => {
   return;
 };
 
-const resetOtpVerify = async (payload: { email: string; otp: number }) => {
-  const { accessToken } = await OTPVerify({ ...payload, time: "1h" });
 
-  return accessToken;
+const resetOtpVerify = async (payload: { email: string; otp: number }) => {
+  const verifiedOtp = await prisma.otp.findUnique({
+    where:{
+      email: payload.email,
+    },
+    select:{
+      otp:true,
+      expiry:true,  
+    }
+  });
+
+  if(!verifiedOtp){
+    throw new ApiError(StatusCodes.NOT_FOUND, "OTP not found");
+  }
+
+  if(new Date() > new Date(verifiedOtp.expiry as any)){
+    throw new ApiError(StatusCodes.BAD_REQUEST, "OTP expired");
+  }
+
+  if(String(verifiedOtp.otp) !== String(payload.otp)){
+    throw new ApiError(StatusCodes.CONFLICT, "Invalid OTP");
+  }
+
+  await prisma.otp.delete({
+    where:{
+      email: payload.email,
+    }
+  });
+  return { message: "OTP verified successfully" };
 };
 
 const resendOtp = async (payload: { email: string }) => {
@@ -137,6 +165,8 @@ const socialLogin = async (payload: {
       name: true,
       email: true,
       image: true,
+      phoneNumber: true,
+      bio: true,
       role: true,
       customerId: true,
       status: true,
@@ -161,6 +191,7 @@ const socialLogin = async (payload: {
         ...payload,
         password: "",
         status: "ACTIVE",
+        isVerified: true,
       },
       select: {
         id: true,
@@ -188,12 +219,11 @@ const socialLogin = async (payload: {
   }
 };
 
-const resetPassword = async (payload: { token: string; password: string }) => {
-  const { email } = jwtHelpers.tokenDecoder(payload.token) as JwtPayload;
-
+const resetPassword = async (payload: { email: string; password: string }) => {
+ 
   const findUser = await prisma.user.findUnique({
     where: {
-      email: email,
+      email: payload.email,
     },
   });
   if (!findUser) {
@@ -202,7 +232,7 @@ const resetPassword = async (payload: { token: string; password: string }) => {
   const hashedPassword = await hash(payload.password, 10);
   const result = await prisma.user.update({
     where: {
-      email: email,
+      email: payload.email,
     },
     data: {
       password: hashedPassword,
