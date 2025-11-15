@@ -249,7 +249,7 @@ A comprehensive Postman collection is available in the `postman/` directory with
 1. Open Postman
 2. Click **Import**
 3. Select files from `postman/` directory:
-   - `Cadence_Backend_API.postman_collection.json`
+   - `jayJulianpayne_Backend_API.postman_collection.json`
    - `Local.postman_environment.json`
    - `Production.postman_environment.json`
 

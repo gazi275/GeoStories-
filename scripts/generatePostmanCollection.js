@@ -1,5 +1,5 @@
 /**
- * Dynamic Postman Collection Generator for Cadence Backend
+ * Dynamic Postman Collection Generator for jayJulianpayne Backend
  * 
  * This script automatically scans your route files and generates a Postman collection.
  * No need to manually maintain route configurations!
@@ -705,8 +705,8 @@ function buildCollection() {
   const finalCollection = {
     info: {
       _postman_id: generateUUID(),
-      name: 'Cadence Backend API',
-      description: `🚀 **Auto-generated Postman Collection for Cadence Backend**
+      name: 'jayJulianpayne Backend API',
+      description: `🚀 **Auto-generated Postman Collection for jayJulianpayne Backend**
 
 ✨ This collection is **dynamically generated** by scanning route files in \`src/app/modules/\`.
 
@@ -819,7 +819,7 @@ function saveCollection() {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   }
 
-  const outputPath = path.join(OUTPUT_DIR, 'Cadence_Backend_API.postman_collection.json');
+  const outputPath = path.join(OUTPUT_DIR, 'jayJulianpayne_Backend_API.postman_collection.json');
   fs.writeFileSync(outputPath, JSON.stringify(finalCollection, null, 2));
 
   console.log('✅ Postman collection generated successfully!');

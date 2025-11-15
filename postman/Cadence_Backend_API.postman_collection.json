@@ -1,8 +1,8 @@
 {
   "info": {
-    "_postman_id": "a681f3cb-3542-4aaa-9edf-0d321c42bc30",
-    "name": "Cadence Backend API",
-    "description": "🚀 **Auto-generated Postman Collection for Cadence Backend**\n\n✨ This collection is **dynamically generated** by scanning route files in `src/app/modules/`.\n\n🔄 **Regenerate anytime** when you add new modules:\n```bash\nnpm run genPostman\n```\n\n📝 **Generated on:** 10/23/2025, 2:32:05 PM\n\n🔑 **Authentication:**\nMost endpoints require a Bearer token. Login or register first to get a token, which will be automatically saved to the environment.\n\n🌍 **Environments:**\n- Import `Local.postman_environment.json` for local development\n- Import `Production.postman_environment.json` for production testing\n\n## Features\n\n- ✅ Auto-detected routes from source code\n- ✅ Smart request body generation\n- ✅ Query parameter suggestions\n- ✅ Path variable placeholders\n- ✅ Auto-save tokens and IDs\n- ✅ Comprehensive test scripts\n- ✅ Role-based access info\n- ✅ Validation schema references\n\n## Modules (8)\n\n- **Auth** (7 routes)\n- **Health** (4 routes)\n- **Notifications** (4 routes)\n- **Payment** (4 routes)\n- **Search** (3 routes)\n- **Upload** (1 routes)\n- **User** (4 routes)\n- **Health & System** (4 routes)",
+    "_postman_id": "e1fe033c-005a-4cda-b6a9-c8e886f8be95",
+    "name": "jayJulianPayne Backend API",
+    "description": "🚀 **Auto-generated Postman Collection for jayJulianPayne Backend**\n\n✨ This collection is **dynamically generated** by scanning route files in `src/app/modules/`.\n\n🔄 **Regenerate anytime** when you add new modules:\n```bash\nnpm run genPostman\n```\n\n📝 **Generated on:** 11/15/2025, 10:21:55 AM\n\n🔑 **Authentication:**\nMost endpoints require a Bearer token. Login or register first to get a token, which will be automatically saved to the environment.\n\n🌍 **Environments:**\n- Import `Local.postman_environment.json` for local development\n- Import `Production.postman_environment.json` for production testing\n\n## Features\n\n- ✅ Auto-detected routes from source code\n- ✅ Smart request body generation\n- ✅ Query parameter suggestions\n- ✅ Path variable placeholders\n- ✅ Auto-save tokens and IDs\n- ✅ Comprehensive test scripts\n- ✅ Role-based access info\n- ✅ Validation schema references\n\n## Modules (8)\n\n- **Auth** (7 routes)\n- **Health** (4 routes)\n- **Notifications** (4 routes)\n- **Payment** (4 routes)\n- **Search** (3 routes)\n- **Upload** (1 routes)\n- **User** (7 routes)\n- **Health & System** (4 routes)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -2101,7 +2101,98 @@
                 }
               ]
             },
-            "description": "\n\n**Required Role:** USER\n\n**Validation Schema:** UserValidation.createValidation"
+            "description": "\n\n**Required Role:** ADMIN\n\n**Validation Schema:** UserValidation.changePasswordValidation"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Status code validation",
+                  "pm.test(\"Status code is 200 or 201\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "// Response time validation",
+                  "pm.test(\"Response time is less than 2000ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "// Response structure validation",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});",
+                  "",
+                  "// Auto-save token from login/register",
+                  "if (pm.response.code === 200 && (pm.request.url.path.includes(\"login\") || pm.request.url.path.includes(\"register\"))) {",
+                  "    try {",
+                  "        var jsonData = pm.response.json();",
+                  "        if (jsonData.data && jsonData.data.token) {",
+                  "            pm.environment.set(\"token\", jsonData.data.token);",
+                  "            console.log(\"✅ Token saved to environment!\");",
+                  "        }",
+                  "        if (jsonData.data && jsonData.data.user && jsonData.data.user.id) {",
+                  "            pm.environment.set(\"userId\", jsonData.data.user.id);",
+                  "            console.log(\"✅ User ID saved to environment!\");",
+                  "        }",
+                  "    } catch (e) {",
+                  "        console.error(\"Failed to save token:\", e);",
+                  "    }",
+                  "}",
+                  "",
+                  "// Auto-save resource ID from create operations",
+                  "if (pm.response.code === 201 && pm.response.json().data && pm.response.json().data.id) {",
+                  "    const resourceId = pm.response.json().data.id;",
+                  "    pm.environment.set(\"userId\", resourceId);",
+                  "    console.log(\"✅ user ID saved:\", resourceId);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/{{userId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}"
+              ],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "sample_id_here",
+                  "description": "ID of the id"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "\n\n**Required Role:** ADMIN\n\n**Validation Schema:** UserValidation.changePasswordValidation"
           },
           "event": [
             {
@@ -2185,7 +2276,6 @@
                 }
               ]
             },
-            "description": "\n\n**Required Role:** USER\n\n**Validation Schema:** UserValidation.createValidation",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"// Note\": \"Add your request data here based on API requirements\"\n}",
@@ -2194,7 +2284,8 @@
                   "language": "json"
                 }
               }
-            }
+            },
+            "description": "\n\n**Validation Schema:** UserValidation.changePasswordValidation"
           },
           "event": [
             {
@@ -2247,9 +2338,9 @@
           ]
         },
         {
-          "name": "Put Change Password",
+          "name": "Patch Change Password",
           "request": {
-            "method": "PUT",
+            "method": "PATCH",
             "header": [
               {
                 "key": "Content-Type",
@@ -2278,7 +2369,7 @@
                 }
               ]
             },
-            "description": "\n\n**Required Role:** USER\n\n**Validation Schema:** UserValidation.createValidation",
+            "description": "\n\n**Required Role:** ADMI\n\n**Validation Schema:** UserValidation.changePasswordValidation",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"oldPassword\": \"OldPass123!\",\n  \"newPassword\": \"NewPass123!\"\n}",
@@ -2340,9 +2431,9 @@
           ]
         },
         {
-          "name": "Put Me",
+          "name": "Patch Me",
           "request": {
-            "method": "PUT",
+            "method": "PATCH",
             "header": [
               {
                 "key": "Content-Type",
@@ -2371,7 +2462,7 @@
                 }
               ]
             },
-            "description": "\n\n**Required Role:** USER\n\n**Validation Schema:** UserValidation.createValidation",
+            "description": "\n\n**Required Role:** ADMIN\n\n**Validation Schema:** UserValidation.changePasswordValidation",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"// Note\": \"Add your request data here based on API requirements\"\n}",
@@ -2431,9 +2522,183 @@
               }
             }
           ]
+        },
+        {
+          "name": "Delete Delete Me",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/usersdelete-me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "usersdelete-me"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "\n\n**Required Role:** ADMIN\n\n**Validation Schema:** UserValidation.changePasswordValidation"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Status code validation",
+                  "pm.test(\"Status code is 200 or 201\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "// Response time validation",
+                  "pm.test(\"Response time is less than 2000ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "// Response structure validation",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});",
+                  "",
+                  "// Auto-save token from login/register",
+                  "if (pm.response.code === 200 && (pm.request.url.path.includes(\"login\") || pm.request.url.path.includes(\"register\"))) {",
+                  "    try {",
+                  "        var jsonData = pm.response.json();",
+                  "        if (jsonData.data && jsonData.data.token) {",
+                  "            pm.environment.set(\"token\", jsonData.data.token);",
+                  "            console.log(\"✅ Token saved to environment!\");",
+                  "        }",
+                  "        if (jsonData.data && jsonData.data.user && jsonData.data.user.id) {",
+                  "            pm.environment.set(\"userId\", jsonData.data.user.id);",
+                  "            console.log(\"✅ User ID saved to environment!\");",
+                  "        }",
+                  "    } catch (e) {",
+                  "        console.error(\"Failed to save token:\", e);",
+                  "    }",
+                  "}",
+                  "",
+                  "// Auto-save resource ID from create operations",
+                  "if (pm.response.code === 201 && pm.response.json().data && pm.response.json().data.id) {",
+                  "    const resourceId = pm.response.json().data.id;",
+                  "    pm.environment.set(\"userId\", resourceId);",
+                  "    console.log(\"✅ user ID saved:\", resourceId);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete By ID",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/users/{{userId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                "{{userId}}"
+              ],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "sample_id_here",
+                  "description": "ID of the id"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "\n\n**Required Role:** ADMIN\n\n**Validation Schema:** UserValidation.changePasswordValidation"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Status code validation",
+                  "pm.test(\"Status code is 200 or 201\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "});",
+                  "",
+                  "// Response time validation",
+                  "pm.test(\"Response time is less than 2000ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "// Response structure validation",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"success\");",
+                  "});",
+                  "",
+                  "// Auto-save token from login/register",
+                  "if (pm.response.code === 200 && (pm.request.url.path.includes(\"login\") || pm.request.url.path.includes(\"register\"))) {",
+                  "    try {",
+                  "        var jsonData = pm.response.json();",
+                  "        if (jsonData.data && jsonData.data.token) {",
+                  "            pm.environment.set(\"token\", jsonData.data.token);",
+                  "            console.log(\"✅ Token saved to environment!\");",
+                  "        }",
+                  "        if (jsonData.data && jsonData.data.user && jsonData.data.user.id) {",
+                  "            pm.environment.set(\"userId\", jsonData.data.user.id);",
+                  "            console.log(\"✅ User ID saved to environment!\");",
+                  "        }",
+                  "    } catch (e) {",
+                  "        console.error(\"Failed to save token:\", e);",
+                  "    }",
+                  "}",
+                  "",
+                  "// Auto-save resource ID from create operations",
+                  "if (pm.response.code === 201 && pm.response.json().data && pm.response.json().data.id) {",
+                  "    const resourceId = pm.response.json().data.id;",
+                  "    pm.environment.set(\"userId\", resourceId);",
+                  "    console.log(\"✅ user ID saved:\", resourceId);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
         }
       ],
-      "description": "User API endpoints\n\nBase Path: /api/users\nTotal Routes: 4",
+      "description": "User API endpoints\n\nBase Path: /api/users\nTotal Routes: 7",
       "variable": [
         {
           "key": "_postman_color",

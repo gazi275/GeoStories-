@@ -141,7 +141,7 @@ async function handleBookingCreated(data: {
                             </div>
 
                             <p>We'll send you a reminder before your appointment.</p>
-                            <a href="https://cadence.com/bookings/${booking.id}" class="button">View Booking</a>
+                            <a href="https://jayJulianpayne.com/bookings/${booking.id}" class="button">View Booking</a>
                         </div>
                     </div>
                 </body>

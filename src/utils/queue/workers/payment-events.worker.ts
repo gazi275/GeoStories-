@@ -149,7 +149,7 @@ async function handlePaymentCompleted(data: {
                             <p>If you have any questions, feel free to contact our support team.</p>
                         </div>
                         <div class="footer">
-                            <p>© ${new Date().getFullYear()} Cadence. All rights reserved.</p>
+                            <p>© ${new Date().getFullYear()} jayJulianpayne. All rights reserved.</p>
                             <p>This is an automated receipt. Please do not reply to this email.</p>
                         </div>
                     </div>
@@ -261,12 +261,12 @@ async function handlePaymentFailed(data: {
                                 <li>✅ Try a different payment method</li>
                             </ul>
 
-                            <a href="https://cadence.com/payment/retry" class="button">Retry Payment</a>
+                            <a href="https://jayJulianpayne.com/payment/retry" class="button">Retry Payment</a>
 
                             <p>If you continue to experience issues, please contact our support team for assistance.</p>
                         </div>
                         <div class="footer">
-                            <p>© ${new Date().getFullYear()} Cadence. All rights reserved.</p>
+                            <p>© ${new Date().getFullYear()} jayJulianpayne. All rights reserved.</p>
                         </div>
                     </div>
                 </body>

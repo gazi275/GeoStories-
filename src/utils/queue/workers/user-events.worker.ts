@@ -68,7 +68,7 @@ async function handleUserCreated(data: {
     // Send welcome email
     await addEmailJob({
         to: data.email,
-        subject: "Welcome to Cadence Platform! 🎉",
+        subject: "Welcome to jayJulianpayne Platform! 🎉",
         html: `
             <!DOCTYPE html>
             <html>
@@ -88,7 +88,7 @@ async function handleUserCreated(data: {
                         <h1>Welcome ${data.name || "User"}! 🎉</h1>
                     </div>
                     <div class="content">
-                        <h2>Thank you for joining Cadence!</h2>
+                        <h2>Thank you for joining jayJulianpayne!</h2>
                         <p>We're excited to have you on board. Here's what you can do next:</p>
                         <ul>
                             <li>✅ Complete your profile</li>
@@ -97,10 +97,10 @@ async function handleUserCreated(data: {
                             <li>📅 Book your first appointment</li>
                         </ul>
                         <p>If you have any questions, our support team is here to help!</p>
-                        <a href="https://cadence.com/dashboard" class="button">Get Started</a>
+                        <a href="https://jayJulianpayne.com/dashboard" class="button">Get Started</a>
                     </div>
                     <div class="footer">
-                        <p>© ${new Date().getFullYear()} Cadence. All rights reserved.</p>
+                        <p>© ${new Date().getFullYear()} jayJulianpayne. All rights reserved.</p>
                     </div>
                 </div>
             </body>
@@ -111,7 +111,7 @@ async function handleUserCreated(data: {
     // Send welcome notification
     await addNotificationJob({
         userId: data.userId,
-        title: "Welcome to Cadence! 🎉",
+        title: "Welcome to jayJulianpayne! 🎉",
         body: "Thanks for joining us. Let's get started!",
         data: {
             type: "welcome",
@@ -179,7 +179,7 @@ async function handleUserDeleted(data: { userId: string; email: string }) {
                         <p>We hope to see you again in the future!</p>
                     </div>
                     <div class="footer">
-                        <p>© ${new Date().getFullYear()} Cadence. All rights reserved.</p>
+                        <p>© ${new Date().getFullYear()} jayJulianpayne. All rights reserved.</p>
                     </div>
                 </div>
             </body>

@@ -1,6 +1,6 @@
-# Postman Collection for Cadence Backend API
+# Postman Collection for jayJulianpayne Backend API
 
-🚀 **Auto-generated** Postman collection for testing the Cadence Backend API.
+🚀 **Auto-generated** Postman collection for testing the jayJulianpayne Backend API.
 
 This collection is **dynamically generated** by scanning route files - no manual maintenance required!
 
@@ -26,7 +26,7 @@ This command:
 
 ## 📦 Files
 
-- `Cadence_Backend_API.postman_collection.json` - Main API collection
+- `jayJulianpayne_Backend_API.postman_collection.json` - Main API collection
 - `Local.postman_environment.json` - Local development environment
 - `Production.postman_environment.json` - Production environment
 
@@ -42,13 +42,13 @@ This command:
 ### Select Environment
 
 1. Click the environment dropdown (top right)
-2. Select **Cadence Backend - Local** for development
-3. Select **Cadence Backend - Production** for production testing
+2. Select **jayJulianpayne Backend - Local** for development
+3. Select **jayJulianpayne Backend - Production** for production testing
 
 ## 📋 Collection Structure
 
 ```
-Cadence Backend API
+jayJulianpayne Backend API
 ├── Auth (7 requests)
 │   ├── Register
 │   ├── Login
@@ -169,10 +169,10 @@ pm.test('Status code is successful', function () {
 
 ### Run Collection Tests
 
-1. Click **Collections** → **Cadence Backend API**
+1. Click **Collections** → **jayJulianpayne Backend API**
 2. Click **Run** button
 3. Select requests to test
-4. Click **Run Cadence Backend API**
+4. Click **Run jayJulianpayne Backend API**
 
 ## 📊 Collection Features
 

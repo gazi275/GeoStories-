@@ -2,7 +2,7 @@
 
 ## 🎯 Overview
 
-The Cadence backend now includes **automatic Postman collection generation** that scans your route files and creates a complete API documentation without any manual configuration!
+The jayJulianpayne backend now includes **automatic Postman collection generation** that scans your route files and creates a complete API documentation without any manual configuration!
 
 ## ✨ Key Features
 
@@ -53,7 +53,7 @@ npm run genPostman
    - Total routes: 31
 
 ✅ Postman collection generated successfully!
-   📁 Output: postman/Cadence_Backend_API.postman_collection.json
+   📁 Output: postman/jayJulianpayne_Backend_API.postman_collection.json
    📊 Total folders: 8
    📊 Total requests: 31
 ```
@@ -62,7 +62,7 @@ npm run genPostman
 
 1. Open Postman Desktop/Web
 2. Click **Import** button
-3. Select `postman/Cadence_Backend_API.postman_collection.json`
+3. Select `postman/jayJulianpayne_Backend_API.postman_collection.json`
 4. Import environment files:
    - `postman/Local.postman_environment.json`
    - `postman/Production.postman_environment.json`
