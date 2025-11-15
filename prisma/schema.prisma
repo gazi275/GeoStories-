@@ -40,11 +40,6 @@ model User {
  
   SubscriptionUser SubscriptionUser?
   // chat relations
-  chatsSent        Chat[]            @relation("SenderRelation")
-  chatsReceived    Chat[]            @relation("ReceiverRelation")
-  roomsSent        Room[]            @relation("SenderRelation")
-  roomsReceived    Room[]            @relation("ReceiverRelation")
-
   @@index([role])
   @@index([status])
   @@index([createdAt])
@@ -240,35 +235,6 @@ enum Role {
   SUPER_ADMIN
 }
 
-model Chat {
-  id         String   @id @default(auto()) @map("_id") @db.ObjectId
-  senderId   String   @db.ObjectId
-  receiverId String   @db.ObjectId
-  message    String
-  roomId     String   @db.ObjectId
-  images     String[]
-  isRead     Boolean  @default(false)
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-  sender     User     @relation("SenderRelation", fields: [senderId], references: [id])
-  receiver   User     @relation("ReceiverRelation", fields: [receiverId], references: [id])
-  room       Room     @relation(fields: [roomId], references: [id])
-
-  @@map("chats")
-}
-
-model Room {
-  id         String   @id @default(auto()) @map("_id") @db.ObjectId
-  senderId   String   @db.ObjectId
-  receiverId String   @db.ObjectId
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
-  sender     User     @relation("SenderRelation", fields: [senderId], references: [id])
-  receiver   User     @relation("ReceiverRelation", fields: [receiverId], references: [id])
-  chat       Chat[]
-
-  @@map("rooms")
-}
 
 enum OrderStatus {
   PENDING
