@@ -49,6 +49,11 @@ model User {
   @@index([status])
   @@index([createdAt])
   @@index([isVerified])
+  stories Story[]
+  comments Comment[]
+  replies Reply[]
+  reactions Reaction[]
+  storyReports StoryReport[]
 }
 
 model Otp {
@@ -63,10 +68,92 @@ model Otp {
   @@map("otps")
 }
 
+model Story{
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String   @db.ObjectId
+  title      String
+  description String
+  image      String?
+  longitude  Float?
+  latitude   Float?
+  imageLink  String?
+  tags       String[]
+  source     String?
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id])
 
+  @@map("stories")
+  comments Comment[]
+  reactions Reaction[]
+  storyReports StoryReport[]
+}
 
+model Comment {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  storyId    String   @db.ObjectId
+  userId     String   @db.ObjectId
+  content    String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  story      Story    @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@map("comments")
+  replies Reply[]
+}
 
+model Reply {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  commentId  String   @db.ObjectId
+  replyToId  String?  @db.ObjectId
+  userId     String   @db.ObjectId
+  content    String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  comment    Comment  @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("replies")
+  reactions Reaction[]
+}
+
+model Reaction {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  replyId    String?   @db.ObjectId
+  storyId    String?   @db.ObjectId
+  userId     String   @db.ObjectId
+  type       ReactionType
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  reply      Reply?    @relation(fields: [replyId], references: [id], onDelete: Cascade)
+  story      Story?    @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("reactions")
+}
+
+enum ReactionType {
+  LIKE_VERY_LOW
+  LIKE_LOW
+  LIKE_MEDIUM
+  LIKE_HIGH
+  LIKE_VERY_HIGH
+}
+
+model StoryReport {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  storyId    String   @db.ObjectId
+  userId     String   @db.ObjectId
+  reason     String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  story      Story    @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("storyReports")
+}
 
 
 model Subscription {
