@@ -54,6 +54,9 @@ model User {
   replies Reply[]
   reactions Reaction[]
   storyReports StoryReport[]
+  reviewToStories ReviewToStory[]
+  followers followers[] @relation("followerDetails")
+  following followers[] @relation("followeeDetails")
 }
 
 model Otp {
@@ -88,6 +91,7 @@ model Story{
   comments Comment[]
   reactions Reaction[]
   storyReports StoryReport[]
+  reviewToStories ReviewToStory[]
 }
 
 model Comment {
@@ -154,6 +158,35 @@ model StoryReport {
 
   @@map("storyReports")
 }
+
+model ReviewToStory {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  storyId    String   @db.ObjectId
+  userId     String   @db.ObjectId
+  rating     Int
+  comment    String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  story      Story    @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("reviewToStories")
+}
+
+model followers {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  followerId String   @db.ObjectId
+  followeeId String   @db.ObjectId
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  follower   User     @relation("followerDetails", fields: [followerId], references: [id], onDelete: Cascade)
+  followee   User     @relation("followeeDetails", fields: [followeeId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followeeId])
+  @@map("followers")
+}
+
+
 
 
 

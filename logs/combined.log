@@ -1,0 +1,22 @@
+2025-11-15 10:37:04 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-15 10:37:04 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-15 10:37:04 [[32minfo[39m]: ✅ User events worker started
+2025-11-15 10:37:07 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-15 10:37:09 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-15 10:37:09 [[32minfo[39m]:    ✅ Email worker
+2025-11-15 10:37:09 [[32minfo[39m]:    ✅ Notification worker
+2025-11-15 10:37:09 [[32minfo[39m]:    ✅ User events worker
+2025-11-15 10:37:09 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-15 10:37:09 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-15 10:37:09 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-15 10:37:09 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-15 10:37:09 [[32minfo[39m]: 📝 Environment: development
+2025-11-15 10:37:09 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-15 10:37:09 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-15 10:37:30 [[32minfo[39m]: ::1 - - [15/Nov/2025:04:37:30 +0000] "GET /health HTTP/1.1" 200 133 "-" "PostmanRuntime/7.50.0"
+2025-11-15 10:37:40 [[32minfo[39m]: ::1 - - [15/Nov/2025:04:37:40 +0000] "GET /health/db HTTP/1.1" 404 120 "-" "PostmanRuntime/7.50.0"
+2025-11-15 10:37:42 [[32minfo[39m]: ::1 - - [15/Nov/2025:04:37:42 +0000] "GET /health/db HTTP/1.1" 404 120 "-" "PostmanRuntime/7.50.0"
+2025-11-15 10:39:50 [[32minfo[39m]: ::1 - - [15/Nov/2025:04:39:50 +0000] "GET /health/redis HTTP/1.1" 404 123 "-" "PostmanRuntime/7.50.0"
+2025-11-15 10:39:55 [[32minfo[39m]: ::1 - - [15/Nov/2025:04:39:55 +0000] "GET /health/queues HTTP/1.1" 404 124 "-" "PostmanRuntime/7.50.0"
+2025-11-15 11:23:21 [[32minfo[39m]: 
+🛑 SIGINT received. Starting graceful shutdown...
