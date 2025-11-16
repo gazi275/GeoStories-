@@ -6,6 +6,10 @@ import { SearchRoutes } from "../modules/search/search.routes"
 import { UploadRoutes } from "../modules/upload/upload.route"
 import { userRoutes } from "../modules/user/user.routes"
 import { webhookRouter } from "../modules/webhook/webhook.Routes"
+import { FollowerRoutes } from "../modules/follower/follower.route"
+import { StoryRoutes } from "../modules/Story/story.routes"
+import { CommentRoutes } from "../modules/Comment/comment.route"
+import { ReactionRoutes } from "../modules/reaction/reaction.route"
 
 const router = Router()
 const routes = [
@@ -36,6 +40,22 @@ const routes = [
     {
         path: "/search",
         component: SearchRoutes
+    },
+    {
+        path: "/followers",
+        component: FollowerRoutes
+    },
+    {
+        path: "/stories",
+        component: StoryRoutes
+    },
+    {
+        path: "/comments",
+        component: CommentRoutes
+    },
+    {
+        path: "/reactions",
+        component: ReactionRoutes
     },
 ]
 

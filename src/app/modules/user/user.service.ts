@@ -130,7 +130,31 @@ const getMyProfile = async (id: string) => {
     },
   });
 
-  return result;
+  if (!result) {
+    throw new ApiError(StatusCodes.NOT_FOUND, "User not found");
+  }
+
+  // Get user stats
+  const [totalStories, totalFollowers, totalFollowing, totalLikes] = await Promise.all([
+    prisma.story.count({ where: { userId: id, isActive: true } }),
+    prisma.followers.count({ where: { followeeId: id } }),
+    prisma.followers.count({ where: { followerId: id } }),
+    prisma.reaction.count({ 
+      where: { 
+        story: { userId: id } 
+      } 
+    }),
+  ]);
+
+  return {
+    ...result,
+    stats: {
+      totalStories,
+      totalFollowers,
+      totalFollowing,
+      totalLikes,
+    },
+  };
 };
 
 const getUserById = async (id: string) => {
@@ -150,7 +174,32 @@ const getUserById = async (id: string) => {
       updatedAt: true,
     },
   });
-  return result;
+
+  if (!result) {
+    throw new ApiError(StatusCodes.NOT_FOUND, "User not found");
+  }
+
+  // Get user stats
+  const [totalStories, totalFollowers, totalFollowing, totalLikes] = await Promise.all([
+    prisma.story.count({ where: { userId: id, isActive: true } }),
+    prisma.followers.count({ where: { followeeId: id } }),
+    prisma.followers.count({ where: { followerId: id } }),
+    prisma.reaction.count({ 
+      where: { 
+        story: { userId: id } 
+      } 
+    }),
+  ]);
+
+  return {
+    ...result,
+    stats: {
+      totalStories,
+      totalFollowers,
+      totalFollowing,
+      totalLikes,
+    },
+  };
 };
 
 const deleteUserFromDB = async (id: string) => {

@@ -52,6 +52,9 @@ model User {
   reviewToStories ReviewToStory[]
   followers followers[] @relation("followerDetails")
   following followers[] @relation("followeeDetails")
+  savedStories SavedStory[]
+  commentReactions CommentReaction[]
+  approvedStories Story[] @relation("approvedByUser")
 }
 
 model Otp {
@@ -68,7 +71,7 @@ model Otp {
 
 model Story{
   id         String   @id @default(auto()) @map("_id") @db.ObjectId
-  userId     String   @db.ObjectId
+  userId     String?  @db.ObjectId
   title      String
   description String
   image      String?
@@ -78,15 +81,27 @@ model Story{
   tags       String[]
   source     String?
   isActive   Boolean  @default(true)
+  isAnonymous Boolean @default(false)
+  isApproved Boolean  @default(false)
+  approvedBy String?  @db.ObjectId
+  approvedAt DateTime?
+  rejectedAt DateTime?
+  placeName  String?
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
-  user       User     @relation(fields: [userId], references: [id])
+  user       User?    @relation(fields: [userId], references: [id])
+  approvedByUser User? @relation("approvedByUser", fields: [approvedBy], references: [id])
 
   @@map("stories")
+  @@index([latitude, longitude])
+  @@index([isApproved])
+  @@index([isActive])
+  @@index([createdAt])
   comments Comment[]
   reactions Reaction[]
   storyReports StoryReport[]
   reviewToStories ReviewToStory[]
+  savedBy SavedStory[]
 }
 
 model Comment {
@@ -101,6 +116,7 @@ model Comment {
 
   @@map("comments")
   replies Reply[]
+  commentReactions CommentReaction[]
 }
 
 model Reply {
@@ -116,6 +132,7 @@ model Reply {
 
   @@map("replies")
   reactions Reaction[]
+  commentReactions CommentReaction[]
 }
 
 model Reaction {
@@ -181,6 +198,35 @@ model followers {
   @@unique([followerId, followeeId])
   @@map("followers")
 }
+
+model SavedStory {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String   @db.ObjectId
+  storyId    String   @db.ObjectId
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  story      Story    @relation(fields: [storyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, storyId])
+  @@map("savedStories")
+}
+
+model CommentReaction {
+  id         String       @id @default(auto()) @map("_id") @db.ObjectId
+  commentId  String?      @db.ObjectId
+  replyId    String?      @db.ObjectId
+  userId     String       @db.ObjectId
+  type       ReactionType
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+  comment    Comment?     @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  reply      Reply?       @relation(fields: [replyId], references: [id], onDelete: Cascade)
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("commentReactions")
+}
+
 model Subscription {
   id               String            @id @default(auto()) @map("_id") @db.ObjectId
   name             String
