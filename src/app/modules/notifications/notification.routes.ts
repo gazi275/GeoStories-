@@ -22,10 +22,13 @@ router.post(
 );
 
 router.get('/', auth(), notificationController.getNotifications);
+router.get('/unread-count', auth(), notificationController.getUnreadCount);
 router.get(
   '/:notificationId',
   auth(),
   notificationController.getSingleNotificationById,
 );
+router.patch('/:id/read', auth(), notificationController.markAsRead);
+router.patch('/read-all', auth(), notificationController.markAllAsRead);
 
 export const NotificationsRouters = router;

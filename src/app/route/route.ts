@@ -7,9 +7,10 @@ import { UploadRoutes } from "../modules/upload/upload.route"
 import { userRoutes } from "../modules/user/user.routes"
 import { webhookRouter } from "../modules/webhook/webhook.Routes"
 import { FollowerRoutes } from "../modules/follower/follower.route"
-import { StoryRoutes } from "../modules/Story/story.routes"
 import { CommentRoutes } from "../modules/Comment/comment.route"
 import { ReactionRoutes } from "../modules/reaction/reaction.route"
+import { StoryReportRoutes } from "../modules/StoryReport/storyReport.route"
+import { StoryRoutes } from "../modules/Story/story.routes"
 
 const router = Router()
 const routes = [
@@ -48,6 +49,10 @@ const routes = [
     {
         path: "/stories",
         component: StoryRoutes
+    },
+    {
+        path: "/story-reports",
+        component: StoryReportRoutes
     },
     {
         path: "/comments",

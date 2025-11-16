@@ -1,186 +1,49 @@
-import { Story } from "@prisma/client";import { Story } from "@prisma/client";
-
-import { prisma } from "../../../utils/prisma";import { prisma } from "../../../utils/prisma";
-
-import ApiError from "../../error/ApiErrors";import ApiError from "../../error/ApiErrors"
-
-import { 
-
-  calculateDistanceInMiles, const createStory = async (payload: Story) => {
-
-  formatDistanceInMiles,   const story = await prisma.story.create({
-
-  getCoordinatesFromPlace,     data: payload,
-
-  isWithinRadius   });
-
-} from "../../helper/geolocation";  return story;
-
-import { timeAgo } from "../../helper/timeFormatter";};
-
+﻿import { Story } from "@prisma/client";
+import { prisma } from "../../../utils/prisma";
+import ApiError from "../../error/ApiErrors";
+import {
+  calculateDistanceInMiles,
+  formatDistanceInMiles,
+  getCoordinatesFromPlace,
+  isWithinRadius,
+} from "../../helper/geolocation";
+import { timeAgo } from "../../helper/timeFormatter";
 import { FollowerServices } from "../follower/follower.service";
 
-const getAllStorys = async (query: any) => {
-
-const createStory = async (payload: any, userId?: string) => {  const { page = 1, limit = 10 } = query;
-
-  const storyData: any = {
-
-    title: payload.title,  const skip = (Number(page) - 1) * Number(limit);
-
-    description: payload.description,  const take = Number(limit);
-
-    image: payload.image,
-
-    latitude: payload.latitude,  const whereConditions: any = {};
-
-    longitude: payload.longitude,
-
-    imageLink: payload.imageLink,  const totalCount = await prisma.story.count({
-
-    tags: payload.tags || [],    where: whereConditions,
-
-    source: payload.source,  });
-
-    placeName: payload.placeName,
-
-    isAnonymous: payload.isAnonymous || false,  const storys = await prisma.story.findMany({
-
-  };    where: whereConditions,
-
-    skip,
-
-  // If not anonymous, require userId    take,
-
-  if (!payload.isAnonymous && !userId) {  });
-
-    throw new ApiError(400, "User ID is required for non-anonymous stories");
-
-  }  return {
-
-    meta: {
-
-  if (!payload.isAnonymous) {      page: Number(page),
-
-    storyData.userId = userId;      limit: Number(limit),
-
-  }      totalCount,
-
-      totalPages: Math.ceil(totalCount / Number(limit)),
-
-  const story = await prisma.story.create({    },
-
-    data: storyData,    data: storys,
-
-    include: {  };
-
-      user: {};
-
-        select: {
-
-          id: true,const getSingleStory = async (id: string) => {
-
-          name: true,  const story = await prisma.story.findUnique({
-
-          email: true,    where: {
-
-          image: true,      id,
-
-        },    },
-
-      },  });
-
-    },
-
-  });  if (!story) {
-
-    throw new ApiError(400, "Story not found");
-
-  // Notify nearby users about the new story  }
-
-  if (story.latitude && story.longitude && userId) {
-
-    notifyNearbyUsers(story.id, userId, story.latitude, story.longitude);  return story;
-
-  }};
-
-
-
-  return story;const updateStory = async (id: string, payload: Partial<Story>) => {
-
-};  const story = await prisma.story.update({
-
-    where: {
-
-// Notify users within 2km radius about new story      id,
-
-const notifyNearbyUsers = async (    },
-
-  storyId: string,    data: payload,
-
-  storyAuthorId: string,  });
-
+const notifyNearbyUsers = async (
+  storyId: string,
+  storyAuthorId: string,
   lat: number,
-
-  lon: number  return story;
-
-) => {};
-
+  lon: number
+) => {
   try {
-
-    const nearbyUsers = await prisma.user.findMany({const deleteStory = async (id: string) => {
-
-      where: {  const story = await prisma.story.findUnique({
-
-        AND: [    where: {
-
-          { id: { not: storyAuthorId } },      id,
-
-          { latitude: { not: null } },    },
-
-          { longitude: { not: null } },  });
-
+    const nearbyUsers = await prisma.user.findMany({
+      where: {
+        AND: [
+          { id: { not: storyAuthorId } },
+          { latitude: { not: null } },
+          { longitude: { not: null } },
         ],
-
-      },  if (!story) {
-
-      select: {    throw new ApiError(400, "Story not found");
-
-        id: true,  }
-
+      },
+      select: {
+        id: true,
         name: true,
-
-        latitude: true,  await prisma.story.delete({
-
-        longitude: true,    where: {
-
-      },      id,
-
-    });    },
-
-  });
+        latitude: true,
+        longitude: true,
+      },
+    });
 
     const usersToNotify = nearbyUsers.filter((user) => {
-
-      if (user.latitude && user.longitude) {  return story;
-
-        return isWithinRadius(lat, lon, user.latitude, user.longitude, 2);};
-
+      if (user.latitude && user.longitude) {
+        return isWithinRadius(lat, lon, user.latitude, user.longitude, 2);
       }
+      return false;
+    });
 
-      return false;export const StoryServices = {
-
-    });  createStory,
-
-  getAllStorys,
-
-    if (usersToNotify.length > 0) {  getSingleStory,
-
-      await prisma.notifications.createMany({  updateStory,
-
-        data: usersToNotify.map((user) => ({  deleteStory,
-
-          receiverId: user.id,};
+    if (usersToNotify.length > 0) {
+      await prisma.notifications.createMany({
+        data: usersToNotify.map((user) => ({
+          receiverId: user.id,
           senderId: storyAuthorId,
           title: "New Story Nearby",
           body: "A new story was posted near your location",
@@ -192,14 +55,55 @@ const notifyNearbyUsers = async (    },
     console.error("Error notifying nearby users:", error);
   }
 };
+const createStory = async (payload: any, userId?: string) => {
+  const storyData: any = {
+    title: payload.title,
+    description: payload.description,
+    image: payload.image,
+    latitude: payload.latitude,
+    longitude: payload.longitude,
+    imageLink: payload.imageLink,
+    tags: payload.tags || [],
+    source: payload.source,
+    placeName: payload.placeName,
+    isAnonymous: payload.isAnonymous || false,
+  };
 
+  if (!payload.isAnonymous && !userId) {
+    throw new ApiError(400, "User ID is required for non-anonymous stories");
+  }
+
+  if (!payload.isAnonymous) {
+    storyData.userId = userId;
+  }
+
+  const story = await prisma.story.create({
+    data: storyData,
+    include: {
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          image: true,
+        },
+      },
+    },
+  });
+
+  if (story.latitude && story.longitude && userId) {
+    notifyNearbyUsers(story.id, userId, story.latitude, story.longitude);
+  }
+
+  return story;
+};
 const getAllStorys = async (query: any, userId?: string) => {
-  const { 
-    page = 1, 
-    limit = 10, 
-    search, 
-    place, 
-    radius = 2, // Default 2km radius
+  const {
+    page = 1,
+    limit = 10,
+    search,
+    place,
+    radius = 2,
     isApproved,
     userId: filterByUserId,
   } = query;
@@ -211,15 +115,12 @@ const getAllStorys = async (query: any, userId?: string) => {
     isActive: true,
   };
 
-  // Filter by approval status (for admin)
   if (isApproved !== undefined) {
     whereConditions.isApproved = isApproved === "true";
   } else {
-    // Public users only see approved stories
     whereConditions.isApproved = true;
   }
 
-  // Search by title or description
   if (search) {
     whereConditions.OR = [
       { title: { contains: search, mode: "insensitive" } },
@@ -228,7 +129,6 @@ const getAllStorys = async (query: any, userId?: string) => {
     ];
   }
 
-  // Filter by user
   if (filterByUserId) {
     whereConditions.userId = filterByUserId;
   }
@@ -236,15 +136,16 @@ const getAllStorys = async (query: any, userId?: string) => {
   let stories: any[] = [];
   let totalCount = 0;
 
-  // Search by place name with radius
   if (place) {
     const coordinates = getCoordinatesFromPlace(place);
-    
+
     if (!coordinates) {
-      throw new ApiError(400, `Location "${place}" not found. Please try a different location.`);
+      throw new ApiError(
+        400,
+        `Location "${place}" not found. Please try a different location.`
+      );
     }
 
-    // Get all stories (need to filter by distance after fetching)
     const allStories = await prisma.story.findMany({
       where: whereConditions,
       include: {
@@ -272,7 +173,6 @@ const getAllStorys = async (query: any, userId?: string) => {
       },
     });
 
-    // Filter by radius
     const filteredStories = allStories.filter((story) => {
       if (story.latitude && story.longitude) {
         return isWithinRadius(
@@ -323,13 +223,11 @@ const getAllStorys = async (query: any, userId?: string) => {
     });
   }
 
-  // Enrich stories with additional data
   const enrichedStories = await Promise.all(
     stories.map(async (story) => {
       let distance = null;
       let isFollowing = false;
 
-      // Calculate distance if user has location
       if (userId) {
         const currentUser = await prisma.user.findUnique({
           where: { id: userId },
@@ -351,9 +249,11 @@ const getAllStorys = async (query: any, userId?: string) => {
           distance = formatDistanceInMiles(distInMiles);
         }
 
-        // Check if following the story author
         if (story.userId && story.userId !== userId) {
-          isFollowing = await FollowerServices.checkIsFollowing(userId, story.userId);
+          isFollowing = await FollowerServices.checkIsFollowing(
+            userId,
+            story.userId
+          );
         }
       }
 
@@ -396,7 +296,6 @@ const getAllStorys = async (query: any, userId?: string) => {
     data: enrichedStories,
   };
 };
-
 const getSingleStory = async (id: string, userId?: string) => {
   const story = await prisma.story.findUnique({
     where: { id },
@@ -513,11 +412,13 @@ const getSingleStory = async (id: string, userId?: string) => {
     }
 
     if (story.userId && story.userId !== userId) {
-      isFollowing = await FollowerServices.checkIsFollowing(userId, story.userId);
+      isFollowing = await FollowerServices.checkIsFollowing(
+        userId,
+        story.userId
+      );
     }
   }
 
-  // Group reactions by type
   const reactionsByType = story.reactions.reduce((acc: any, reaction) => {
     if (!acc[reaction.type]) {
       acc[reaction.type] = [];
@@ -569,13 +470,11 @@ const getSingleStory = async (id: string, userId?: string) => {
     updatedAt: story.updatedAt,
   };
 };
-
 const updateStory = async (id: string, payload: Partial<Story>) => {
   const story = await prisma.story.update({
     where: { id },
     data: payload,
   });
-
   return story;
 };
 
@@ -644,7 +543,6 @@ const getMyStories = async (userId: string, query: any) => {
 };
 
 const saveStory = async (userId: string, storyId: string) => {
-  // Check if story exists
   const story = await prisma.story.findUnique({
     where: { id: storyId },
   });
@@ -653,7 +551,6 @@ const saveStory = async (userId: string, storyId: string) => {
     throw new ApiError(404, "Story not found");
   }
 
-  // Check if already saved
   const existingSave = await prisma.savedStory.findFirst({
     where: {
       userId,
@@ -753,7 +650,6 @@ const getSavedStories = async (userId: string, query: any) => {
   };
 };
 
-// Admin functions
 const approveStory = async (storyId: string, adminId: string) => {
   const story = await prisma.story.update({
     where: { id: storyId },
@@ -765,7 +661,6 @@ const approveStory = async (storyId: string, adminId: string) => {
     },
   });
 
-  // Notify story author if not anonymous
   if (story.userId) {
     await prisma.notifications.create({
       data: {
@@ -790,7 +685,6 @@ const rejectStory = async (storyId: string, adminId: string) => {
     },
   });
 
-  // Notify story author if not anonymous
   if (story.userId) {
     await prisma.notifications.create({
       data: {

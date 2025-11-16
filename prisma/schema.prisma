@@ -93,7 +93,6 @@ model Story{
   approvedByUser User? @relation("approvedByUser", fields: [approvedBy], references: [id])
 
   @@map("stories")
-  @@index([latitude, longitude])
   @@index([isApproved])
   @@index([isActive])
   @@index([createdAt])

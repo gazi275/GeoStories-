@@ -9,9 +9,10 @@ const upload_route_1 = require("../modules/upload/upload.route");
 const user_routes_1 = require("../modules/user/user.routes");
 const webhook_Routes_1 = require("../modules/webhook/webhook.Routes");
 const follower_route_1 = require("../modules/follower/follower.route");
-const story_routes_1 = require("../modules/Story/story.routes");
 const comment_route_1 = require("../modules/Comment/comment.route");
 const reaction_route_1 = require("../modules/reaction/reaction.route");
+const storyReport_route_1 = require("../modules/StoryReport/storyReport.route");
+const story_routes_1 = require("../modules/Story/story.routes");
 const router = (0, express_1.Router)();
 const routes = [
     {
@@ -49,6 +50,10 @@ const routes = [
     {
         path: "/stories",
         component: story_routes_1.StoryRoutes
+    },
+    {
+        path: "/story-reports",
+        component: storyReport_route_1.StoryReportRoutes
     },
     {
         path: "/comments",

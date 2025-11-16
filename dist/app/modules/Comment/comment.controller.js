@@ -16,19 +16,31 @@ exports.CommentControllers = void 0;
 const catchAsync_1 = __importDefault(require("../../../shared/catchAsync"));
 const sendResponse_1 = __importDefault(require("../../middleware/sendResponse"));
 const comment_service_1 = require("./comment.service");
+const http_status_codes_1 = require("http-status-codes");
 const createComment = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const comment = yield comment_service_1.CommentServices.createComment(req.body);
+    const { id: userId } = req.user;
+    const comment = yield comment_service_1.CommentServices.createComment(req.body, userId);
     (0, sendResponse_1.default)(res, {
-        statusCode: 200,
+        statusCode: http_status_codes_1.StatusCodes.CREATED,
         success: true,
         message: "Comment created successfully",
         data: comment,
     });
 }));
+const createReply = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const { id: userId } = req.user;
+    const reply = yield comment_service_1.CommentServices.createReply(req.body, userId);
+    (0, sendResponse_1.default)(res, {
+        statusCode: http_status_codes_1.StatusCodes.CREATED,
+        success: true,
+        message: "Reply created successfully",
+        data: reply,
+    });
+}));
 const getAllComments = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const comments = yield comment_service_1.CommentServices.getAllComments(req.query);
     (0, sendResponse_1.default)(res, {
-        statusCode: 200,
+        statusCode: http_status_codes_1.StatusCodes.OK,
         success: true,
         message: "Comments retrieved successfully",
         data: comments,
@@ -37,7 +49,7 @@ const getAllComments = (0, catchAsync_1.default)((req, res) => __awaiter(void 0,
 const getSingleComment = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const comment = yield comment_service_1.CommentServices.getSingleComment(req.params.id);
     (0, sendResponse_1.default)(res, {
-        statusCode: 200,
+        statusCode: http_status_codes_1.StatusCodes.OK,
         success: true,
         message: "Comment retrieved successfully",
         data: comment,
@@ -46,7 +58,7 @@ const getSingleComment = (0, catchAsync_1.default)((req, res) => __awaiter(void 
 const updateComment = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const comment = yield comment_service_1.CommentServices.updateComment(req.params.id, req.body);
     (0, sendResponse_1.default)(res, {
-        statusCode: 200,
+        statusCode: http_status_codes_1.StatusCodes.OK,
         success: true,
         message: "Comment updated successfully",
         data: comment,
@@ -55,16 +67,27 @@ const updateComment = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, 
 const deleteComment = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const comment = yield comment_service_1.CommentServices.deleteComment(req.params.id);
     (0, sendResponse_1.default)(res, {
-        statusCode: 200,
+        statusCode: http_status_codes_1.StatusCodes.OK,
         success: true,
         message: "Comment deleted successfully",
         data: comment,
     });
 }));
+const deleteReply = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const reply = yield comment_service_1.CommentServices.deleteReply(req.params.id);
+    (0, sendResponse_1.default)(res, {
+        statusCode: http_status_codes_1.StatusCodes.OK,
+        success: true,
+        message: "Reply deleted successfully",
+        data: reply,
+    });
+}));
 exports.CommentControllers = {
     createComment,
+    createReply,
     getAllComments,
     getSingleComment,
     updateComment,
     deleteComment,
+    deleteReply,
 };

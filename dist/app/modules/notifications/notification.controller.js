@@ -60,9 +60,43 @@ const getSingleNotificationById = (0, catchAsync_1.default)((req, res) => __awai
         data: notification,
     });
 }));
+const markAsRead = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const { id } = req.params;
+    const userId = req.user.id;
+    const notification = yield notification_service_1.notificationServices.markNotificationAsRead(id, userId);
+    (0, sendResponse_1.default)(res, {
+        success: true,
+        statusCode: 200,
+        message: "Notification marked as read",
+        data: notification,
+    });
+}));
+const markAllAsRead = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const userId = req.user.id;
+    const result = yield notification_service_1.notificationServices.markAllNotificationsAsRead(userId);
+    (0, sendResponse_1.default)(res, {
+        success: true,
+        statusCode: 200,
+        message: result.message,
+        data: null,
+    });
+}));
+const getUnreadCount = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const userId = req.user.id;
+    const result = yield notification_service_1.notificationServices.getUnreadCount(userId);
+    (0, sendResponse_1.default)(res, {
+        success: true,
+        statusCode: 200,
+        message: "Unread count retrieved successfully",
+        data: result,
+    });
+}));
 exports.notificationController = {
     sendNotification,
     sendNotifications,
     getNotifications,
     getSingleNotificationById,
+    markAsRead,
+    markAllAsRead,
+    getUnreadCount,
 };

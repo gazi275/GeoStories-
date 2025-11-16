@@ -133,9 +133,56 @@ const isReadNotificationFromDB = async (id: string) => {
   return notifications;
 };
 
+const markNotificationAsRead = async (notificationId: string, userId: string) => {
+  const notification = await prisma.notifications.findUnique({
+    where: { id: notificationId },
+  });
+
+  if (!notification) {
+    throw new ApiError(404, "Notification not found");
+  }
+
+  if (notification.receiverId !== userId) {
+    throw new ApiError(403, "You are not authorized to update this notification");
+  }
+
+  const updatedNotification = await prisma.notifications.update({
+    where: { id: notificationId },
+    data: { read: true },
+  });
+
+  return updatedNotification;
+};
+
+const markAllNotificationsAsRead = async (userId: string) => {
+  await prisma.notifications.updateMany({
+    where: {
+      receiverId: userId,
+      read: false,
+    },
+    data: { read: true },
+  });
+
+  return { message: "All notifications marked as read" };
+};
+
+const getUnreadCount = async (userId: string) => {
+  const count = await prisma.notifications.count({
+    where: {
+      receiverId: userId,
+      read: false,
+    },
+  });
+
+  return { unreadCount: count };
+};
+
 export const notificationServices = {
   sendSingleNotification,
   sendNotifications,
   getNotificationsFromDB,
   isReadNotificationFromDB,
+  markNotificationAsRead,
+  markAllNotificationsAsRead,
+  getUnreadCount,
 };

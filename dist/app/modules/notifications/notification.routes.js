@@ -13,5 +13,8 @@ const router = express_1.default.Router();
 router.post("/send-notification/:userId", (0, validateRequest_1.default)(notification_validation_1.NotificationValidation.cerateNotification), (0, auth_1.default)(), notification_controller_1.notificationController.sendNotification);
 router.post("/send-notification", (0, validateRequest_1.default)(notification_validation_1.NotificationValidation.cerateNotification), (0, auth_1.default)(), notification_controller_1.notificationController.sendNotifications);
 router.get('/', (0, auth_1.default)(), notification_controller_1.notificationController.getNotifications);
+router.get('/unread-count', (0, auth_1.default)(), notification_controller_1.notificationController.getUnreadCount);
 router.get('/:notificationId', (0, auth_1.default)(), notification_controller_1.notificationController.getSingleNotificationById);
+router.patch('/:id/read', (0, auth_1.default)(), notification_controller_1.notificationController.markAsRead);
+router.patch('/read-all', (0, auth_1.default)(), notification_controller_1.notificationController.markAllAsRead);
 exports.NotificationsRouters = router;

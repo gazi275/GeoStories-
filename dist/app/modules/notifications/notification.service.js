@@ -121,9 +121,47 @@ const isReadNotificationFromDB = (id) => __awaiter(void 0, void 0, void 0, funct
     });
     return notifications;
 });
+const markNotificationAsRead = (notificationId, userId) => __awaiter(void 0, void 0, void 0, function* () {
+    const notification = yield prisma_1.prisma.notifications.findUnique({
+        where: { id: notificationId },
+    });
+    if (!notification) {
+        throw new ApiErrors_1.default(404, "Notification not found");
+    }
+    if (notification.receiverId !== userId) {
+        throw new ApiErrors_1.default(403, "You are not authorized to update this notification");
+    }
+    const updatedNotification = yield prisma_1.prisma.notifications.update({
+        where: { id: notificationId },
+        data: { read: true },
+    });
+    return updatedNotification;
+});
+const markAllNotificationsAsRead = (userId) => __awaiter(void 0, void 0, void 0, function* () {
+    yield prisma_1.prisma.notifications.updateMany({
+        where: {
+            receiverId: userId,
+            read: false,
+        },
+        data: { read: true },
+    });
+    return { message: "All notifications marked as read" };
+});
+const getUnreadCount = (userId) => __awaiter(void 0, void 0, void 0, function* () {
+    const count = yield prisma_1.prisma.notifications.count({
+        where: {
+            receiverId: userId,
+            read: false,
+        },
+    });
+    return { unreadCount: count };
+});
 exports.notificationServices = {
     sendSingleNotification,
     sendNotifications,
     getNotificationsFromDB,
     isReadNotificationFromDB,
+    markNotificationAsRead,
+    markAllNotificationsAsRead,
+    getUnreadCount,
 };
