@@ -3,6 +3,7 @@ import auth from '../../middleware/auth';
 import { Role } from '@prisma/client';
 import { CommentControllers } from './comment.controller';
 
+
 const router = express.Router();
 
 router.post('/', auth(Role.ADMIN, Role.SUPER_ADMIN), CommentControllers.createComment);
