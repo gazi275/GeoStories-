@@ -4,6 +4,19 @@
 
 This collection is **dynamically generated** by scanning route files - no manual maintenance required!
 
+## ✅ Latest Update
+
+**Generated**: November 17, 2025, 8:31:19 AM
+**Total Modules**: 13
+**Total Endpoints**: 74
+
+### New Modules Added
+- ✅ **Story** (13 endpoints) - Anonymous posting, geospatial search, save/unsave, admin controls
+- ✅ **Follower** (6 endpoints) - Follow/unfollow system with notifications
+- ✅ **Reaction** (6 endpoints) - React to stories, comments, and replies
+- ✅ **Comment** (7 endpoints) - Enhanced with reply functionality
+- ✅ **Notifications** (7 endpoints) - Added mark-as-read and unread count
+
 ## 🔄 Generate/Update Collection
 
 Whenever you create new modules or modify routes, regenerate the collection:

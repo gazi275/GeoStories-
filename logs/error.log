@@ -1,0 +1,26 @@
+2025-11-17 09:13:51 [[31merror[39m]: unhandledRejection: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2985c2b0fe9sm121326255ad.65 - gsmtp
+Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2985c2b0fe9sm121326255ad.65 - gsmtp
+    at SMTPConnection._formatError (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:809:19)
+    at SMTPConnection._actionAUTHComplete (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:1588:34)
+    at SMTPConnection.<anonymous> (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:556:26)
+    at SMTPConnection._processResponse (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:993:20)
+    at SMTPConnection._onData (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:774:14)
+    at TLSSocket.SMTPConnection._onSocketData (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:195:44)
+    at TLSSocket.emit (node:events:518:28)
+    at TLSSocket.emit (node:domain:489:12)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3) {"error":{"code":"EAUTH","response":"535-5.7.8 Username and Password not accepted. For more information, go to\n535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2985c2b0fe9sm121326255ad.65 - gsmtp","responseCode":535,"command":"AUTH PLAIN"},"rejection":true,"date":"Mon Nov 17 2025 09:13:51 GMT+0600 (Bangladesh Standard Time)","process":{"pid":20388,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":117444608,"heapTotal":58650624,"heapUsed":53931080,"external":21385359,"arrayBuffers":18423622}},"os":{"loadavg":[0,0,0],"uptime":36369.14},"trace":[{"column":19,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\nodemailer\\lib\\smtp-connection\\index.js","function":"SMTPConnection._formatError","line":809,"method":"_formatError","native":false},{"column":34,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\nodemailer\\lib\\smtp-connection\\index.js","function":"SMTPConnection._actionAUTHComplete","line":1588,"method":"_actionAUTHComplete","native":false},{"column":26,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\nodemailer\\lib\\smtp-connection\\index.js","function":null,"line":556,"method":null,"native":false},{"column":20,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\nodemailer\\lib\\smtp-connection\\index.js","function":"SMTPConnection._processResponse","line":993,"method":"_processResponse","native":false},{"column":14,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\nodemailer\\lib\\smtp-connection\\index.js","function":"SMTPConnection._onData","line":774,"method":"_onData","native":false},{"column":44,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\nodemailer\\lib\\smtp-connection\\index.js","function":"TLSSocket.SMTPConnection._onSocketData","line":195,"method":"_onSocketData","native":false},{"column":28,"file":"node:events","function":"TLSSocket.emit","line":518,"method":"emit","native":false},{"column":12,"file":"node:domain","function":"TLSSocket.emit","line":489,"method":"emit","native":false},{"column":12,"file":"node:internal/streams/readable","function":"addChunk","line":561,"method":null,"native":false},{"column":3,"file":"node:internal/streams/readable","function":"readableAddChunkPushByteMode","line":512,"method":null,"native":false}]}
+Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2985c2b0fe9sm121326255ad.65 - gsmtp
+    at SMTPConnection._formatError (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:809:19)
+    at SMTPConnection._actionAUTHComplete (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:1588:34)
+    at SMTPConnection.<anonymous> (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:556:26)
+    at SMTPConnection._processResponse (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:993:20)
+    at SMTPConnection._onData (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:774:14)
+    at TLSSocket.SMTPConnection._onSocketData (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:195:44)
+    at TLSSocket.emit (node:events:518:28)
+    at TLSSocket.emit (node:domain:489:12)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)

@@ -63,17 +63,22 @@ function scanModules() {
       const routes = extractRoutesFromFile(routeFilePath);
       
       if (routes.length > 0) {
-        // Determine base path based on module name
-        let basePath = `/api/${moduleName}`;
+        // Determine base path based on module name with /api/v1 prefix
+        let basePath = `/api/v1/${moduleName}`;
         
         // Handle special cases
-        if (moduleName === 'user') basePath = '/api/users';
-        if (moduleName === 'auth') basePath = '/api/auth';
-        if (moduleName === 'upload' || moduleName === 'Upload') basePath = '/api/upload';
-        if (moduleName === 'search') basePath = '/api/search';
-        if (moduleName === 'notification' || moduleName === 'notifications') basePath = '/api/notifications';
-        if (moduleName === 'payment') basePath = '/api/payment';
-        if (moduleName === 'webhook') basePath = '/api/webhook';
+        if (moduleName === 'user') basePath = '/api/v1/users';
+        if (moduleName === 'auth') basePath = '/api/v1/auth';
+        if (moduleName === 'upload' || moduleName === 'Upload') basePath = '/api/v1/upload';
+        if (moduleName === 'search') basePath = '/api/v1/search';
+        if (moduleName === 'notification' || moduleName === 'notifications') basePath = '/api/v1/notifications';
+        if (moduleName === 'payment') basePath = '/api/v1/payment';
+        if (moduleName === 'webhook') basePath = '/api/v1/webhook';
+        if (moduleName === 'follower' || moduleName === 'Follower') basePath = '/api/v1/followers';
+        if (moduleName === 'Story' || moduleName === 'story') basePath = '/api/v1/stories';
+        if (moduleName === 'Comment' || moduleName === 'comment') basePath = '/api/v1/comments';
+        if (moduleName === 'reaction' || moduleName === 'Reaction') basePath = '/api/v1/reactions';
+        if (moduleName === 'StoryReport' || moduleName === 'storyReport') basePath = '/api/v1/story-reports';
         
         modules.push({
           name: moduleName,
@@ -270,7 +275,103 @@ function guessRequestBody(method, path, validationSchema, moduleName) {
     }
   }
 
-  // Default JSON bodies based on path patterns
+  // Schema-based bodies for different modules
+  
+  // Story Module
+  if (moduleName === 'Story' || moduleName === 'story') {
+    if (path === '/' || path === '') {
+      return {
+        title: 'Beautiful Sunset in Cox\'s Bazar',
+        description: 'Witnessed an amazing sunset today!',
+        latitude: 21.4272,
+        longitude: 92.0058,
+        placeName: 'Cox\'s Bazar',
+        image: 'https://example.com/image.jpg',
+        imageLink: 'https://example.com',
+        tags: ['sunset', 'beach', 'nature'],
+        source: 'mobile',
+        isAnonymous: false
+      };
+    }
+    if (path.includes('save') || path.includes('unsave')) {
+      return { storyId: '{{storyId}}' };
+    }
+  }
+
+  // Follower Module
+  if (moduleName === 'follower' || moduleName === 'Follower') {
+    if (path.includes('follow') || path.includes('unfollow')) {
+      return { followeeId: '{{userId}}' };
+    }
+  }
+
+  // Reaction Module
+  if (moduleName === 'reaction' || moduleName === 'Reaction') {
+    if (path.includes('story')) {
+      return {
+        storyId: '{{storyId}}',
+        type: 'LIKE_HIGH'
+      };
+    }
+    if (path.includes('comment')) {
+      return {
+        commentId: '{{commentId}}',
+        type: 'LIKE_MEDIUM'
+      };
+    }
+    if (path.includes('reply')) {
+      return {
+        replyId: '{{replyId}}',
+        type: 'LIKE_VERY_HIGH'
+      };
+    }
+  }
+
+  // Comment Module
+  if (moduleName === 'Comment' || moduleName === 'comment') {
+    if (path.includes('reply')) {
+      return {
+        commentId: '{{commentId}}',
+        content: 'Thanks for sharing!'
+      };
+    }
+    if (path === '/' || path === '') {
+      return {
+        storyId: '{{storyId}}',
+        content: 'Great story! Really enjoyed reading this.'
+      };
+    }
+  }
+
+  // Notification Module
+  if (moduleName === 'notifications' || moduleName === 'Notification') {
+    if (path.includes('send')) {
+      return {
+        title: 'New Notification',
+        body: 'You have a new update!'
+      };
+    }
+  }
+
+  // StoryReport Module
+  if (moduleName === 'StoryReport' || moduleName === 'storyReport') {
+    return {
+      storyId: '{{storyId}}',
+      reason: 'Inappropriate content',
+      notes: 'This story contains offensive material'
+    };
+  }
+
+  // ReviewToStory Module
+  if (moduleName === 'review' || path.includes('review')) {
+    return {
+      storyId: '{{storyId}}',
+      rating: 5,
+      comment: 'Amazing story! Very well written.'
+    };
+  }
+
+  // Auth Module - Default bodies
   if (path.includes('login')) {
     return { 
       email: 'user@example.com', 
@@ -282,6 +383,7 @@ function guessRequestBody(method, path, validationSchema, moduleName) {
       name: 'John Doe',
       email: 'user@example.com', 
       password: 'Password123!',
+      phoneNumber: '+1234567890',
       role: 'USER'
     };
   }
@@ -309,6 +411,22 @@ function guessRequestBody(method, path, validationSchema, moduleName) {
   }
   if (path.includes('fcm') || path.includes('token')) {
     return { fcmToken: 'firebase_cloud_messaging_token' };
+  }
+
+  // User Module
+  if (moduleName === 'user' || moduleName === 'User') {
+    if (method === 'PATCH' || method === 'PUT') {
+      return {
+        name: 'John Doe',
+        phoneNumber: '+1234567890',
+        bio: 'Software developer and tech enthusiast',
+        latitude: 23.8103,
+        longitude: 90.4125,
+        location: 'Dhaka, Bangladesh',
+        isPGContent: false,
+        isRContent: false
+      };
+    }
   }
   
   // Default empty object with hint
@@ -396,8 +514,30 @@ function generateExampleValue(fieldName, fieldType) {
 /**
  * Detect query parameters from route path and generate examples
  */
-function detectQueryParams(path) {
+function detectQueryParams(path, moduleName) {
   const params = [];
+  
+  // Story Module specific params
+  if (moduleName === 'Story' || moduleName === 'story') {
+    if (path === '/' || path === '') {
+      params.push(
+        { key: 'page', value: '1', description: 'Page number' },
+        { key: 'limit', value: '10', description: 'Items per page' },
+        { key: 'place', value: 'Dhaka', description: 'Place name for geospatial search (e.g., Dhaka, Chittagong, Cox\'s Bazar)' },
+        { key: 'radius', value: '2', description: 'Search radius in miles (default: 2)' },
+        { key: 'search', value: '', description: 'Search in title, description, tags' },
+        { key: 'isApproved', value: 'true', description: 'Filter by approval status' }
+      );
+      return params;
+    }
+    if (path.includes('my/stories') || path.includes('my/saved')) {
+      params.push(
+        { key: 'page', value: '1', description: 'Page number' },
+        { key: 'limit', value: '10', description: 'Items per page' }
+      );
+      return params;
+    }
+  }
   
   // Common query params based on path
   if (path === '/' || path === '') {
@@ -475,7 +615,7 @@ function generateRequestFromRoute(module, route) {
   const fullPath = `${module.basePath}${processedPath}`;
   
   // Detect query parameters
-  const queryParams = detectQueryParams(route.path);
+  const queryParams = detectQueryParams(route.path, module.name);
   
   const request = {
     name: route.name,

@@ -10,7 +10,7 @@ import { FollowerRoutes } from "../modules/follower/follower.route"
 import { CommentRoutes } from "../modules/Comment/comment.route"
 import { ReactionRoutes } from "../modules/reaction/reaction.route"
 import { StoryReportRoutes } from "../modules/StoryReport/storyReport.route"
-import { StoryRoutes } from "../modules/Story/Story.routes"
+import { StoryRoutes } from "../modules/Story/story.routes"
 
 
 const router = Router()

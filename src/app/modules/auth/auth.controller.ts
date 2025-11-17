@@ -76,6 +76,7 @@ const socialLoginController = catchAsync(async (req: Request, res: Response) => 
 
 const resetPasswordController = catchAsync(async (req: Request, res: Response) => {
   const body = req.body;
+  console.log(req.body);
 
   const result = await authService.resetPassword(body);
   sendResponse(res, {statusCode : StatusCodes.OK, success : true, message : "Password reset successfully", data : result});

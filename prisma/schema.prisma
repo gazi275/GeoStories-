@@ -270,7 +270,7 @@ model Notifications {
 
 enum Role {
   USER
-  WORKER
+
   ADMIN
   SUPER_ADMIN
 }

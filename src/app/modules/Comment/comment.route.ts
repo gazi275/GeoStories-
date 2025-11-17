@@ -2,16 +2,17 @@ import express from 'express';
 import auth from '../../middleware/auth';
 import { Role } from '@prisma/client';
 import { CommentControllers } from './comment.controller';
+import { cacheMiddleware, clearCacheAfterMutation } from '../../middleware/cache';
 
 
 const router = express.Router();
 
-router.post('/', auth(Role.ADMIN, Role.SUPER_ADMIN), CommentControllers.createComment);
-router.post('/reply', auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN), CommentControllers.createReply);
-router.get('/', CommentControllers.getAllComments);
-router.get('/:id', CommentControllers.getSingleComment);
-router.patch('/:id', auth(Role.ADMIN, Role.SUPER_ADMIN), CommentControllers.updateComment);
-router.delete('/:id', auth(Role.ADMIN, Role.SUPER_ADMIN), CommentControllers.deleteComment);
-router.delete('/reply/:id', auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN), CommentControllers.deleteReply);
+router.post('/', auth(Role.ADMIN, Role.SUPER_ADMIN), clearCacheAfterMutation(["cache:*/api/v1/comments*"]), CommentControllers.createComment);
+router.post('/reply', auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN), clearCacheAfterMutation(["cache:*/api/v1/comments*"]), CommentControllers.createReply);
+router.get('/', cacheMiddleware(180), CommentControllers.getAllComments); // 3 minutes cache
+router.get('/:id', cacheMiddleware(300), CommentControllers.getSingleComment); // 5 minutes cache
+router.patch('/:id', auth(Role.ADMIN, Role.SUPER_ADMIN), clearCacheAfterMutation(["cache:*/api/v1/comments*"]), CommentControllers.updateComment);
+router.delete('/:id', auth(Role.ADMIN, Role.SUPER_ADMIN), clearCacheAfterMutation(["cache:*/api/v1/comments*"]), CommentControllers.deleteComment);
+router.delete('/reply/:id', auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN), clearCacheAfterMutation(["cache:*/api/v1/comments*"]), CommentControllers.deleteReply);
 
 export const CommentRoutes = router;

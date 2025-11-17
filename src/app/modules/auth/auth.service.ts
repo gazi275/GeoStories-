@@ -189,9 +189,10 @@ const socialLogin = async (payload: {
     const result = await prisma.user.create({
       data: {
         ...payload,
-        password: "",
+        password: "12345678",
         status: "ACTIVE",
         isVerified: true,
+        role:Role.USER
       },
       select: {
         id: true,
@@ -226,6 +227,8 @@ const resetPassword = async (payload: { email: string; password: string }) => {
       email: payload.email,
     },
   });
+
+  console.log(payload.password);
   if (!findUser) {
     throw new ApiError(StatusCodes.NOT_FOUND, "User not found");
   }

@@ -20,3 +20,459 @@
 2025-11-15 10:39:55 [[32minfo[39m]: ::1 - - [15/Nov/2025:04:39:55 +0000] "GET /health/queues HTTP/1.1" 404 124 "-" "PostmanRuntime/7.50.0"
 2025-11-15 11:23:21 [[32minfo[39m]: 
 🛑 SIGINT received. Starting graceful shutdown...
+2025-11-17 09:08:17 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:08:17 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:08:17 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:08:20 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:08:20 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:08:20 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:08:20 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:08:20 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:08:20 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:08:20 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:08:20 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:08:20 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:08:20 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:08:20 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:08:20 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:13:48 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:13:48 +0000] "POST /api/v1/users/create HTTP/1.1" 201 267 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:13:51 [[31merror[39m]: unhandledRejection: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2985c2b0fe9sm121326255ad.65 - gsmtp
+Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2985c2b0fe9sm121326255ad.65 - gsmtp
+    at SMTPConnection._formatError (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:809:19)
+    at SMTPConnection._actionAUTHComplete (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:1588:34)
+    at SMTPConnection.<anonymous> (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:556:26)
+    at SMTPConnection._processResponse (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:993:20)
+    at SMTPConnection._onData (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:774:14)
+    at TLSSocket.SMTPConnection._onSocketData (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:195:44)
+    at TLSSocket.emit (node:events:518:28)
+    at TLSSocket.emit (node:domain:489:12)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3) {"error":{"code":"EAUTH","response":"535-5.7.8 Username and Password not accepted. For more information, go to\n535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2985c2b0fe9sm121326255ad.65 - gsmtp","responseCode":535,"command":"AUTH PLAIN"},"rejection":true,"date":"Mon Nov 17 2025 09:13:51 GMT+0600 (Bangladesh Standard Time)","process":{"pid":20388,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":117444608,"heapTotal":58650624,"heapUsed":53931080,"external":21385359,"arrayBuffers":18423622}},"os":{"loadavg":[0,0,0],"uptime":36369.14},"trace":[{"column":19,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\nodemailer\\lib\\smtp-connection\\index.js","function":"SMTPConnection._formatError","line":809,"method":"_formatError","native":false},{"column":34,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\nodemailer\\lib\\smtp-connection\\index.js","function":"SMTPConnection._actionAUTHComplete","line":1588,"method":"_actionAUTHComplete","native":false},{"column":26,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\nodemailer\\lib\\smtp-connection\\index.js","function":null,"line":556,"method":null,"native":false},{"column":20,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\nodemailer\\lib\\smtp-connection\\index.js","function":"SMTPConnection._processResponse","line":993,"method":"_processResponse","native":false},{"column":14,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\nodemailer\\lib\\smtp-connection\\index.js","function":"SMTPConnection._onData","line":774,"method":"_onData","native":false},{"column":44,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\nodemailer\\lib\\smtp-connection\\index.js","function":"TLSSocket.SMTPConnection._onSocketData","line":195,"method":"_onSocketData","native":false},{"column":28,"file":"node:events","function":"TLSSocket.emit","line":518,"method":"emit","native":false},{"column":12,"file":"node:domain","function":"TLSSocket.emit","line":489,"method":"emit","native":false},{"column":12,"file":"node:internal/streams/readable","function":"addChunk","line":561,"method":null,"native":false},{"column":3,"file":"node:internal/streams/readable","function":"readableAddChunkPushByteMode","line":512,"method":null,"native":false}]}
+Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more information, go to
+535 5.7.8  https://support.google.com/mail/?p=BadCredentials d9443c01a7336-2985c2b0fe9sm121326255ad.65 - gsmtp
+    at SMTPConnection._formatError (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:809:19)
+    at SMTPConnection._actionAUTHComplete (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:1588:34)
+    at SMTPConnection.<anonymous> (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:556:26)
+    at SMTPConnection._processResponse (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:993:20)
+    at SMTPConnection._onData (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:774:14)
+    at TLSSocket.SMTPConnection._onSocketData (C:\Smt\jayJulianpayne\node_modules\nodemailer\lib\smtp-connection\index.js:195:44)
+    at TLSSocket.emit (node:events:518:28)
+    at TLSSocket.emit (node:domain:489:12)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+2025-11-17 09:16:01 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:16:01 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:16:01 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:16:04 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:16:04 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:16:04 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:16:05 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:16:05 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:16:05 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:16:08 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:16:08 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:16:08 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:16:10 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:16:10 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:16:10 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:16:12 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:16:12 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:16:12 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:16:12 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:16:12 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:16:12 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:16:12 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:16:12 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:16:12 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:16:12 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:16:12 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:16:12 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:16:25 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:16:25 +0000] "POST /api/v1/users/create HTTP/1.1" 201 69 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:17:14 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:17:14 +0000] "POST /api/v1/auth/verify-otp HTTP/1.1" 400 118 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:17:30 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:17:30 +0000] "POST /api/v1/auth/verify-otp HTTP/1.1" 200 299 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:17:56 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:17:56 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 530 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:19:03 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:19:03 +0000] "POST /api/v1/auth/forget-password HTTP/1.1" 200 51 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:19:50 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:19:50 +0000] "POST /api/v1/auth/forget-otp-verify HTTP/1.1" 200 101 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:20:21 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:20:21 +0000] "POST /api/v1/auth/reset-password HTTP/1.1" 500 730 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:22:34 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:22:34 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:22:34 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:22:35 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:22:35 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:22:35 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:22:39 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:22:39 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:22:39 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:22:43 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:22:43 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:22:43 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:22:45 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:22:45 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:22:45 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:22:45 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:22:45 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:22:45 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:22:45 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:22:45 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:22:45 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:22:45 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:22:45 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:22:45 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:22:47 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:22:47 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:22:47 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:22:51 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:22:51 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:22:51 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:22:53 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:22:53 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:22:53 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:22:53 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:22:53 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:22:53 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:22:53 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:22:53 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:22:53 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:22:53 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:22:53 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:22:53 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:22:55 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:22:55 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:22:55 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:23:00 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:23:00 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:23:00 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:23:03 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:23:03 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:23:03 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:23:03 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:23:03 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:23:03 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:23:03 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:23:03 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:23:03 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:23:03 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:23:03 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:23:03 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:23:14 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:23:14 +0000] "POST /api/v1/auth/reset-password HTTP/1.1" 500 730 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:23:33 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:23:33 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:23:33 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:23:36 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:23:36 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:23:36 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:23:38 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:23:38 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:23:38 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:23:38 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:23:38 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:23:38 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:23:38 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:23:38 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:23:38 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:23:38 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:23:38 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:23:38 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:23:40 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:23:40 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:23:40 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:23:42 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:23:42 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:23:42 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:23:42 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:23:42 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:23:42 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:23:42 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:23:42 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:23:42 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:23:42 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:23:42 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:23:43 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:23:45 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:23:45 +0000] "POST /api/v1/auth/reset-password HTTP/1.1" 500 730 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:24:18 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:24:18 +0000] "POST /api/v1/auth/reset-password HTTP/1.1" 200 574 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:24:32 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:24:32 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 530 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:24:58 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:24:58 +0000] "POST /api/v1/auth/resend-otp HTTP/1.1" 400 102 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:25:30 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:25:30 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:25:30 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:25:33 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:25:33 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:25:33 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:25:33 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:25:33 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:25:33 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:25:33 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:25:33 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:25:33 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:25:33 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:25:33 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:25:33 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:25:46 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:25:46 +0000] "POST /api/v1/auth/resend-otp HTTP/1.1" 200 51 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:31:38 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:31:38 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:31:38 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:31:40 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:31:40 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:31:40 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:31:43 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:31:43 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:31:43 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:31:43 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:31:43 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:31:43 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:31:43 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:31:43 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:31:43 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:31:43 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:31:43 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:31:43 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:32:23 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:32:23 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:32:23 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:32:26 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:32:26 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:32:26 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:32:26 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:32:26 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:32:26 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:32:26 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:32:26 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:32:26 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:32:26 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:32:26 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:32:26 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:32:27 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:32:27 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:32:27 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:32:31 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:32:31 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:32:31 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:32:34 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:32:34 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:32:34 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:32:38 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:32:38 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:32:38 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:32:42 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:32:42 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:32:42 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:32:44 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:32:44 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:32:44 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:32:44 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:32:44 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:32:44 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:32:44 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:32:44 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:32:44 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:32:44 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:32:44 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:32:44 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:33:29 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:33:29 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:33:29 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:33:31 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:33:37 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:33:37 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:33:37 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:33:37 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:33:37 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:33:37 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:33:37 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:33:37 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:33:37 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:33:37 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:33:37 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:33:42 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:33:42 +0000] "POST /api/v1/auth/social HTTP/1.1" 200 537 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:35:23 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:35:23 +0000] "GET /api/v1/users/me HTTP/1.1" 401 977 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:36:21 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:36:21 +0000] "GET /api/v1/users/me HTTP/1.1" 200 402 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:47:01 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:47:01 +0000] "PATCH /api/v1/users/me HTTP/1.1" 400 2098 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:52:49 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:52:49 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:52:49 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:52:51 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:52:52 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:52:52 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:52:52 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:52:52 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:52:52 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:52:52 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:52:52 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:52:52 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:52:52 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:52:52 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:52:52 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:53:57 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:53:57 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:53:57 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:54:00 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:54:00 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:54:00 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:54:00 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:54:00 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:54:00 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:54:00 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:54:00 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:54:00 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:54:00 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:54:00 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:54:00 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:54:20 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:54:20 +0000] "PATCH /api/v1/users/me HTTP/1.1" 200 452 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:54:42 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:54:42 +0000] "GET /api/v1/users/me HTTP/1.1" 200 542 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:58:21 [[32minfo[39m]: ::1 - - [17/Nov/2025:03:58:21 +0000] "GET /api/v1/users/691a92ebd4c5da56765f88aa HTTP/1.1" 200 498 "-" "PostmanRuntime/7.49.1"
+2025-11-17 09:59:15 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:59:15 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:59:15 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:59:15 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 09:59:19 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:59:20 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:59:20 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:59:20 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:59:20 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:59:20 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:59:20 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:59:20 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:59:20 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:59:20 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:59:20 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:59:20 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:59:30 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:59:30 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:59:30 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:59:30 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 09:59:33 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:59:33 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:59:33 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:59:33 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:59:33 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:59:33 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:59:33 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:59:33 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:59:33 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:59:33 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:59:33 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:59:34 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 09:59:46 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 09:59:46 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 09:59:46 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 09:59:46 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 09:59:48 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 09:59:48 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 09:59:48 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 09:59:48 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 09:59:48 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 09:59:48 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 09:59:48 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 09:59:48 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 09:59:48 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 09:59:48 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 09:59:48 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 09:59:49 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 10:00:02 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 10:00:02 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 10:00:02 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 10:00:02 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 10:00:05 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 10:00:05 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 10:00:05 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 10:00:05 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 10:00:05 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 10:00:05 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 10:00:05 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 10:00:05 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 10:00:05 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 10:00:05 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 10:00:05 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 10:00:05 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 10:00:27 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 10:00:27 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 10:00:27 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 10:00:27 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 10:00:30 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 10:00:31 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 10:00:31 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 10:00:31 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 10:00:31 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 10:00:31 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 10:00:31 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 10:00:31 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 10:00:31 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 10:00:31 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 10:00:31 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 10:00:31 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 10:00:47 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 10:00:47 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 10:00:47 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 10:00:47 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 10:00:49 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 10:00:49 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 10:00:49 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 10:00:49 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 10:00:49 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 10:00:49 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 10:00:49 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 10:00:49 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 10:00:49 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 10:00:49 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 10:00:49 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 10:00:49 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 10:01:04 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 10:01:04 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 10:01:04 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 10:01:04 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 10:01:07 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 10:01:07 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 10:01:07 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 10:01:07 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 10:01:07 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 10:01:07 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 10:01:07 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 10:01:07 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 10:01:07 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 10:01:07 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 10:01:07 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 10:01:07 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 10:01:24 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 10:01:24 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 10:01:24 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 10:01:24 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 10:01:27 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 10:01:27 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 10:01:27 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 10:01:27 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 10:01:27 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 10:01:27 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 10:01:27 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 10:01:27 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 10:01:27 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 10:01:27 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 10:01:27 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 10:01:28 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 10:02:49 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 10:02:49 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 10:02:49 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 10:02:49 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 10:02:52 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 10:02:52 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 10:02:52 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 10:02:52 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 10:02:52 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 10:02:52 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 10:02:52 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 10:02:52 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 10:02:52 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 10:02:52 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 10:02:52 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 10:02:52 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 10:02:59 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/users/me
+2025-11-17 10:03:01 [[32minfo[39m]: ::1 - - [17/Nov/2025:04:03:01 +0000] "GET /api/v1/users/me HTTP/1.1" 200 542 "-" "PostmanRuntime/7.49.1"
+2025-11-17 10:03:04 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/users/me
+2025-11-17 10:03:04 [[32minfo[39m]: ::1 - - [17/Nov/2025:04:03:04 +0000] "GET /api/v1/users/me HTTP/1.1" 200 559 "-" "PostmanRuntime/7.49.1"
+2025-11-17 10:03:05 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/users/me
+2025-11-17 10:03:05 [[32minfo[39m]: ::1 - - [17/Nov/2025:04:03:05 +0000] "GET /api/v1/users/me HTTP/1.1" 200 559 "-" "PostmanRuntime/7.49.1"
+2025-11-17 10:03:06 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/users/me
+2025-11-17 10:03:06 [[32minfo[39m]: ::1 - - [17/Nov/2025:04:03:06 +0000] "GET /api/v1/users/me HTTP/1.1" 200 559 "-" "PostmanRuntime/7.49.1"
+2025-11-17 10:03:06 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/users/me
+2025-11-17 10:03:06 [[32minfo[39m]: ::1 - - [17/Nov/2025:04:03:06 +0000] "GET /api/v1/users/me HTTP/1.1" 200 559 "-" "PostmanRuntime/7.49.1"

@@ -7,7 +7,7 @@ import { CacheService } from "../../utils/redis";
  * @param duration - Cache duration in seconds (default: 300 = 5 minutes)
  */
 export const cacheMiddleware = (duration: number = 300) => {
-    return async (req: Request, res: Response, next: NextFunction) => {
+    return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
         // Only cache GET requests
         if (req.method !== "GET") {
             return next();
@@ -22,10 +22,11 @@ export const cacheMiddleware = (duration: number = 300) => {
 
             if (cachedData) {
                 logger.debug(`Cache HIT for key: ${cacheKey}`);
-                return res.status(200).json({
+                res.status(200).json({
                     ...cachedData,
                     fromCache: true,
                 });
+                return;
             }
 
             logger.debug(`Cache MISS for key: ${cacheKey}`);

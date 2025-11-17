@@ -26,7 +26,6 @@ route.post("/forget-otp-verify", authController.resetOtpVerifyController);
 
 route.post(
   "/resend-otp",
-  validateRequest(authValidation.verifyOtp),
   authController.resendOtpController
 );
 
