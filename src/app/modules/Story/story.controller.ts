@@ -2,10 +2,12 @@ import catchAsync from "../../../shared/catchAsync";
 import sendResponse from "../../middleware/sendResponse";
 import { StoryServices } from "./story.service";
 import { StatusCodes } from "http-status-codes";
+import { getImageUrl } from "../../helper/uploadFile";
 
 const createStory = catchAsync(async (req, res) => {
-  const userId = req.user?.id; // Optional for anonymous stories
-  const story = await StoryServices.createStory(req.body, userId);
+  const userId = req.user?.id; 
+  const storyImage = req.file as any;
+  const story = await StoryServices.createStory(req.body, userId, storyImage);
 
   sendResponse(res, {
     statusCode: StatusCodes.CREATED,
@@ -40,7 +42,8 @@ const getSingleStory = catchAsync(async (req, res) => {
 });
 
 const updateStory = catchAsync(async (req, res) => {
-  const story = await StoryServices.updateStory(req.params.id, req.body);
+  const storyImage = req.file as any;
+  const story = await StoryServices.updateStory(req.params.id, req.body, storyImage);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,

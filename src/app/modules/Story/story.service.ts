@@ -9,6 +9,7 @@ import {
 } from "../../helper/geolocation";
 import { timeAgo } from "../../helper/timeFormatter";
 import { FollowerServices } from "../follower/follower.service";
+import { getImageUrl } from "../../helper/uploadFile";
 
 const notifyNearbyUsers = async (
   storyId: string,
@@ -55,20 +56,72 @@ const notifyNearbyUsers = async (
     console.error("Error notifying nearby users:", error);
   }
 };
-const createStory = async (payload: any, userId?: string) => {
+const createStory = async (payload: any, userId?: string, image?: any) => {
+  // Handle image upload
+  const storyImageUrl = await getImageUrl(image);
+
+  // Parse form-data string values to correct types
+  const parsedPayload = { ...payload };
+  
+  // Convert latitude and longitude from string to Float
+  if (parsedPayload.latitude !== undefined && parsedPayload.latitude !== null && parsedPayload.latitude !== '') {
+    parsedPayload.latitude = parseFloat(parsedPayload.latitude);
+  } else {
+    delete parsedPayload.latitude;
+  }
+  
+  if (parsedPayload.longitude !== undefined && parsedPayload.longitude !== null && parsedPayload.longitude !== '') {
+    parsedPayload.longitude = parseFloat(parsedPayload.longitude);
+  } else {
+    delete parsedPayload.longitude;
+  }
+  
+  // Convert boolean strings to actual booleans
+  if (parsedPayload.isAnonymous !== undefined) {
+    parsedPayload.isAnonymous = parsedPayload.isAnonymous === 'true' || parsedPayload.isAnonymous === true;
+  }
+  
+  if (parsedPayload.isPGContent !== undefined) {
+    parsedPayload.isPGContent = parsedPayload.isPGContent === 'true' || parsedPayload.isPGContent === true;
+  }
+  
+  if (parsedPayload.isRContent !== undefined) {
+    parsedPayload.isRContent = parsedPayload.isRContent === 'true' || parsedPayload.isRContent === true;
+  }
+
+  // Parse tags if it's a string
+  if (parsedPayload.tags && typeof parsedPayload.tags === 'string') {
+    try {
+      // Try to parse as JSON array first
+      parsedPayload.tags = JSON.parse(parsedPayload.tags);
+    } catch (error) {
+      // If not valid JSON, split by comma and clean up
+      parsedPayload.tags = parsedPayload.tags
+        .replace(/^\[|\]$/g, '') // Remove leading [ and trailing ]
+        .split(',')
+        .map((tag: string) => tag.trim())
+        .filter((tag: string) => tag.length > 0); // Remove empty strings
+    }
+  }
+
+  // Ensure tags is always an array
+  if (!Array.isArray(parsedPayload.tags)) {
+    parsedPayload.tags = [];
+  }
+
   const storyData: any = {
-    title: payload.title,
-    description: payload.description,
-    image: payload.image,
-    latitude: payload.latitude,
-    longitude: payload.longitude,
-    imageLink: payload.imageLink,
-    tags: payload.tags || [],
-    source: payload.source,
-    placeName: payload.placeName,
-    isAnonymous: payload.isAnonymous || false,
-    isPGContent: payload.isPGContent || false,
-    isRContent: payload.isRContent || false,
+    title: parsedPayload.title,
+    description: parsedPayload.description,
+    image: storyImageUrl ?? parsedPayload.image, // Use uploaded image or provided URL
+    latitude: parsedPayload.latitude,
+    longitude: parsedPayload.longitude,
+    imageLink: parsedPayload.imageLink,
+    tags: parsedPayload.tags || [],
+    source: parsedPayload.source,
+    placeName: parsedPayload.placeName,
+    isAnonymous: parsedPayload.isAnonymous || false,
+    isPGContent: parsedPayload.isPGContent || false,
+    isRContent: parsedPayload.isRContent || false,
 
   };
 
@@ -76,7 +129,7 @@ const createStory = async (payload: any, userId?: string) => {
     storyData.isAnonymous = true;
     }
 
-  if (!payload.isAnonymous) {
+  if (!parsedPayload.isAnonymous) {
     storyData.userId = userId;
   }
 
@@ -478,10 +531,77 @@ const getSingleStory = async (id: string, userId?: string) => {
     updatedAt: story.updatedAt,
   };
 };
-const updateStory = async (id: string, payload: Partial<Story>) => {
+const updateStory = async (id: string, payload: Partial<Story>, image?: any) => {
+  // Handle image upload if provided
+  const storyImageUrl = await getImageUrl(image);
+
+  // Parse form-data string values to correct types
+  const parsedPayload: any = { ...payload };
+  
+  // Convert latitude and longitude from string to Float
+  if (parsedPayload.latitude !== undefined && parsedPayload.latitude !== null && parsedPayload.latitude !== '') {
+    parsedPayload.latitude = parseFloat(parsedPayload.latitude);
+  } else {
+    delete parsedPayload.latitude;
+  }
+  
+  if (parsedPayload.longitude !== undefined && parsedPayload.longitude !== null && parsedPayload.longitude !== '') {
+    parsedPayload.longitude = parseFloat(parsedPayload.longitude);
+  } else {
+    delete parsedPayload.longitude;
+  }
+  
+  // Convert boolean strings to actual booleans
+  if (parsedPayload.isAnonymous !== undefined) {
+    parsedPayload.isAnonymous = parsedPayload.isAnonymous === 'true' || parsedPayload.isAnonymous === true;
+  }
+  
+  if (parsedPayload.isPGContent !== undefined) {
+    parsedPayload.isPGContent = parsedPayload.isPGContent === 'true' || parsedPayload.isPGContent === true;
+  }
+  
+  if (parsedPayload.isRContent !== undefined) {
+    parsedPayload.isRContent = parsedPayload.isRContent === 'true' || parsedPayload.isRContent === true;
+  }
+
+  if (parsedPayload.isActive !== undefined) {
+    parsedPayload.isActive = parsedPayload.isActive === 'true' || parsedPayload.isActive === true;
+  }
+
+  if (parsedPayload.isApproved !== undefined) {
+    parsedPayload.isApproved = parsedPayload.isApproved === 'true' || parsedPayload.isApproved === true;
+  }
+
+  // Parse tags if it's a string
+  if (parsedPayload.tags && typeof parsedPayload.tags === 'string') {
+    try {
+      // Try to parse as JSON array first
+      parsedPayload.tags = JSON.parse(parsedPayload.tags);
+    } catch (error) {
+      // If not valid JSON, split by comma and clean up
+      parsedPayload.tags = parsedPayload.tags
+        .replace(/^\[|\]$/g, '') // Remove leading [ and trailing ]
+        .split(',')
+        .map((tag: string) => tag.trim())
+        .filter((tag: string) => tag.length > 0); // Remove empty strings
+    }
+  }
+
+  // Ensure tags is always an array if provided
+  if (parsedPayload.tags && !Array.isArray(parsedPayload.tags)) {
+    parsedPayload.tags = [];
+  }
+
+  const updateData: any = { ...parsedPayload };
+  
+  // If new image uploaded, use it
+  if (storyImageUrl) {
+    updateData.image = storyImageUrl;
+  }
+
   const story = await prisma.story.update({
     where: { id },
-    data: payload,
+    data: updateData,
   });
   return story;
 };

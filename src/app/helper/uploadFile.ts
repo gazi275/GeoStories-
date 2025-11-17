@@ -64,7 +64,7 @@ export const getImageUrls = async (files: Express.MulterS3.File[]) => {
 
 // Single image uploads
 const uploadProfileImage = upload.single("profileImage");
-const uploadFoodImages = upload.single("foodImage");
+const uploadStoryImage = upload.single("storyImage");
 const serviceImage = upload.single("serviceImage");
 
 // Multiple image uploads
@@ -73,7 +73,7 @@ const uploadMultipleImages = upload.array("images", 30);
 export const fileUploader = {
   upload,
   uploadProfileImage,
-  uploadFoodImages,
+  uploadStoryImage,
   serviceImage,
   uploadMultipleImages,
 };
