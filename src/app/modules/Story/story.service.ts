@@ -226,20 +226,25 @@ const getAllStorys = async (query: any, userId?: string) => {
     });
   }
 
+  // Fetch current user's location once (optimization)
+  let currentUser = null;
+  if (userId) {
+    currentUser = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { latitude: true, longitude: true },
+    });
+  }
+
   const enrichedStories = await Promise.all(
     stories.map(async (story) => {
       let distance = null;
       let isFollowing = false;
 
-      if (userId) {
-        const currentUser = await prisma.user.findUnique({
-          where: { id: userId },
-          select: { latitude: true, longitude: true },
-        });
-
+      if (userId && currentUser) {
+        // Calculate distance if both user and story have coordinates
         if (
-          currentUser?.latitude &&
-          currentUser?.longitude &&
+          currentUser.latitude &&
+          currentUser.longitude &&
           story.latitude &&
           story.longitude
         ) {
@@ -529,6 +534,12 @@ const getMyStories = async (userId: string, query: any) => {
     },
   });
 
+  // Get current user's location for distance calculation
+  const currentUser = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { latitude: true, longitude: true },
+  });
+
   return {
     meta: {
       page: Number(page),
@@ -536,12 +547,33 @@ const getMyStories = async (userId: string, query: any) => {
       totalCount,
       totalPages: Math.ceil(totalCount / Number(limit)),
     },
-    data: stories.map((story) => ({
-      ...story,
-      totalLikes: story._count.reactions,
-      totalComments: story._count.comments,
-      timeAgo: timeAgo(story.createdAt),
-    })),
+    data: stories.map((story) => {
+      let distance = null;
+      
+      // Calculate distance if both user and story have coordinates
+      if (
+        currentUser?.latitude &&
+        currentUser?.longitude &&
+        story.latitude &&
+        story.longitude
+      ) {
+        const distInMiles = calculateDistanceInMiles(
+          currentUser.latitude,
+          currentUser.longitude,
+          story.latitude,
+          story.longitude
+        );
+        distance = formatDistanceInMiles(distInMiles);
+      }
+
+      return {
+        ...story,
+        totalLikes: story._count.reactions,
+        totalComments: story._count.comments,
+        timeAgo: timeAgo(story.createdAt),
+        distance,
+      };
+    }),
   };
 };
 
@@ -620,6 +652,8 @@ const getSavedStories = async (userId: string, query: any) => {
               id: true,
               name: true,
               image: true,
+              latitude: true,
+              longitude: true,
             },
           },
           _count: {
@@ -636,6 +670,12 @@ const getSavedStories = async (userId: string, query: any) => {
     },
   });
 
+  // Get current user's location for distance calculation
+  const currentUser = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { latitude: true, longitude: true },
+  });
+
   return {
     meta: {
       page: Number(page),
@@ -643,13 +683,34 @@ const getSavedStories = async (userId: string, query: any) => {
       totalCount,
       totalPages: Math.ceil(totalCount / Number(limit)),
     },
-    data: savedStories.map((saved) => ({
-      ...saved.story,
-      savedAt: saved.createdAt,
-      totalLikes: saved.story._count.reactions,
-      totalComments: saved.story._count.comments,
-      timeAgo: timeAgo(saved.story.createdAt),
-    })),
+    data: savedStories.map((saved) => {
+      let distance = null;
+      
+      // Calculate distance if both user and story have coordinates
+      if (
+        currentUser?.latitude &&
+        currentUser?.longitude &&
+        saved.story.latitude &&
+        saved.story.longitude
+      ) {
+        const distInMiles = calculateDistanceInMiles(
+          currentUser.latitude,
+          currentUser.longitude,
+          saved.story.latitude,
+          saved.story.longitude
+        );
+        distance = formatDistanceInMiles(distInMiles);
+      }
+
+      return {
+        ...saved.story,
+        savedAt: saved.createdAt,
+        totalLikes: saved.story._count.reactions,
+        totalComments: saved.story._count.comments,
+        timeAgo: timeAgo(saved.story.createdAt),
+        distance,
+      };
+    }),
   };
 };
 
