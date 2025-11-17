@@ -78,6 +78,8 @@ model Story{
   longitude  Float?
   latitude   Float?
   imageLink  String?
+  isPGContent Boolean  @default(false)
+  isRContent  Boolean  @default(false)
   tags       String[]
   source     String?
   isActive   Boolean  @default(true)

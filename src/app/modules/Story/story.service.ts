@@ -67,11 +67,14 @@ const createStory = async (payload: any, userId?: string) => {
     source: payload.source,
     placeName: payload.placeName,
     isAnonymous: payload.isAnonymous || false,
+    isPGContent: payload.isPGContent || false,
+    isRContent: payload.isRContent || false,
+
   };
 
-  if (!payload.isAnonymous && !userId) {
-    throw new ApiError(400, "User ID is required for non-anonymous stories");
-  }
+  if ( !userId) {
+    storyData.isAnonymous = true;
+    }
 
   if (!payload.isAnonymous) {
     storyData.userId = userId;
