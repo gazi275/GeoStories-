@@ -32,7 +32,8 @@ const cacheMiddleware = (duration = 300) => {
             const cachedData = yield redis_1.CacheService.get(cacheKey);
             if (cachedData) {
                 logger_1.default.debug(`Cache HIT for key: ${cacheKey}`);
-                return res.status(200).json(Object.assign(Object.assign({}, cachedData), { fromCache: true }));
+                res.status(200).json(cachedData);
+                return;
             }
             logger_1.default.debug(`Cache MISS for key: ${cacheKey}`);
             // Store original json method

@@ -22,10 +22,7 @@ export const cacheMiddleware = (duration: number = 300) => {
 
             if (cachedData) {
                 logger.debug(`Cache HIT for key: ${cacheKey}`);
-                res.status(200).json({
-                    ...cachedData,
-                    fromCache: true,
-                });
+                res.status(200).json(cachedData);
                 return;
             }
 

@@ -13,7 +13,7 @@ route.post("/login", (0, validateRequest_1.default)(auth_validation_1.authValida
 route.post("/verify-otp", (0, validateRequest_1.default)(auth_validation_1.authValidation.verifyOtp), auth_controller_1.authController.verifyOtp);
 route.post("/forget-password", (0, validateRequest_1.default)(auth_validation_1.authValidation.forgotPassword), auth_controller_1.authController.forgetPasswordController);
 route.post("/forget-otp-verify", auth_controller_1.authController.resetOtpVerifyController);
-route.post("/resend-otp", (0, validateRequest_1.default)(auth_validation_1.authValidation.verifyOtp), auth_controller_1.authController.resendOtpController);
+route.post("/resend-otp", auth_controller_1.authController.resendOtpController);
 route.post("/reset-password", auth_controller_1.authController.resetPasswordController);
 route.post("/social", auth_controller_1.authController.socialLoginController);
 exports.authRoutes = route;

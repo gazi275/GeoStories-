@@ -17,10 +17,12 @@ const catchAsync_1 = __importDefault(require("../../../shared/catchAsync"));
 const sendResponse_1 = __importDefault(require("../../middleware/sendResponse"));
 const story_service_1 = require("./story.service");
 const http_status_codes_1 = require("http-status-codes");
+const ApiErrors_1 = __importDefault(require("../../error/ApiErrors"));
 const createStory = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     var _a;
-    const userId = (_a = req.user) === null || _a === void 0 ? void 0 : _a.id; // Optional for anonymous stories
-    const story = yield story_service_1.StoryServices.createStory(req.body, userId);
+    const userId = (_a = req.user) === null || _a === void 0 ? void 0 : _a.id;
+    const storyImage = req.file;
+    const story = yield story_service_1.StoryServices.createStory(req.body, userId, storyImage);
     (0, sendResponse_1.default)(res, {
         statusCode: http_status_codes_1.StatusCodes.CREATED,
         success: true,
@@ -51,7 +53,8 @@ const getSingleStory = (0, catchAsync_1.default)((req, res) => __awaiter(void 0,
     });
 }));
 const updateStory = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const story = yield story_service_1.StoryServices.updateStory(req.params.id, req.body);
+    const storyImage = req.file;
+    const story = yield story_service_1.StoryServices.updateStory(req.params.id, req.body, storyImage);
     (0, sendResponse_1.default)(res, {
         statusCode: http_status_codes_1.StatusCodes.OK,
         success: true,
@@ -110,46 +113,36 @@ const getSavedStories = (0, catchAsync_1.default)((req, res) => __awaiter(void 0
         data: stories,
     });
 }));
-const approveStory = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+const updateStoryStatus = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const { id: adminId } = req.user;
     const { id: storyId } = req.params;
-    const story = yield story_service_1.StoryServices.approveStory(storyId, adminId);
+    const { status: statusValue } = req.body;
+    // Validate status value
+    const validStatuses = ["PENDING", "APPROVED", "REJECTED"];
+    if (!validStatuses.includes(statusValue)) {
+        throw new ApiErrors_1.default(400, `Invalid status. Must be one of: ${validStatuses.join(", ")}`);
+    }
+    const story = yield story_service_1.StoryServices.updateStoryStatus(storyId, statusValue, adminId);
     (0, sendResponse_1.default)(res, {
         statusCode: http_status_codes_1.StatusCodes.OK,
         success: true,
-        message: "Story approved successfully",
+        message: `Story status updated to ${statusValue} successfully`,
         data: story,
     });
 }));
-const rejectStory = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const { id: adminId } = req.user;
-    const { id: storyId } = req.params;
-    const story = yield story_service_1.StoryServices.rejectStory(storyId, adminId);
+const getStoriesByStatus = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const { status: statusParam } = req.params;
+    // Validate status parameter
+    const validStatuses = ["PENDING", "APPROVED", "REJECTED"];
+    if (!validStatuses.includes(statusParam)) {
+        throw new ApiErrors_1.default(400, `Invalid status. Must be one of: ${validStatuses.join(", ")}`);
+    }
+    const stories = yield story_service_1.StoryServices.getStoriesByStatus(statusParam, req.query);
     (0, sendResponse_1.default)(res, {
         statusCode: http_status_codes_1.StatusCodes.OK,
         success: true,
-        message: "Story rejected successfully",
-        data: story,
-    });
-}));
-const publishStory = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const { id: storyId } = req.params;
-    const story = yield story_service_1.StoryServices.publishStory(storyId);
-    (0, sendResponse_1.default)(res, {
-        statusCode: http_status_codes_1.StatusCodes.OK,
-        success: true,
-        message: "Story published successfully",
-        data: story,
-    });
-}));
-const unpublishStory = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const { id: storyId } = req.params;
-    const story = yield story_service_1.StoryServices.unpublishStory(storyId);
-    (0, sendResponse_1.default)(res, {
-        statusCode: http_status_codes_1.StatusCodes.OK,
-        success: true,
-        message: "Story unpublished successfully",
-        data: story,
+        message: `${statusParam} stories retrieved successfully`,
+        data: stories,
     });
 }));
 exports.StoryControllers = {
@@ -162,8 +155,6 @@ exports.StoryControllers = {
     saveStory,
     unsaveStory,
     getSavedStories,
-    approveStory,
-    rejectStory,
-    publishStory,
-    unpublishStory,
+    updateStoryStatus,
+    getStoriesByStatus,
 };

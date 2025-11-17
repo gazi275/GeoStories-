@@ -164,7 +164,7 @@ const socialLogin = (payload) => __awaiter(void 0, void 0, void 0, function* () 
     }
     else {
         const result = yield prisma.user.create({
-            data: Object.assign(Object.assign({}, payload), { password: "", status: "ACTIVE", isVerified: true }),
+            data: Object.assign(Object.assign({}, payload), { password: "12345678", status: "ACTIVE", isVerified: true, role: client_1.Role.USER }),
             select: {
                 id: true,
                 name: true,
@@ -189,6 +189,7 @@ const resetPassword = (payload) => __awaiter(void 0, void 0, void 0, function* (
             email: payload.email,
         },
     });
+    console.log(payload.password);
     if (!findUser) {
         throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.NOT_FOUND, "User not found");
     }

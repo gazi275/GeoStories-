@@ -27,29 +27,17 @@ router.get(
 );
 
 // Admin only routes
-router.post(
-  "/:id/approve",
+router.get(
+  "/status/:status",
   auth(Role.ADMIN, Role.SUPER_ADMIN),
-  clearCacheAfterMutation(["cache:*/api/v1/stories*"]),
-  StoryControllers.approveStory
+  cacheMiddleware(180), // 3 minutes cache
+  StoryControllers.getStoriesByStatus
 );
-router.post(
-  "/:id/reject",
+router.patch(
+  "/:id/status",
   auth(Role.ADMIN, Role.SUPER_ADMIN),
   clearCacheAfterMutation(["cache:*/api/v1/stories*"]),
-  StoryControllers.rejectStory
-);
-router.post(
-  "/:id/publish",
-  auth(Role.ADMIN, Role.SUPER_ADMIN),
-  clearCacheAfterMutation(["cache:*/api/v1/stories*"]),
-  StoryControllers.publishStory
-);
-router.post(
-  "/:id/unpublish",
-  auth(Role.ADMIN, Role.SUPER_ADMIN),
-  clearCacheAfterMutation(["cache:*/api/v1/stories*"]),
-  StoryControllers.unpublishStory
+  StoryControllers.updateStoryStatus
 );
 router.patch(
   "/:id",

@@ -160,7 +160,7 @@ const getAllStorys = async (query: any, userId?: string) => {
     search,
     place,
     radius = 2,
-    isApproved,
+    status,
     userId: filterByUserId,
   } = query;
 
@@ -171,10 +171,10 @@ const getAllStorys = async (query: any, userId?: string) => {
     isActive: true,
   };
 
-  if (isApproved !== undefined) {
-    whereConditions.isApproved = isApproved === "true";
+  if (status !== undefined) {
+    whereConditions.status = status;
   } else {
-    whereConditions.isApproved = true;
+    whereConditions.status = "APPROVED"; // Default to showing only approved stories
   }
 
   if (search) {
@@ -327,7 +327,8 @@ const getAllStorys = async (query: any, userId?: string) => {
         tags: story.tags,
         placeName: story.placeName,
         isAnonymous: story.isAnonymous,
-        isApproved: story.isApproved,
+        status: story.status,
+        isActive: story.isActive,
         author: story.isAnonymous
           ? null
           : {
@@ -501,7 +502,8 @@ const getSingleStory = async (id: string, userId?: string) => {
     tags: story.tags,
     placeName: story.placeName,
     isAnonymous: story.isAnonymous,
-    isApproved: story.isApproved,
+    status: story.status,
+    isActive: story.isActive,
     author: story.isAnonymous
       ? null
       : {
@@ -568,8 +570,12 @@ const updateStory = async (id: string, payload: Partial<Story>, image?: any) => 
     parsedPayload.isActive = parsedPayload.isActive === 'true' || parsedPayload.isActive === true;
   }
 
-  if (parsedPayload.isApproved !== undefined) {
-    parsedPayload.isApproved = parsedPayload.isApproved === 'true' || parsedPayload.isApproved === true;
+  // Parse status if provided
+  if (parsedPayload.status && typeof parsedPayload.status === 'string') {
+    const validStatuses = ["PENDING", "APPROVED", "REJECTED"];
+    if (validStatuses.includes(parsedPayload.status.toUpperCase())) {
+      parsedPayload.status = parsedPayload.status.toUpperCase();
+    }
   }
 
   // Parse tags if it's a string
@@ -834,76 +840,114 @@ const getSavedStories = async (userId: string, query: any) => {
   };
 };
 
-const approveStory = async (storyId: string, adminId: string) => {
-  const story = await prisma.story.update({
+// Update story status (PENDING, APPROVED, REJECTED)
+// When APPROVED: isActive = true
+// When PENDING or REJECTED: isActive = false
+const updateStoryStatus = async (storyId: string, newStatus: "PENDING" | "APPROVED" | "REJECTED", adminId: string) => {
+  const story = await prisma.story.findUnique({
     where: { id: storyId },
-    data: {
-      isApproved: true,
-      approvedBy: adminId,
-      approvedAt: new Date(),
-      rejectedAt: null,
-    },
   });
 
-  if (story.userId) {
+  if (!story) {
+    throw new ApiError(404, "Story not found");
+  }
+
+  const updateData: any = {
+    status: newStatus,
+    isActive: newStatus === "APPROVED", // Only APPROVED stories are active
+  };
+
+  if (newStatus === "APPROVED") {
+    updateData.approvedBy = adminId;
+    updateData.approvedAt = new Date();
+    updateData.rejectedAt = null;
+  } else if (newStatus === "REJECTED") {
+    updateData.rejectedAt = new Date();
+  }
+
+  const updatedStory = await prisma.story.update({
+    where: { id: storyId },
+    data: updateData,
+  });
+
+  // Send notification to story author
+  if (updatedStory.userId) {
+    const notificationMessages = {
+      APPROVED: `Your story "${story.title}" has been approved and is now active`,
+      REJECTED: `Your story "${story.title}" has been rejected`,
+      PENDING: `Your story "${story.title}" status has been changed to pending`,
+    };
+
     await prisma.notifications.create({
       data: {
-        receiverId: story.userId,
+        receiverId: updatedStory.userId,
         senderId: adminId,
-        title: "Story Approved",
-        body: `Your story "${story.title}" has been approved and is now public`,
+        title: `Story ${newStatus}`,
+        body: notificationMessages[newStatus],
         read: false,
       },
     });
   }
 
-  return story;
+  return updatedStory;
 };
 
-const rejectStory = async (storyId: string, adminId: string) => {
-  const story = await prisma.story.update({
-    where: { id: storyId },
-    data: {
-      isApproved: false,
-      rejectedAt: new Date(),
-    },
+// Get stories by status
+const getStoriesByStatus = async (statusParam: "PENDING" | "APPROVED" | "REJECTED", query: any) => {
+  const { page = 1, limit = 10 } = query;
+  const skip = (Number(page) - 1) * Number(limit);
+  const take = Number(limit);
+
+  const totalCount = await prisma.story.count({
+    where: { status: statusParam as any },
   });
 
-  if (story.userId) {
-    await prisma.notifications.create({
-      data: {
-        receiverId: story.userId,
-        senderId: adminId,
-        title: "Story Rejected",
-        body: `Your story "${story.title}" was not approved`,
-        read: false,
+  const stories = await prisma.story.findMany({
+    where: { status: statusParam as any },
+    skip,
+    take,
+    include: {
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          image: true,
+        },
       },
-    });
-  }
-
-  return story;
-};
-
-const publishStory = async (storyId: string) => {
-  const story = await prisma.story.update({
-    where: { id: storyId },
-    data: {
-      isActive: true,
+      approvedByUser: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+        },
+      },
+      _count: {
+        select: {
+          reactions: true,
+          comments: true,
+        },
+      },
+    },
+    orderBy: {
+      createdAt: "desc",
     },
   });
 
-  return story;
-};
-
-const unpublishStory = async (storyId: string) => {
-  const story = await prisma.story.update({
-    where: { id: storyId },
-    data: {
-      isActive: false,
+  return {
+    meta: {
+      page: Number(page),
+      limit: Number(limit),
+      totalCount,
+      totalPages: Math.ceil(totalCount / Number(limit)),
     },
-  });
-
-  return story;
+    data: stories.map((story: any) => ({
+      ...story,
+      totalLikes: story._count.reactions,
+      totalComments: story._count.comments,
+      timeAgo: timeAgo(story.createdAt),
+    })),
+  };
 };
 
 export const StoryServices = {
@@ -916,8 +960,6 @@ export const StoryServices = {
   saveStory,
   unsaveStory,
   getSavedStories,
-  approveStory,
-  rejectStory,
-  publishStory,
-  unpublishStory,
+  updateStoryStatus,
+  getStoriesByStatus,
 };

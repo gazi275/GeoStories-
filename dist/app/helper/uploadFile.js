@@ -68,14 +68,14 @@ const getImageUrls = (files) => __awaiter(void 0, void 0, void 0, function* () {
 exports.getImageUrls = getImageUrls;
 // Single image uploads
 const uploadProfileImage = upload.single("profileImage");
-const uploadFoodImages = upload.single("foodImage");
+const uploadStoryImage = upload.single("storyImage");
 const serviceImage = upload.single("serviceImage");
 // Multiple image uploads
 const uploadMultipleImages = upload.array("images", 30);
 exports.fileUploader = {
     upload,
     uploadProfileImage,
-    uploadFoodImages,
+    uploadStoryImage,
     serviceImage,
     uploadMultipleImages,
 };

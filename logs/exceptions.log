@@ -387,3 +387,72 @@ SyntaxError: Unexpected token ';'
     at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
     at Module.load (node:internal/modules/cjs/loader:1465:32)
     at Function._load (node:internal/modules/cjs/loader:1282:12)
+2025-11-17 16:51:14 [[31merror[39m]: uncaughtException: approveStory is not defined
+ReferenceError: approveStory is not defined
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\modules\Story\story.service.ts:969:3)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12) {"error":{},"exception":true,"date":"Mon Nov 17 2025 16:51:14 GMT+0600 (Bangladesh Standard Time)","process":{"pid":15540,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":119754752,"heapTotal":78995456,"heapUsed":46050152,"external":21241541,"arrayBuffers":18566961}},"os":{"loadavg":[0,0,0],"uptime":9187.078},"trace":[{"column":3,"file":"C:\\Smt\\jayJulianpayne\\src\\app\\modules\\Story\\story.service.ts","function":null,"line":969,"method":null,"native":false},{"column":14,"file":"node:internal/modules/cjs/loader","function":null,"line":1730,"method":null,"native":false},{"column":25,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\source-map-support\\source-map-support.js","function":"Module._compile","line":568,"method":"_compile","native":false},{"column":33,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-9525905910978565.js","function":"Module.m._compile","line":69,"method":"_compile","native":false},{"column":10,"file":"node:internal/modules/cjs/loader","function":null,"line":1895,"method":null,"native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-9525905910978565.js","function":"require.extensions..jsx.require.extensions..js","line":114,"method":".js","native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-9525905910978565.js","function":"require.extensions.<computed>","line":71,"method":"<computed>","native":false},{"column":13,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\ts-node-dev\\lib\\hook.js","function":"Object.nodeDevHook [as .ts]","line":63,"method":"ts]","native":false},{"column":32,"file":"node:internal/modules/cjs/loader","function":"Module.load","line":1465,"method":"load","native":false},{"column":12,"file":"node:internal/modules/cjs/loader","function":"Function._load","line":1282,"method":"_load","native":false}]}
+ReferenceError: approveStory is not defined
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\modules\Story\story.service.ts:969:3)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+2025-11-17 16:51:18 [[31merror[39m]: uncaughtException: approveStory is not defined
+ReferenceError: approveStory is not defined
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\modules\Story\story.controller.ts:154:3)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12) {"error":{},"exception":true,"date":"Mon Nov 17 2025 16:51:18 GMT+0600 (Bangladesh Standard Time)","process":{"pid":8004,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":120631296,"heapTotal":78995456,"heapUsed":47707376,"external":21202482,"arrayBuffers":18527902}},"os":{"loadavg":[0,0,0],"uptime":9191.171},"trace":[{"column":3,"file":"C:\\Smt\\jayJulianpayne\\src\\app\\modules\\Story\\story.controller.ts","function":null,"line":154,"method":null,"native":false},{"column":14,"file":"node:internal/modules/cjs/loader","function":null,"line":1730,"method":null,"native":false},{"column":25,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\source-map-support\\source-map-support.js","function":"Module._compile","line":568,"method":"_compile","native":false},{"column":33,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-9525905910978565.js","function":"Module.m._compile","line":69,"method":"_compile","native":false},{"column":10,"file":"node:internal/modules/cjs/loader","function":null,"line":1895,"method":null,"native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-9525905910978565.js","function":"require.extensions..jsx.require.extensions..js","line":114,"method":".js","native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-9525905910978565.js","function":"require.extensions.<computed>","line":71,"method":"<computed>","native":false},{"column":13,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\ts-node-dev\\lib\\hook.js","function":"Object.nodeDevHook [as .ts]","line":63,"method":"ts]","native":false},{"column":32,"file":"node:internal/modules/cjs/loader","function":"Module.load","line":1465,"method":"load","native":false},{"column":12,"file":"node:internal/modules/cjs/loader","function":"Function._load","line":1282,"method":"_load","native":false}]}
+ReferenceError: approveStory is not defined
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\modules\Story\story.controller.ts:154:3)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+2025-11-17 16:51:20 [[31merror[39m]: uncaughtException: Route.post() requires a callback function but got a [object Undefined]
+Error: Route.post() requires a callback function but got a [object Undefined]
+    at Route.<computed> [as post] (C:\Smt\jayJulianpayne\node_modules\express\lib\router\route.js:216:15)
+    at Function.proto.<computed> [as post] (C:\Smt\jayJulianpayne\node_modules\express\lib\router\index.js:521:19)
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\modules\Story\story.routes.ts:30:8)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13) {"error":{},"exception":true,"date":"Mon Nov 17 2025 16:51:20 GMT+0600 (Bangladesh Standard Time)","process":{"pid":14240,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":120184832,"heapTotal":78995456,"heapUsed":45110576,"external":21198257,"arrayBuffers":18523711}},"os":{"loadavg":[0,0,0],"uptime":9193.156},"trace":[{"column":15,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\express\\lib\\router\\route.js","function":"Route.<computed> [as post]","line":216,"method":"<computed> [as post]","native":false},{"column":19,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\express\\lib\\router\\index.js","function":"Function.proto.<computed> [as post]","line":521,"method":"<computed> [as post]","native":false},{"column":8,"file":"C:\\Smt\\jayJulianpayne\\src\\app\\modules\\Story\\story.routes.ts","function":null,"line":30,"method":null,"native":false},{"column":14,"file":"node:internal/modules/cjs/loader","function":null,"line":1730,"method":null,"native":false},{"column":25,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\source-map-support\\source-map-support.js","function":"Module._compile","line":568,"method":"_compile","native":false},{"column":33,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-9525905910978565.js","function":"Module.m._compile","line":69,"method":"_compile","native":false},{"column":10,"file":"node:internal/modules/cjs/loader","function":null,"line":1895,"method":null,"native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-9525905910978565.js","function":"require.extensions..jsx.require.extensions..js","line":114,"method":".js","native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-9525905910978565.js","function":"require.extensions.<computed>","line":71,"method":"<computed>","native":false},{"column":13,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\ts-node-dev\\lib\\hook.js","function":"Object.nodeDevHook [as .ts]","line":63,"method":"ts]","native":false}]}
+Error: Route.post() requires a callback function but got a [object Undefined]
+    at Route.<computed> [as post] (C:\Smt\jayJulianpayne\node_modules\express\lib\router\route.js:216:15)
+    at Function.proto.<computed> [as post] (C:\Smt\jayJulianpayne\node_modules\express\lib\router\index.js:521:19)
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\modules\Story\story.routes.ts:30:8)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9525905910978565.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)

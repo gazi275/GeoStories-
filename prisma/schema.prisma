@@ -84,7 +84,7 @@ model Story{
   source     String?
   isActive   Boolean  @default(true)
   isAnonymous Boolean @default(false)
-  isApproved Boolean  @default(false)
+  status     status   @default(PENDING)
   approvedBy String?  @db.ObjectId
   approvedAt DateTime?
   rejectedAt DateTime?
@@ -95,7 +95,6 @@ model Story{
   approvedByUser User? @relation("approvedByUser", fields: [approvedBy], references: [id])
 
   @@map("stories")
-  @@index([isApproved])
   @@index([isActive])
   @@index([createdAt])
   comments Comment[]
@@ -103,6 +102,11 @@ model Story{
   storyReports StoryReport[]
   reviewToStories ReviewToStory[]
   savedBy SavedStory[]
+}
+enum status {
+  PENDING
+  APPROVED
+  REJECTED
 }
 
 model Comment {

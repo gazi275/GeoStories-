@@ -21,7 +21,7 @@ const sendEmailFn = (email, otp) => __awaiter(void 0, void 0, void 0, function* 
             email: email,
         },
     });
-    const adminEmail = "mahmudhasan.hb@gmail.com";
+    const adminEmail = "gaziazad270@gmail.com";
     const companyName = "EcomGrove";
     const transporter = nodemailer_1.default.createTransport({
         service: "gmail", // Use your email service provider

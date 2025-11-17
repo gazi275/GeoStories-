@@ -18,6 +18,7 @@ const ApiErrors_1 = __importDefault(require("../../error/ApiErrors"));
 const geolocation_1 = require("../../helper/geolocation");
 const timeFormatter_1 = require("../../helper/timeFormatter");
 const follower_service_1 = require("../follower/follower.service");
+const uploadFile_1 = require("../../helper/uploadFile");
 const notifyNearbyUsers = (storyId, storyAuthorId, lat, lon) => __awaiter(void 0, void 0, void 0, function* () {
     try {
         const nearbyUsers = yield prisma_1.prisma.user.findMany({
@@ -57,23 +58,71 @@ const notifyNearbyUsers = (storyId, storyAuthorId, lat, lon) => __awaiter(void 0
         console.error("Error notifying nearby users:", error);
     }
 });
-const createStory = (payload, userId) => __awaiter(void 0, void 0, void 0, function* () {
-    const storyData = {
-        title: payload.title,
-        description: payload.description,
-        image: payload.image,
-        latitude: payload.latitude,
-        longitude: payload.longitude,
-        imageLink: payload.imageLink,
-        tags: payload.tags || [],
-        source: payload.source,
-        placeName: payload.placeName,
-        isAnonymous: payload.isAnonymous || false,
-    };
-    if (!payload.isAnonymous && !userId) {
-        throw new ApiErrors_1.default(400, "User ID is required for non-anonymous stories");
+const createStory = (payload, userId, image) => __awaiter(void 0, void 0, void 0, function* () {
+    // Handle image upload
+    const storyImageUrl = yield (0, uploadFile_1.getImageUrl)(image);
+    // Parse form-data string values to correct types
+    const parsedPayload = Object.assign({}, payload);
+    // Convert latitude and longitude from string to Float
+    if (parsedPayload.latitude !== undefined && parsedPayload.latitude !== null && parsedPayload.latitude !== '') {
+        parsedPayload.latitude = parseFloat(parsedPayload.latitude);
     }
-    if (!payload.isAnonymous) {
+    else {
+        delete parsedPayload.latitude;
+    }
+    if (parsedPayload.longitude !== undefined && parsedPayload.longitude !== null && parsedPayload.longitude !== '') {
+        parsedPayload.longitude = parseFloat(parsedPayload.longitude);
+    }
+    else {
+        delete parsedPayload.longitude;
+    }
+    // Convert boolean strings to actual booleans
+    if (parsedPayload.isAnonymous !== undefined) {
+        parsedPayload.isAnonymous = parsedPayload.isAnonymous === 'true' || parsedPayload.isAnonymous === true;
+    }
+    if (parsedPayload.isPGContent !== undefined) {
+        parsedPayload.isPGContent = parsedPayload.isPGContent === 'true' || parsedPayload.isPGContent === true;
+    }
+    if (parsedPayload.isRContent !== undefined) {
+        parsedPayload.isRContent = parsedPayload.isRContent === 'true' || parsedPayload.isRContent === true;
+    }
+    // Parse tags if it's a string
+    if (parsedPayload.tags && typeof parsedPayload.tags === 'string') {
+        try {
+            // Try to parse as JSON array first
+            parsedPayload.tags = JSON.parse(parsedPayload.tags);
+        }
+        catch (error) {
+            // If not valid JSON, split by comma and clean up
+            parsedPayload.tags = parsedPayload.tags
+                .replace(/^\[|\]$/g, '') // Remove leading [ and trailing ]
+                .split(',')
+                .map((tag) => tag.trim())
+                .filter((tag) => tag.length > 0); // Remove empty strings
+        }
+    }
+    // Ensure tags is always an array
+    if (!Array.isArray(parsedPayload.tags)) {
+        parsedPayload.tags = [];
+    }
+    const storyData = {
+        title: parsedPayload.title,
+        description: parsedPayload.description,
+        image: storyImageUrl !== null && storyImageUrl !== void 0 ? storyImageUrl : parsedPayload.image, // Use uploaded image or provided URL
+        latitude: parsedPayload.latitude,
+        longitude: parsedPayload.longitude,
+        imageLink: parsedPayload.imageLink,
+        tags: parsedPayload.tags || [],
+        source: parsedPayload.source,
+        placeName: parsedPayload.placeName,
+        isAnonymous: parsedPayload.isAnonymous || false,
+        isPGContent: parsedPayload.isPGContent || false,
+        isRContent: parsedPayload.isRContent || false,
+    };
+    if (!userId) {
+        storyData.isAnonymous = true;
+    }
+    if (!parsedPayload.isAnonymous) {
         storyData.userId = userId;
     }
     const story = yield prisma_1.prisma.story.create({
@@ -192,17 +241,22 @@ const getAllStorys = (query, userId) => __awaiter(void 0, void 0, void 0, functi
             },
         });
     }
+    // Fetch current user's location once (optimization)
+    let currentUser = null;
+    if (userId) {
+        currentUser = yield prisma_1.prisma.user.findUnique({
+            where: { id: userId },
+            select: { latitude: true, longitude: true },
+        });
+    }
     const enrichedStories = yield Promise.all(stories.map((story) => __awaiter(void 0, void 0, void 0, function* () {
         var _a, _b, _c, _d;
         let distance = null;
         let isFollowing = false;
-        if (userId) {
-            const currentUser = yield prisma_1.prisma.user.findUnique({
-                where: { id: userId },
-                select: { latitude: true, longitude: true },
-            });
-            if ((currentUser === null || currentUser === void 0 ? void 0 : currentUser.latitude) &&
-                (currentUser === null || currentUser === void 0 ? void 0 : currentUser.longitude) &&
+        if (userId && currentUser) {
+            // Calculate distance if both user and story have coordinates
+            if (currentUser.latitude &&
+                currentUser.longitude &&
                 story.latitude &&
                 story.longitude) {
                 const distInMiles = (0, geolocation_1.calculateDistanceInMiles)(currentUser.latitude, currentUser.longitude, story.latitude, story.longitude);
@@ -407,10 +461,67 @@ const getSingleStory = (id, userId) => __awaiter(void 0, void 0, void 0, functio
         updatedAt: story.updatedAt,
     };
 });
-const updateStory = (id, payload) => __awaiter(void 0, void 0, void 0, function* () {
+const updateStory = (id, payload, image) => __awaiter(void 0, void 0, void 0, function* () {
+    // Handle image upload if provided
+    const storyImageUrl = yield (0, uploadFile_1.getImageUrl)(image);
+    // Parse form-data string values to correct types
+    const parsedPayload = Object.assign({}, payload);
+    // Convert latitude and longitude from string to Float
+    if (parsedPayload.latitude !== undefined && parsedPayload.latitude !== null && parsedPayload.latitude !== '') {
+        parsedPayload.latitude = parseFloat(parsedPayload.latitude);
+    }
+    else {
+        delete parsedPayload.latitude;
+    }
+    if (parsedPayload.longitude !== undefined && parsedPayload.longitude !== null && parsedPayload.longitude !== '') {
+        parsedPayload.longitude = parseFloat(parsedPayload.longitude);
+    }
+    else {
+        delete parsedPayload.longitude;
+    }
+    // Convert boolean strings to actual booleans
+    if (parsedPayload.isAnonymous !== undefined) {
+        parsedPayload.isAnonymous = parsedPayload.isAnonymous === 'true' || parsedPayload.isAnonymous === true;
+    }
+    if (parsedPayload.isPGContent !== undefined) {
+        parsedPayload.isPGContent = parsedPayload.isPGContent === 'true' || parsedPayload.isPGContent === true;
+    }
+    if (parsedPayload.isRContent !== undefined) {
+        parsedPayload.isRContent = parsedPayload.isRContent === 'true' || parsedPayload.isRContent === true;
+    }
+    if (parsedPayload.isActive !== undefined) {
+        parsedPayload.isActive = parsedPayload.isActive === 'true' || parsedPayload.isActive === true;
+    }
+    if (parsedPayload.isApproved !== undefined) {
+        parsedPayload.isApproved = parsedPayload.isApproved === 'true' || parsedPayload.isApproved === true;
+    }
+    // Parse tags if it's a string
+    if (parsedPayload.tags && typeof parsedPayload.tags === 'string') {
+        try {
+            // Try to parse as JSON array first
+            parsedPayload.tags = JSON.parse(parsedPayload.tags);
+        }
+        catch (error) {
+            // If not valid JSON, split by comma and clean up
+            parsedPayload.tags = parsedPayload.tags
+                .replace(/^\[|\]$/g, '') // Remove leading [ and trailing ]
+                .split(',')
+                .map((tag) => tag.trim())
+                .filter((tag) => tag.length > 0); // Remove empty strings
+        }
+    }
+    // Ensure tags is always an array if provided
+    if (parsedPayload.tags && !Array.isArray(parsedPayload.tags)) {
+        parsedPayload.tags = [];
+    }
+    const updateData = Object.assign({}, parsedPayload);
+    // If new image uploaded, use it
+    if (storyImageUrl) {
+        updateData.image = storyImageUrl;
+    }
     const story = yield prisma_1.prisma.story.update({
         where: { id },
-        data: payload,
+        data: updateData,
     });
     return story;
 });
@@ -455,6 +566,11 @@ const getMyStories = (userId, query) => __awaiter(void 0, void 0, void 0, functi
             createdAt: "desc",
         },
     });
+    // Get current user's location for distance calculation
+    const currentUser = yield prisma_1.prisma.user.findUnique({
+        where: { id: userId },
+        select: { latitude: true, longitude: true },
+    });
     return {
         meta: {
             page: Number(page),
@@ -462,7 +578,18 @@ const getMyStories = (userId, query) => __awaiter(void 0, void 0, void 0, functi
             totalCount,
             totalPages: Math.ceil(totalCount / Number(limit)),
         },
-        data: stories.map((story) => (Object.assign(Object.assign({}, story), { totalLikes: story._count.reactions, totalComments: story._count.comments, timeAgo: (0, timeFormatter_1.timeAgo)(story.createdAt) }))),
+        data: stories.map((story) => {
+            let distance = null;
+            // Calculate distance if both user and story have coordinates
+            if ((currentUser === null || currentUser === void 0 ? void 0 : currentUser.latitude) &&
+                (currentUser === null || currentUser === void 0 ? void 0 : currentUser.longitude) &&
+                story.latitude &&
+                story.longitude) {
+                const distInMiles = (0, geolocation_1.calculateDistanceInMiles)(currentUser.latitude, currentUser.longitude, story.latitude, story.longitude);
+                distance = (0, geolocation_1.formatDistanceInMiles)(distInMiles);
+            }
+            return Object.assign(Object.assign({}, story), { totalLikes: story._count.reactions, totalComments: story._count.comments, timeAgo: (0, timeFormatter_1.timeAgo)(story.createdAt), distance });
+        }),
     };
 });
 const saveStory = (userId, storyId) => __awaiter(void 0, void 0, void 0, function* () {
@@ -528,6 +655,8 @@ const getSavedStories = (userId, query) => __awaiter(void 0, void 0, void 0, fun
                             id: true,
                             name: true,
                             image: true,
+                            latitude: true,
+                            longitude: true,
                         },
                     },
                     _count: {
@@ -543,6 +672,11 @@ const getSavedStories = (userId, query) => __awaiter(void 0, void 0, void 0, fun
             createdAt: "desc",
         },
     });
+    // Get current user's location for distance calculation
+    const currentUser = yield prisma_1.prisma.user.findUnique({
+        where: { id: userId },
+        select: { latitude: true, longitude: true },
+    });
     return {
         meta: {
             page: Number(page),
@@ -550,70 +684,113 @@ const getSavedStories = (userId, query) => __awaiter(void 0, void 0, void 0, fun
             totalCount,
             totalPages: Math.ceil(totalCount / Number(limit)),
         },
-        data: savedStories.map((saved) => (Object.assign(Object.assign({}, saved.story), { savedAt: saved.createdAt, totalLikes: saved.story._count.reactions, totalComments: saved.story._count.comments, timeAgo: (0, timeFormatter_1.timeAgo)(saved.story.createdAt) }))),
+        data: savedStories.map((saved) => {
+            let distance = null;
+            // Calculate distance if both user and story have coordinates
+            if ((currentUser === null || currentUser === void 0 ? void 0 : currentUser.latitude) &&
+                (currentUser === null || currentUser === void 0 ? void 0 : currentUser.longitude) &&
+                saved.story.latitude &&
+                saved.story.longitude) {
+                const distInMiles = (0, geolocation_1.calculateDistanceInMiles)(currentUser.latitude, currentUser.longitude, saved.story.latitude, saved.story.longitude);
+                distance = (0, geolocation_1.formatDistanceInMiles)(distInMiles);
+            }
+            return Object.assign(Object.assign({}, saved.story), { savedAt: saved.createdAt, totalLikes: saved.story._count.reactions, totalComments: saved.story._count.comments, timeAgo: (0, timeFormatter_1.timeAgo)(saved.story.createdAt), distance });
+        }),
     };
 });
-const approveStory = (storyId, adminId) => __awaiter(void 0, void 0, void 0, function* () {
-    const story = yield prisma_1.prisma.story.update({
+// Update story status (PENDING, APPROVED, REJECTED)
+// When APPROVED: isActive = true
+// When PENDING or REJECTED: isActive = false
+const updateStoryStatus = (storyId, newStatus, adminId) => __awaiter(void 0, void 0, void 0, function* () {
+    const story = yield prisma_1.prisma.story.findUnique({
         where: { id: storyId },
-        data: {
-            isApproved: true,
-            approvedBy: adminId,
-            approvedAt: new Date(),
-            rejectedAt: null,
-        },
     });
-    if (story.userId) {
+    if (!story) {
+        throw new ApiErrors_1.default(404, "Story not found");
+    }
+    const updateData = {
+        status: newStatus,
+        isActive: newStatus === "APPROVED", // Only APPROVED stories are active
+    };
+    if (newStatus === "APPROVED") {
+        updateData.approvedBy = adminId;
+        updateData.approvedAt = new Date();
+        updateData.rejectedAt = null;
+    }
+    else if (newStatus === "REJECTED") {
+        updateData.rejectedAt = new Date();
+    }
+    const updatedStory = yield prisma_1.prisma.story.update({
+        where: { id: storyId },
+        data: updateData,
+    });
+    // Send notification to story author
+    if (updatedStory.userId) {
+        const notificationMessages = {
+            APPROVED: `Your story "${story.title}" has been approved and is now active`,
+            REJECTED: `Your story "${story.title}" has been rejected`,
+            PENDING: `Your story "${story.title}" status has been changed to pending`,
+        };
         yield prisma_1.prisma.notifications.create({
             data: {
-                receiverId: story.userId,
+                receiverId: updatedStory.userId,
                 senderId: adminId,
-                title: "Story Approved",
-                body: `Your story "${story.title}" has been approved and is now public`,
+                title: `Story ${newStatus}`,
+                body: notificationMessages[newStatus],
                 read: false,
             },
         });
     }
-    return story;
+    return updatedStory;
 });
-const rejectStory = (storyId, adminId) => __awaiter(void 0, void 0, void 0, function* () {
-    const story = yield prisma_1.prisma.story.update({
-        where: { id: storyId },
-        data: {
-            isApproved: false,
-            rejectedAt: new Date(),
-        },
+// Get stories by status
+const getStoriesByStatus = (statusParam, query) => __awaiter(void 0, void 0, void 0, function* () {
+    const { page = 1, limit = 10 } = query;
+    const skip = (Number(page) - 1) * Number(limit);
+    const take = Number(limit);
+    const totalCount = yield prisma_1.prisma.story.count({
+        where: { status: statusParam },
     });
-    if (story.userId) {
-        yield prisma_1.prisma.notifications.create({
-            data: {
-                receiverId: story.userId,
-                senderId: adminId,
-                title: "Story Rejected",
-                body: `Your story "${story.title}" was not approved`,
-                read: false,
+    const stories = yield prisma_1.prisma.story.findMany({
+        where: { status: statusParam },
+        skip,
+        take,
+        include: {
+            user: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                    image: true,
+                },
             },
-        });
-    }
-    return story;
-});
-const publishStory = (storyId) => __awaiter(void 0, void 0, void 0, function* () {
-    const story = yield prisma_1.prisma.story.update({
-        where: { id: storyId },
-        data: {
-            isActive: true,
+            approvedByUser: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                },
+            },
+            _count: {
+                select: {
+                    reactions: true,
+                    comments: true,
+                },
+            },
+        },
+        orderBy: {
+            createdAt: "desc",
         },
     });
-    return story;
-});
-const unpublishStory = (storyId) => __awaiter(void 0, void 0, void 0, function* () {
-    const story = yield prisma_1.prisma.story.update({
-        where: { id: storyId },
-        data: {
-            isActive: false,
+    return {
+        meta: {
+            page: Number(page),
+            limit: Number(limit),
+            totalCount,
+            totalPages: Math.ceil(totalCount / Number(limit)),
         },
-    });
-    return story;
+        data: stories.map((story) => (Object.assign(Object.assign({}, story), { totalLikes: story._count.reactions, totalComments: story._count.comments, timeAgo: (0, timeFormatter_1.timeAgo)(story.createdAt) }))),
+    };
 });
 exports.StoryServices = {
     createStory,
@@ -625,8 +802,6 @@ exports.StoryServices = {
     saveStory,
     unsaveStory,
     getSavedStories,
-    approveStory,
-    rejectStory,
-    publishStory,
-    unpublishStory,
+    updateStoryStatus,
+    getStoriesByStatus,
 };

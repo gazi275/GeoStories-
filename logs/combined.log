@@ -1268,3 +1268,165 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
 2025-11-17 12:35:41 [[32minfo[39m]: ::1 - - [17/Nov/2025:06:35:41 +0000] "GET /api/v1/stories?page=1&limit=10&isApproved=false HTTP/1.1" 200 2389 "-" "PostmanRuntime/7.49.1"
 2025-11-17 12:35:42 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10&isApproved=false
 2025-11-17 12:35:42 [[32minfo[39m]: ::1 - - [17/Nov/2025:06:35:42 +0000] "GET /api/v1/stories?page=1&limit=10&isApproved=false HTTP/1.1" 200 2389 "-" "PostmanRuntime/7.49.1"
+2025-11-17 12:40:28 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories/691ac1de8d98e22cc78b4e09
+2025-11-17 12:40:32 [[32minfo[39m]: ::1 - - [17/Nov/2025:06:40:32 +0000] "GET /api/v1/stories/691ac1de8d98e22cc78b4e09 HTTP/1.1" 200 873 "-" "PostmanRuntime/7.49.1"
+2025-11-17 15:46:33 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 15:46:33 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 15:46:33 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 15:46:33 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 15:46:36 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 15:46:36 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 15:46:36 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 15:46:36 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 15:46:36 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 15:46:36 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 15:46:36 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 15:46:36 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 15:46:36 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 15:46:36 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 15:46:36 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 15:46:36 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 15:49:31 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories/my/stories?page=1&limit=10
+2025-11-17 15:49:32 [[32minfo[39m]: ::1 - - [17/Nov/2025:09:49:32 +0000] "GET /api/v1/stories/my/stories?page=1&limit=10 HTTP/1.1" 200 2406 "-" "PostmanRuntime/7.49.1"
+2025-11-17 15:49:35 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories/my/stories?page=1&limit=10
+2025-11-17 15:49:35 [[32minfo[39m]: ::1 - - [17/Nov/2025:09:49:35 +0000] "GET /api/v1/stories/my/stories?page=1&limit=10 HTTP/1.1" 200 2423 "-" "PostmanRuntime/7.49.1"
+2025-11-17 15:51:19 [[32minfo[39m]: ::1 - - [17/Nov/2025:09:51:19 +0000] "POST /api/v1/story-reports?page=1&limit=10&sortBy=createdAt&sortOrder=desc HTTP/1.1" 403 1010 "-" "PostmanRuntime/7.49.1"
+2025-11-17 16:51:14 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:51:16 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:51:16 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:51:16 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:51:16 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:51:18 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:51:20 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:51:22 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:51:22 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:51:22 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:51:22 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:51:25 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 16:51:25 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 16:51:25 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 16:51:25 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 16:51:25 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 16:51:25 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 16:51:25 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 16:51:25 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 16:51:25 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 16:51:25 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 16:51:25 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 16:51:25 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 16:52:04 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:52:04 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:52:04 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:52:04 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:52:06 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:52:06 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:52:06 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:52:06 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:52:08 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:52:08 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:52:08 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:52:08 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:52:10 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:52:10 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:52:10 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:52:10 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:52:12 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 16:52:12 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 16:52:12 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 16:52:12 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 16:52:12 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 16:52:12 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 16:52:12 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 16:52:12 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 16:52:12 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 16:52:12 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 16:52:12 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 16:52:12 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 16:53:07 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:53:07 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:53:07 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:53:07 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:53:09 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:53:09 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:53:09 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:53:09 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:53:11 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:53:11 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:53:11 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:53:11 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:53:13 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:53:13 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:53:13 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:53:13 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:53:16 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 16:53:16 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 16:53:16 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 16:53:16 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 16:53:16 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 16:53:16 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 16:53:16 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 16:53:16 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 16:53:16 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 16:53:16 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 16:53:16 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 16:53:16 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 16:53:49 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:53:49 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:53:49 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:53:49 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:53:51 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:53:51 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:53:52 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:53:52 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:53:54 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:53:54 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:53:54 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:53:54 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:53:56 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:53:56 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:53:56 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:53:56 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:53:58 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 16:53:58 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 16:53:58 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 16:53:58 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 16:53:58 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 16:53:58 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 16:53:58 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 16:53:58 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 16:53:58 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 16:53:58 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 16:53:58 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 16:53:58 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 16:54:13 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:54:13 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:54:13 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:54:13 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:54:16 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 16:54:16 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 16:54:16 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 16:54:16 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 16:54:16 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 16:54:16 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 16:54:16 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 16:54:16 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 16:54:16 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 16:54:16 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 16:54:16 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 16:54:19 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-17 16:54:47 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-17 16:54:47 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-17 16:54:47 [[32minfo[39m]: ✅ User events worker started
+2025-11-17 16:54:47 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-17 16:54:50 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-17 16:54:50 [[32minfo[39m]:    ✅ Email worker
+2025-11-17 16:54:50 [[32minfo[39m]:    ✅ Notification worker
+2025-11-17 16:54:50 [[32minfo[39m]:    ✅ User events worker
+2025-11-17 16:54:50 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-17 16:54:50 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-17 16:54:50 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-17 16:54:50 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-17 16:54:50 [[32minfo[39m]: 📝 Environment: development
+2025-11-17 16:54:50 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-17 16:54:50 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-17 16:54:50 [[32minfo[39m]: ✅ MongoDB Connected Successfully

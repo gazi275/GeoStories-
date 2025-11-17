@@ -82,11 +82,33 @@ const updateUserIntoDB = (id, payload, image) => __awaiter(void 0, void 0, void 
     if (!findUser) {
         throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.NOT_FOUND, "User not found");
     }
+    // Parse form-data string values to correct types
+    const parsedData = Object.assign({}, payload);
+    // Convert string to Float for latitude/longitude
+    if (parsedData.latitude !== undefined && parsedData.latitude !== null && parsedData.latitude !== '') {
+        parsedData.latitude = parseFloat(parsedData.latitude);
+    }
+    else {
+        delete parsedData.latitude;
+    }
+    if (parsedData.longitude !== undefined && parsedData.longitude !== null && parsedData.longitude !== '') {
+        parsedData.longitude = parseFloat(parsedData.longitude);
+    }
+    else {
+        delete parsedData.longitude;
+    }
+    // Convert string to Boolean for isPGContent and isRContent
+    if (parsedData.isPGContent !== undefined) {
+        parsedData.isPGContent = parsedData.isPGContent === 'true' || parsedData.isPGContent === true;
+    }
+    if (parsedData.isRContent !== undefined) {
+        parsedData.isRContent = parsedData.isRContent === 'true' || parsedData.isRContent === true;
+    }
     const result = yield prisma_1.prisma.user.update({
         where: {
             id,
         },
-        data: Object.assign(Object.assign({}, payload), { image: userImage !== null && userImage !== void 0 ? userImage : undefined }),
+        data: Object.assign(Object.assign({}, parsedData), { image: userImage !== null && userImage !== void 0 ? userImage : undefined }),
         select: {
             id: true,
             name: true,

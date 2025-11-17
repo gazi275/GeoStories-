@@ -75,6 +75,7 @@ const socialLoginController = (0, catchAsync_1.default)((req, res) => __awaiter(
 }));
 const resetPasswordController = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const body = req.body;
+    console.log(req.body);
     const result = yield auth_service_1.authService.resetPassword(body);
     (0, sendResponse_1.default)(res, { statusCode: http_status_codes_1.StatusCodes.OK, success: true, message: "Password reset successfully", data: result });
 }));
