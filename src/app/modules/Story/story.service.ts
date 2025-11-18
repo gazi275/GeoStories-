@@ -533,7 +533,21 @@ const getSingleStory = async (id: string, userId?: string) => {
     updatedAt: story.updatedAt,
   };
 };
-const updateStory = async (id: string, payload: Partial<Story>, image?: any) => {
+const updateStory = async (id: string, payload: Partial<Story>, userId: string, image?: any) => {
+  // Check if story exists and belongs to the user
+  const existingStory = await prisma.story.findUnique({
+    where: { id },
+  });
+
+  if (!existingStory) {
+    throw new ApiError(404, "Story not found");
+  }
+
+  // Check ownership - only the story creator can update
+  if (existingStory.userId !== userId) {
+    throw new ApiError(403, "You are not authorized to update this story");
+  }
+
   // Handle image upload if provided
   const storyImageUrl = await getImageUrl(image);
 
@@ -906,7 +920,7 @@ const getStoriesByStatus = async (statusParam: "PENDING" | "APPROVED" | "REJECTE
     where: { status: statusParam as any },
     skip,
     take,
-    include: {
+    include: { 
       user: {
         select: {
           id: true,
@@ -950,6 +964,95 @@ const getStoriesByStatus = async (statusParam: "PENDING" | "APPROVED" | "REJECTE
   };
 };
 
+// Admin can update any story without ownership check
+const adminUpdateStory = async (id: string, payload: Partial<Story>, image?: any) => {
+  // Check if story exists
+  const existingStory = await prisma.story.findUnique({
+    where: { id },
+  });
+
+  if (!existingStory) {
+    throw new ApiError(404, "Story not found");
+  }
+
+  // Handle image upload if provided
+  const storyImageUrl = await getImageUrl(image);
+
+  // Parse form-data string values to correct types
+  const parsedPayload: any = { ...payload };
+  
+  // Convert latitude and longitude from string to Float
+  if (parsedPayload.latitude !== undefined && parsedPayload.latitude !== null && parsedPayload.latitude !== '') {
+    parsedPayload.latitude = parseFloat(parsedPayload.latitude);
+  } else {
+    delete parsedPayload.latitude;
+  }
+  
+  if (parsedPayload.longitude !== undefined && parsedPayload.longitude !== null && parsedPayload.longitude !== '') {
+    parsedPayload.longitude = parseFloat(parsedPayload.longitude);
+  } else {
+    delete parsedPayload.longitude;
+  }
+  
+  // Convert boolean strings to actual booleans
+  if (parsedPayload.isAnonymous !== undefined) {
+    parsedPayload.isAnonymous = parsedPayload.isAnonymous === 'true' || parsedPayload.isAnonymous === true;
+  }
+  
+  if (parsedPayload.isPGContent !== undefined) {
+    parsedPayload.isPGContent = parsedPayload.isPGContent === 'true' || parsedPayload.isPGContent === true;
+  }
+  
+  if (parsedPayload.isRContent !== undefined) {
+    parsedPayload.isRContent = parsedPayload.isRContent === 'true' || parsedPayload.isRContent === true;
+  }
+
+  if (parsedPayload.isActive !== undefined) {
+    parsedPayload.isActive = parsedPayload.isActive === 'true' || parsedPayload.isActive === true;
+  }
+
+  // Parse status if provided
+  if (parsedPayload.status && typeof parsedPayload.status === 'string') {
+    const validStatuses = ["PENDING", "APPROVED", "REJECTED"];
+    if (validStatuses.includes(parsedPayload.status.toUpperCase())) {
+      parsedPayload.status = parsedPayload.status.toUpperCase();
+    }
+  }
+
+  // Parse tags if it's a string
+  if (parsedPayload.tags && typeof parsedPayload.tags === 'string') {
+    try {
+      // Try to parse as JSON array first
+      parsedPayload.tags = JSON.parse(parsedPayload.tags);
+    } catch (error) {
+      // If not valid JSON, split by comma and clean up
+      parsedPayload.tags = parsedPayload.tags
+        .replace(/^\[|\]$/g, '') // Remove leading [ and trailing ]
+        .split(',')
+        .map((tag: string) => tag.trim())
+        .filter((tag: string) => tag.length > 0); // Remove empty strings
+    }
+  }
+
+  // Ensure tags is always an array if provided
+  if (parsedPayload.tags && !Array.isArray(parsedPayload.tags)) {
+    parsedPayload.tags = [];
+  }
+
+  const updateData: any = { ...parsedPayload };
+  
+  // If new image uploaded, use it
+  if (storyImageUrl) {
+    updateData.image = storyImageUrl;
+  }
+
+  const story = await prisma.story.update({
+    where: { id },
+    data: updateData,
+  });
+  return story;
+};
+
 export const StoryServices = {
   createStory,
   getAllStorys,
@@ -962,4 +1065,5 @@ export const StoryServices = {
   getSavedStories,
   updateStoryStatus,
   getStoriesByStatus,
+  adminUpdateStory,
 };

@@ -43,8 +43,9 @@ const getSingleStory = catchAsync(async (req, res) => {
 });
 
 const updateStory = catchAsync(async (req, res) => {
-  const storyImage = req.file as any;
-  const story = await StoryServices.updateStory(req.params.id, req.body, storyImage);
+  const { id: userId } = req.user;
+  const storyImage = req?.file as any;
+  const story = await StoryServices.updateStory(req.params.id, req.body, userId, storyImage);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -155,6 +156,18 @@ const getStoriesByStatus = catchAsync(async (req, res) => {
   });
 });
 
+const adminUpdateStory = catchAsync(async (req, res) => {
+  const storyImage = req?.file as any;
+  const story = await StoryServices.adminUpdateStory(req.params.id, req.body, storyImage);
+
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: "Story updated successfully by admin",
+    data: story,
+  });
+});
+
 export const StoryControllers = {
   createStory,
   getAllStorys,
@@ -167,4 +180,5 @@ export const StoryControllers = {
   getSavedStories,
   updateStoryStatus,
   getStoriesByStatus,
+  adminUpdateStory,
 };

@@ -26,6 +26,16 @@ router.get(
   StoryControllers.getSavedStories
 );
 
+// User can update their own story
+router.patch(
+  "/my/:id",
+  auth(Role.USER),
+  fileUploader.uploadStoryImage,
+  parseBodyMiddleware,
+  clearCacheAfterMutation(["cache:*/api/v1/stories*"]),
+  StoryControllers.updateStory
+);
+
 // Admin only routes
 router.get(
   "/status/:status",
@@ -39,14 +49,8 @@ router.patch(
   clearCacheAfterMutation(["cache:*/api/v1/stories*"]),
   StoryControllers.updateStoryStatus
 );
-router.patch(
-  "/:id",
-  auth(Role.ADMIN, Role.SUPER_ADMIN),
-  fileUploader.uploadStoryImage,
-  parseBodyMiddleware,
-  clearCacheAfterMutation(["cache:*/api/v1/stories*"]),
-  StoryControllers.updateStory
-);
+// Admin can update any story
+
 router.delete(
   "/:id",
   auth(Role.ADMIN, Role.SUPER_ADMIN),
