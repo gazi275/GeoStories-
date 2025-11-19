@@ -182,7 +182,7 @@ const getAllStorys = async (query: any, userId?: string) => {
     limit = 10,
     search,
     place,
-    radius = 2,
+    radius = 5,
     status,
     userId: filterByUserId,
   } = query;
