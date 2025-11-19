@@ -5,6 +5,7 @@ import { backupDatabase } from "./jobs/backupDatabase";
 import { cleanupOldLogs } from "./jobs/cleanupLogs";
 import { cleanupExpiredOTPs } from "./jobs/cleanupOTPs";
 import { generateDailyReports } from "./jobs/generateReports";
+import { updatePremiumStories } from "./jobs/updatePremiumStories";
 
 /**
  * Initialize all cron jobs
@@ -54,6 +55,19 @@ export function initializeCronJobs(): void {
         } catch (error) {
             logger.error("Database backup failed:", error);
         }
+    });
+
+    // Update premium stories - Every Sunday at 05:00 (5 AM GMT)
+    cron.schedule("0 5 * * 0", async () => {
+        logger.info("Running premium stories update job");
+        try {
+            await updatePremiumStories();
+            logger.info("Premium stories update completed successfully");
+        } catch (error) {
+            logger.error("Premium stories update failed:", error);
+        }
+    }, {
+        timezone: "GMT"
     });
 
     // Cleanup inactive sessions - Every 6 hours

@@ -11,6 +11,19 @@ import { timeAgo } from "../../helper/timeFormatter";
 import { FollowerServices } from "../follower/follower.service";
 import { getImageUrl } from "../../helper/uploadFile";
 
+// Helper function to calculate rating stats
+const calculateRatingStats = (likes: number, dislikes: number) => {
+  const totalRatings = likes + dislikes;
+  const likePercentage = totalRatings > 0 ? ((likes / totalRatings) * 100).toFixed(2) : "0.00";
+  
+  return {
+    likes,
+    dislikes,
+    totalRatings,
+    likePercentage: parseFloat(likePercentage),
+  };
+};
+
 const notifyNearbyUsers = async (
   storyId: string,
   storyAuthorId: string,
@@ -329,6 +342,8 @@ const getAllStorys = async (query: any, userId?: string) => {
         isAnonymous: story.isAnonymous,
         status: story.status,
         isActive: story.isActive,
+        isPremium: story.isPremium,
+        rating: calculateRatingStats(story.likes, story.dislikes),
         author: story.isAnonymous
           ? null
           : {
@@ -1053,6 +1068,140 @@ const adminUpdateStory = async (id: string, payload: Partial<Story>, image?: any
   return story;
 };
 
+// Rate a story (like or dislike)
+const rateStory = async (
+  storyId: string,
+  userId: string,
+  ratingType: "LIKE" | "DISLIKE"
+) => {
+  // Check if story exists
+  const story = await prisma.story.findUnique({
+    where: { id: storyId },
+  });
+
+  if (!story) {
+    throw new ApiError(404, "Story not found");
+  }
+
+  // Check if user already rated this story
+  const existingRating = await prisma.storyRating.findUnique({
+    where: {
+      storyId_userId: {
+        storyId,
+        userId,
+      },
+    },
+  });
+
+  if (existingRating) {
+    // If rating type is same, remove the rating
+    if (existingRating.ratingType === ratingType) {
+      await prisma.storyRating.delete({
+        where: { id: existingRating.id },
+      });
+
+      // Update story counts
+      await prisma.story.update({
+        where: { id: storyId },
+        data: {
+          [ratingType === "LIKE" ? "likes" : "dislikes"]: {
+            decrement: 1,
+          },
+        },
+      });
+
+      return { message: "Rating removed successfully" };
+    }
+
+    // Change rating type
+    await prisma.storyRating.update({
+      where: { id: existingRating.id },
+      data: { ratingType },
+    });
+
+    // Update story counts
+    await prisma.story.update({
+      where: { id: storyId },
+      data: {
+        likes: {
+          [ratingType === "LIKE" ? "increment" : "decrement"]: 1,
+        },
+        dislikes: {
+          [ratingType === "DISLIKE" ? "increment" : "decrement"]: 1,
+        },
+      },
+    });
+
+    return { message: "Rating updated successfully" };
+  }
+
+  // Create new rating
+  await prisma.storyRating.create({
+    data: {
+      storyId,
+      userId,
+      ratingType,
+    },
+  });
+
+  // Update story counts
+  await prisma.story.update({
+    where: { id: storyId },
+    data: {
+      [ratingType === "LIKE" ? "likes" : "dislikes"]: {
+        increment: 1,
+      },
+    },
+  });
+
+  return { message: "Story rated successfully" };
+};
+
+// Get story rating stats
+const getStoryRatingStats = async (storyId: string) => {
+  const story = await prisma.story.findUnique({
+    where: { id: storyId },
+    select: {
+      likes: true,
+      dislikes: true,
+      isPremium: true,
+    },
+  });
+
+  if (!story) {
+    throw new ApiError(404, "Story not found");
+  }
+
+  const totalRatings = story.likes + story.dislikes;
+  const likePercentage =
+    totalRatings > 0 ? ((story.likes / totalRatings) * 100).toFixed(2) : "0.00";
+
+  return {
+    likes: story.likes,
+    dislikes: story.dislikes,
+    totalRatings,
+    likePercentage: parseFloat(likePercentage),
+    isPremium: story.isPremium,
+  };
+};
+
+// Get user's rating for a story
+const getUserStoryRating = async (storyId: string, userId: string) => {
+  const rating = await prisma.storyRating.findUnique({
+    where: {
+      storyId_userId: {
+        storyId,
+        userId,
+      },
+    },
+    select: {
+      ratingType: true,
+    },
+  });
+
+  return rating ? { ratingType: rating.ratingType } : null;
+};
+
 export const StoryServices = {
   createStory,
   getAllStorys,
@@ -1066,4 +1215,7 @@ export const StoryServices = {
   updateStoryStatus,
   getStoriesByStatus,
   adminUpdateStory,
+  rateStory,
+  getStoryRatingStats,
+  getUserStoryRating,
 };

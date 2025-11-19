@@ -90,6 +90,9 @@ model Story{
   approvedAt DateTime?
   rejectedAt DateTime?
   placeName  String?
+  isPremium  Boolean  @default(false)
+  likes      Int      @default(0)
+  dislikes   Int      @default(0)
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
   user       User?    @relation(fields: [userId], references: [id])
@@ -98,11 +101,13 @@ model Story{
   @@map("stories")
   @@index([isActive])
   @@index([createdAt])
+  @@index([isPremium])
   comments Comment[]
   reactions Reaction[]
   storyReports StoryReport[]
   reviewToStories ReviewToStory[]
   savedBy SavedStory[]
+  ratings StoryRating[]
 }
 enum status {
   PENDING
@@ -162,6 +167,26 @@ enum ReactionType {
   LIKE_MEDIUM
   LIKE_HIGH
   LIKE_VERY_HIGH
+}
+
+model StoryRating {
+  id         String       @id @default(auto()) @map("_id") @db.ObjectId
+  storyId    String       @db.ObjectId
+  userId     String       @db.ObjectId
+  ratingType RatingType
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+  story      Story        @relation(fields: [storyId], references: [id], onDelete: Cascade)
+
+  @@unique([storyId, userId])
+  @@map("story_ratings")
+  @@index([storyId])
+  @@index([userId])
+}
+
+enum RatingType {
+  LIKE
+  DISLIKE
 }
 
 model StoryReport {

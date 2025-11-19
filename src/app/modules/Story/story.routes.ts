@@ -36,6 +36,26 @@ router.patch(
   StoryControllers.updateStory
 );
 
+// Rating routes
+router.post(
+  "/rate",
+  auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
+  checkBanned,
+  clearCacheAfterMutation(["cache:*/api/v1/stories*"]),
+  StoryControllers.rateStory
+);
+router.get(
+  "/:id/rating/stats",
+  optionalAuth(),
+  cacheMiddleware(60), // 1 minute cache for rating stats
+  StoryControllers.getStoryRatingStats
+);
+router.get(
+  "/:id/rating/user",
+  auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
+  StoryControllers.getUserStoryRating
+);
+
 // Admin only routes
 router.get(
   "/status/:status",

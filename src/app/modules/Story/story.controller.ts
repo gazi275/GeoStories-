@@ -168,6 +168,47 @@ const adminUpdateStory = catchAsync(async (req, res) => {
   });
 });
 
+const rateStory = catchAsync(async (req, res) => {
+  const { id: userId } = req.user;
+  const { storyId, ratingType } = req.body;
+
+  if (!["LIKE", "DISLIKE"].includes(ratingType)) {
+    throw new ApiError(StatusCodes.BAD_REQUEST, "Invalid rating type. Use LIKE or DISLIKE");
+  }
+
+  const result = await StoryServices.rateStory(storyId, userId, ratingType);
+
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: result.message,
+    data: null,
+  });
+});
+
+const getStoryRatingStats = catchAsync(async (req, res) => {
+  const stats = await StoryServices.getStoryRatingStats(req.params.id);
+
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: "Story rating stats retrieved successfully",
+    data: stats,
+  });
+});
+
+const getUserStoryRating = catchAsync(async (req, res) => {
+  const { id: userId } = req.user;
+  const rating = await StoryServices.getUserStoryRating(req.params.id, userId);
+
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: "User rating retrieved successfully",
+    data: rating,
+  });
+});
+
 export const StoryControllers = {
   createStory,
   getAllStorys,
@@ -181,4 +222,7 @@ export const StoryControllers = {
   updateStoryStatus,
   getStoriesByStatus,
   adminUpdateStory,
+  rateStory,
+  getStoryRatingStats,
+  getUserStoryRating,
 };
