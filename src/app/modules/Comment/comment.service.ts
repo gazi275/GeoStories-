@@ -3,6 +3,7 @@ import { prisma } from "../../../utils/prisma";
 import ApiError from "../../error/ApiErrors";
 import { StatusCodes } from "http-status-codes";
 import { timeAgo } from "../../helper/timeFormatter";
+import { PointsServices } from "../points/points.service";
 
 const createComment = async (payload: any, userId: string) => {
   const { storyId, content } = payload;
@@ -33,6 +34,9 @@ const createComment = async (payload: any, userId: string) => {
       },
     },
   });
+
+  // Add points for comment (1 point if > 50 characters)
+  await PointsServices.handleCommentPoints(userId, content.length);
 
   // Notify story author if it's not their own story
   if (story.userId && story.userId !== userId) {

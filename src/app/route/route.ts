@@ -11,6 +11,7 @@ import { CommentRoutes } from "../modules/Comment/comment.route"
 import { ReactionRoutes } from "../modules/reaction/reaction.route"
 import { StoryReportRoutes } from "../modules/StoryReport/storyReport.route"
 import { StoryRoutes } from "../modules/Story/story.routes"
+import { PointsRoutes } from "../modules/points/points.route"
 
 
 const router = Router()
@@ -62,6 +63,10 @@ const routes = [
     {
         path: "/reactions",
         component: ReactionRoutes
+    },
+    {
+        path: "/points",
+        component: PointsRoutes
     },
 ]
 

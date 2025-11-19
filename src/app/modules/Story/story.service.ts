@@ -160,6 +160,16 @@ const createStory = async (payload: any, userId?: string, image?: any) => {
     },
   });
 
+  // Increment totalStories for the user
+  if (userId) {
+    await prisma.user.update({
+      where: { id: userId },
+      data: {
+        totalStories: { increment: 1 },
+      },
+    });
+  }
+
   if (story.latitude && story.longitude && userId) {
     notifyNearbyUsers(story.id, userId, story.latitude, story.longitude);
   }
