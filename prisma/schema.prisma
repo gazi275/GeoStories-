@@ -33,6 +33,7 @@ model User {
   connectAccountId String?
   subscriptionPlan SubscriptionPlan?
   isVerified       Boolean           @default(false)
+  isBanned         Boolean           @default(false)
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
   receiver         Notifications[]   @relation("receiverDetails")

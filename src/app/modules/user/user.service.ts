@@ -8,6 +8,7 @@ import OTPVerify from "../../helper/OTPVerify";
 import { getImageUrl } from "../../helper/uploadFile";
 import { prisma } from "../../../utils/prisma";
 import { jwtHelpers } from "../../helper/jwtHelper";
+import nodemailer from "nodemailer";
 
 const createUserIntoDB = async (payload: User) => {
   const findUser = await prisma.user.findUnique({
@@ -244,6 +245,88 @@ const deleteUserFromDB = async (id: string) => {
   return result;
 };
 
+const toggleUserBan = async (id: string) => {
+  const user = await prisma.user.findUnique({
+    where: { id },
+    select: { isBanned: true, email: true, name: true }
+  });
+
+  if (!user) {
+    throw new ApiError(StatusCodes.NOT_FOUND, "User not found");
+  }
+
+  const newBanStatus = !user.isBanned;
+
+  // Toggle the ban status
+  const result = await prisma.user.update({
+    where: { id },
+    data: {
+      isBanned: newBanStatus,
+    },
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      role: true,
+      isBanned: true,
+      createdAt: true,
+      updatedAt: true,
+      bio: true,
+      image: true,
+      
+    },
+  });
+
+  // Send email if user is banned
+  if (newBanStatus) {
+    const adminEmail = "gaziazad270@gmail.com";
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: adminEmail,
+        pass: process.env.MAIL_PASS,
+      },
+    });
+
+    const mailOptions = {
+      from: `"Support Team"<${adminEmail}>`,
+      to: user.email,
+      subject: "Account Restricted - Action Required",
+      html: `
+        <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); background-color: #ffffff; border: 1px solid #e0e0e0;">
+          <h2 style="color: #e74c3c; margin-bottom: 10px;">⚠️ Account Restricted</h2>
+          <p style="font-size: 16px; color: #555;">Hello, ${user.name}</p>
+          <p style="font-size: 16px; color: #555;">Your account has been temporarily restricted from performing certain actions.</p>
+          
+          <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; border-radius: 5px;">
+            <p style="margin: 0; color: #856404; font-weight: bold;">Restrictions Applied:</p>
+            <ul style="color: #856404; margin: 10px 0;">
+              <li>Cannot react to stories, comments, or replies</li>
+              <li>Cannot create comments or replies</li>
+              <li>Cannot create new stories</li>
+            </ul>
+          </div>
+
+          <p style="font-size: 16px; color: #555;">If you believe this is a mistake or would like to appeal this decision, please contact our support team.</p>
+          
+          <div style="text-align: center; margin-top: 30px;">
+            <p style="font-size: 14px; color: #999;">Thank you for your understanding.</p>
+            <p style="font-size: 14px; color: #999;">- Support Team</p>
+          </div>
+        </div>
+      `,
+    };
+
+    try {
+      await transporter.sendMail(mailOptions);
+    } catch (error) {
+      console.error("Failed to send ban notification email:", error);
+    }
+  }
+
+  return result;
+};
+
 export const userServices = {
   createUserIntoDB,
   updateUserIntoDB,
@@ -251,4 +334,5 @@ export const userServices = {
   getMyProfile,
   getUserById,
   deleteUserFromDB,
+  toggleUserBan,
 };

@@ -1430,3 +1430,19 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
 2025-11-17 16:54:50 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
 2025-11-17 16:54:50 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
 2025-11-17 16:54:50 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-18 08:49:40 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-18 08:49:40 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-18 08:49:40 [[32minfo[39m]: ✅ User events worker started
+2025-11-18 08:49:40 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-18 08:49:43 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-18 08:49:43 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-18 08:49:43 [[32minfo[39m]:    ✅ Email worker
+2025-11-18 08:49:43 [[32minfo[39m]:    ✅ Notification worker
+2025-11-18 08:49:43 [[32minfo[39m]:    ✅ User events worker
+2025-11-18 08:49:43 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-18 08:49:43 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-18 08:49:43 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-18 08:49:43 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-18 08:49:43 [[32minfo[39m]: 📝 Environment: development
+2025-11-18 08:49:43 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-18 08:49:43 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health

@@ -51,4 +51,24 @@ const deleteMeController = catchAsync(async (req: Request, res: Response) => {
     sendResponse(res, { statusCode: StatusCodes.OK, message: "User deleted successfully", data: result, success: true })
 })
 
-export const userController = { createUserController, updateUserController, changePasswordController, getMyProfileController, getUserByIdController, deleteUserController, deleteMeController }
+const toggleUserBanController = catchAsync(async (req: Request, res: Response) => {
+    const { id } = req.params
+    const result = await userServices.toggleUserBan(id)
+    sendResponse(res, { 
+        statusCode: StatusCodes.OK, 
+        message: result.isBanned ? "User banned successfully" : "User unbanned successfully", 
+        data: result, 
+        success: true 
+    })
+})
+
+export const userController = { 
+    createUserController, 
+    updateUserController, 
+    changePasswordController, 
+    getMyProfileController, 
+    getUserByIdController, 
+    deleteUserController, 
+    deleteMeController,
+    toggleUserBanController 
+}

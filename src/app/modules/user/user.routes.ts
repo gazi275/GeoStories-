@@ -35,6 +35,14 @@ route.patch(
 route.delete("delete-me", auth(), clearCacheAfterMutation(["cache:*/api/v1/users/*"]), userController.deleteMeController);
 route.get("/me", auth(), cacheMiddleware(300), userController.getMyProfileController); // 5 minutes cache
 route.get("/:id", auth(), cacheMiddleware(600), userController.getUserByIdController); // 10 minutes cache
+
+// Admin routes
+route.patch(
+  "/ban/:id",
+  auth(Role.ADMIN, Role.SUPER_ADMIN),
+  clearCacheAfterMutation(["cache:*/api/v1/users/*"]),
+  userController.toggleUserBanController
+);
 route.delete("/:id", auth(Role.ADMIN), clearCacheAfterMutation(["cache:*/api/v1/users/*"]), userController.deleteUserController);
 
 
