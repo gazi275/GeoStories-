@@ -45,6 +45,37 @@ const createUserIntoDB = async (payload: User) => {
   return result;
 };
 
+const getAllUsersFromDB = async (query: any) => {
+  const page = parseInt(query.page as string) || 1;
+  const limit = parseInt(query.limit as string) || 10;
+  const skip = (page - 1) * limit;
+  const users = await prisma.user.findMany({
+    skip,
+    take: limit,
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      role: true,
+      image: true,
+      phoneNumber: true,
+      bio: true,
+      isBanned: true,
+      isVerified: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+  const totalUsers = await prisma.user.count();
+
+  return {
+    users,
+    totalUsers,
+    currentPage: page,
+    totalPages: Math.ceil(totalUsers / limit),
+  };
+};
+
 const changePasswordIntoDB = async (id: string, payload: any) => {
   const findUser = await prisma.user.findUnique({
     where: {
@@ -183,7 +214,7 @@ const getMyProfile = async (id: string) => {
   };
 };
 
-const getUserById = async (id: string) => {
+const getUserById = async (id: string, loggedInUserId?: string) => {
   const result = await prisma.user.findUnique({
     where: {
       id,
@@ -205,8 +236,8 @@ const getUserById = async (id: string) => {
     throw new ApiError(StatusCodes.NOT_FOUND, "User not found");
   }
 
-  // Get user stats
-  const [totalStories, totalFollowers, totalFollowing, totalLikes] = await Promise.all([
+  // Get user stats and follow status
+  const [totalStories, totalFollowers, totalFollowing, totalLikes, followRelation] = await Promise.all([
     prisma.story.count({ where: { userId: id, isActive: true } }),
     prisma.followers.count({ where: { followeeId: id } }),
     prisma.followers.count({ where: { followerId: id } }),
@@ -215,10 +246,17 @@ const getUserById = async (id: string) => {
         story: { userId: id } 
       } 
     }),
+    loggedInUserId ? prisma.followers.findFirst({
+      where: {
+        followerId: loggedInUserId,
+        followeeId: id,
+      }
+    }) : Promise.resolve(null),
   ]);
 
   return {
     ...result,
+    isFollowing: !!followRelation,
     stats: {
       totalStories,
       totalFollowers,
@@ -335,4 +373,5 @@ export const userServices = {
   getUserById,
   deleteUserFromDB,
   toggleUserBan,
+  getAllUsersFromDB,
 };

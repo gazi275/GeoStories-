@@ -5,7 +5,7 @@ import { StatusCodes } from "http-status-codes";
 
 const followUser = catchAsync(async (req, res) => {
   const { id: followerId } = req.user;
-  const { userId: followeeId } = req.body;
+  const { followeeId } = req.body;
 
   const result = await FollowerServices.followUser(followerId, followeeId);
 
@@ -19,7 +19,7 @@ const followUser = catchAsync(async (req, res) => {
 
 const unfollowUser = catchAsync(async (req, res) => {
   const { id: followerId } = req.user;
-  const { userId: followeeId } = req.body;
+  const { followeeId } = req.body;
 
   const result = await FollowerServices.unfollowUser(followerId, followeeId);
 

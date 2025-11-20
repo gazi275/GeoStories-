@@ -16,6 +16,8 @@ route.post(
   userController.createUserController
 );
 
+route.get("/all", auth(Role.ADMIN, Role.SUPER_ADMIN), cacheMiddleware(300), userController.getAllUsersController);
+
 route.patch(
   "/change-password",
   auth(),

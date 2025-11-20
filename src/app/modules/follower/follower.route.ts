@@ -12,7 +12,6 @@ const router = express.Router();
 router.post(
   "/follow",
   auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
-  validateRequest(FollowerValidations.followUserSchema),
   clearCacheAfterMutation(["cache:*/api/v1/followers/*"]),
   FollowerControllers.followUser
 );
@@ -20,7 +19,6 @@ router.post(
 router.post(
   "/unfollow",
   auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
-  validateRequest(FollowerValidations.followUserSchema),
   clearCacheAfterMutation(["cache:*/api/v1/followers/*"]),
   FollowerControllers.unfollowUser
 );

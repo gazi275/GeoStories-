@@ -11,6 +11,10 @@ const createUserController = catchAsync(async (req: Request, res: Response) => {
     sendResponse(res, { statusCode: StatusCodes.CREATED, message: "Please check your email for verification", data: result, success: true })
 })
 
+const getAllUsersController = catchAsync(async (req: Request, res: Response) => {
+    const result = await userServices.getAllUsersFromDB(req.query)
+    sendResponse(res, { statusCode: StatusCodes.OK, message: "Users retrieved successfully", data: result, success: true })
+})  
 
 const changePasswordController = catchAsync(async (req: Request, res: Response) => {
     const { id } = req.user
@@ -35,7 +39,8 @@ const getMyProfileController = catchAsync(async (req: Request, res: Response) =>
 
 const getUserByIdController = catchAsync(async (req: Request, res: Response) => {
     const { id } = req.params
-    const result = await userServices.getUserById(id)
+    const loggedInUserId = req.user?.id
+    const result = await userServices.getUserById(id, loggedInUserId)
     sendResponse(res, { statusCode: StatusCodes.OK, message: "User retrieved successfully", data: result, success: true })
 })
 
@@ -70,5 +75,6 @@ export const userController = {
     getUserByIdController, 
     deleteUserController, 
     deleteMeController,
-    toggleUserBanController 
+    toggleUserBanController,
+    getAllUsersController
 }
