@@ -174,7 +174,7 @@ model Reaction {
 }
 
 enum ReactionType {
-  LIKE_VERY_LOW
+  UNLIKE
   LIKE_LOW
   LIKE_MEDIUM
   LIKE_HIGH

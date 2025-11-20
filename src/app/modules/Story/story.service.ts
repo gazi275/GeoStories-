@@ -24,6 +24,84 @@ const calculateRatingStats = (likes: number, dislikes: number) => {
   };
 };
 
+// Helper function to calculate reaction weights
+const getReactionWeight = (reactionType: string): number => {
+  const weights: { [key: string]: number } = {
+    UNLIKE: 0,
+    LIKE_LOW: 25,
+    LIKE_MEDIUM: 50,
+    LIKE_HIGH: 75,
+    LIKE_VERY_HIGH: 100,
+  };
+  return weights[reactionType] || 0;
+};
+
+// Calculate average reaction score and corresponding type
+const calculateAverageReaction = (reactions: any[]) => {
+  if (!reactions || reactions.length === 0) {
+    return {
+      averageScore: 0,
+      averageReactionType: "UNLIKE",
+      totalReactions: 0,
+      reactionBreakdown: {
+        UNLIKE: 0,
+        LIKE_LOW: 0,
+        LIKE_MEDIUM: 0,
+        LIKE_HIGH: 0,
+        LIKE_VERY_HIGH: 0,
+      },
+    };
+  }
+
+  // Count reactions by type
+  const reactionBreakdown = {
+    UNLIKE: 0,
+    LIKE_LOW: 0,
+    LIKE_MEDIUM: 0,
+    LIKE_HIGH: 0,
+    LIKE_VERY_HIGH: 0,
+  };
+
+  reactions.forEach((reaction) => {
+    const type = reaction.type as keyof typeof reactionBreakdown;
+    if (reactionBreakdown.hasOwnProperty(type)) {
+      reactionBreakdown[type]++;
+    }
+  });
+
+  // Calculate weighted average
+  let totalWeightedScore = 0;
+  let totalReactions = reactions.length;
+
+  Object.entries(reactionBreakdown).forEach(([type, count]) => {
+    const weight = getReactionWeight(type);
+    totalWeightedScore += count * weight;
+  });
+
+  const averageScore = totalReactions > 0 ? totalWeightedScore / totalReactions : 0;
+
+  // Determine reaction type based on average score
+  let averageReactionType = "UNLIKE";
+  if (averageScore >= 80) {
+    averageReactionType = "LIKE_VERY_HIGH"; // 100%
+  } else if (averageScore >= 60) {
+    averageReactionType = "LIKE_HIGH"; // 75%
+  } else if (averageScore >= 40) {
+    averageReactionType = "LIKE_MEDIUM"; // 50%
+  } else if (averageScore >= 20) {
+    averageReactionType = "LIKE_LOW"; // 25%
+  } else {
+    averageReactionType = "UNLIKE"; // 0%
+  }
+
+  return {
+    averageScore: Math.round(averageScore * 100) / 100, // Round to 2 decimals
+    averageReactionType,
+    totalReactions,
+    reactionBreakdown,
+  };
+};
+
 const notifyNearbyUsers = async (
   storyId: string,
   storyAuthorId: string,
@@ -354,6 +432,7 @@ const getAllStorys = async (query: any, userId?: string) => {
         isActive: story.isActive,
         isPremium: story.isPremium,
         rating: calculateRatingStats(story.likes, story.dislikes),
+        reactionStats: calculateAverageReaction(story.reactions),
         author: story.isAnonymous
           ? null
           : {
@@ -518,6 +597,9 @@ const getSingleStory = async (id: string, userId?: string) => {
     return acc;
   }, {});
 
+  // Calculate average reaction with detailed breakdown
+  const reactionStats = calculateAverageReaction(story.reactions);
+
   return {
     id: story.id,
     title: story.title,
@@ -529,6 +611,12 @@ const getSingleStory = async (id: string, userId?: string) => {
     isAnonymous: story.isAnonymous,
     status: story.status,
     isActive: story.isActive,
+    isPremium: story.isPremium,
+    rating: calculateRatingStats(story.likes, story.dislikes),
+    reactionStats: {
+      ...reactionStats,
+      detailedReactions: reactionsByType,
+    },
     author: story.isAnonymous
       ? null
       : {
