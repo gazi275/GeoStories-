@@ -1916,3 +1916,79 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
 2025-11-20 12:54:44 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/notifications*
 2025-11-20 12:54:51 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/notifications?page=1&limit=20
 2025-11-20 12:54:51 [[32minfo[39m]: ::1 - - [20/Nov/2025:06:54:51 +0000] "GET /api/v1/notifications?page=1&limit=20 HTTP/1.1" 200 646 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:14:53 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:14:53 +0000] "POST /api/v1/reactions/story HTTP/1.1" 200 289 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:14:53 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/stories*
+2025-11-20 15:14:53 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/reactions*
+2025-11-20 15:15:22 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories/691d9c842b82023d2f1fc699
+2025-11-20 15:15:23 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:15:23 +0000] "GET /api/v1/stories/691d9c842b82023d2f1fc699 HTTP/1.1" 200 1593 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:29:58 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories/my/stories?page=1&limit=10
+2025-11-20 15:30:01 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:30:01 +0000] "GET /api/v1/stories/my/stories?page=1&limit=10 HTTP/1.1" 200 4318 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:30:19 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:30:19 +0000] "POST /api/v1/stories/save HTTP/1.1" 403 1010 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:30:43 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:30:43 +0000] "POST /api/v1/stories/save HTTP/1.1" 201 1024 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:30:43 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/stories/my/saved*
+2025-11-20 15:30:59 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories/my/saved?page=1&limit=10
+2025-11-20 15:31:00 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:31:00 +0000] "GET /api/v1/stories/my/saved?page=1&limit=10 HTTP/1.1" 200 1287 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:31:28 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:31:28 +0000] "POST /api/v1/stories/rate HTTP/1.1" 200 53 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:31:28 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/stories*
+2025-11-20 15:31:36 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories/691d9c842b82023d2f1fc699/rating/stats
+2025-11-20 15:31:37 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:31:37 +0000] "GET /api/v1/stories/691d9c842b82023d2f1fc699/rating/stats HTTP/1.1" 200 158 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:31:56 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:31:56 +0000] "GET /api/v1/stories/691d9c842b82023d2f1fc699/rating/user HTTP/1.1" 200 92 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:32:08 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:32:08 +0000] "POST /api/v1/comments HTTP/1.1" 403 1010 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:32:13 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:32:13 +0000] "POST /api/v1/comments HTTP/1.1" 403 1010 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:32:33 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-20 15:32:33 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-20 15:32:33 [[32minfo[39m]: ✅ User events worker started
+2025-11-20 15:32:33 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-20 15:32:36 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-20 15:32:36 [[32minfo[39m]:    ✅ Email worker
+2025-11-20 15:32:36 [[32minfo[39m]:    ✅ Notification worker
+2025-11-20 15:32:36 [[32minfo[39m]:    ✅ User events worker
+2025-11-20 15:32:36 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-20 15:32:36 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-20 15:32:36 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-20 15:32:36 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-20 15:32:36 [[32minfo[39m]: 📝 Environment: development
+2025-11-20 15:32:36 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-20 15:32:36 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-20 15:32:37 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-20 15:32:39 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-20 15:32:39 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-20 15:32:39 [[32minfo[39m]: ✅ User events worker started
+2025-11-20 15:32:39 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-20 15:32:40 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-20 15:32:42 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-20 15:32:42 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-20 15:32:42 [[32minfo[39m]: ✅ User events worker started
+2025-11-20 15:32:42 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-20 15:32:46 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-20 15:32:46 [[32minfo[39m]:    ✅ Email worker
+2025-11-20 15:32:46 [[32minfo[39m]:    ✅ Notification worker
+2025-11-20 15:32:46 [[32minfo[39m]:    ✅ User events worker
+2025-11-20 15:32:46 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-20 15:32:46 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-20 15:32:46 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-20 15:32:46 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-20 15:32:46 [[32minfo[39m]: 📝 Environment: development
+2025-11-20 15:32:46 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-20 15:32:46 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-20 15:32:47 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-20 15:32:51 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:32:51 +0000] "POST /api/v1/comments HTTP/1.1" 201 527 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:32:51 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/comments*
+2025-11-20 15:33:27 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:33:27 +0000] "POST /api/v1/comments/reply HTTP/1.1" 201 513 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:33:27 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/comments*
+2025-11-20 15:33:41 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/comments?page=1&limit=10&storyId=691d9c842b82023d2f1fc699
+2025-11-20 15:33:43 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:33:43 +0000] "GET /api/v1/comments?page=1&limit=10&storyId=691d9c842b82023d2f1fc699 HTTP/1.1" 200 947 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:33:59 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/comments/691ee03f1b8d08a9f4da1cba
+2025-11-20 15:34:01 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:34:01 +0000] "GET /api/v1/comments/691ee03f1b8d08a9f4da1cba HTTP/1.1" 200 880 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:34:32 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:34:32 +0000] "POST /api/v1/reactions/comment HTTP/1.1" 200 288 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:34:32 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/reactions*
+2025-11-20 15:34:32 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/comments*
+2025-11-20 15:39:48 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10
+2025-11-20 15:39:54 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:39:54 +0000] "GET /api/v1/stories?page=1&limit=10 HTTP/1.1" 200 1221 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:41:03 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories/691d9c842b82023d2f1fc699
+2025-11-20 15:41:07 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:41:07 +0000] "GET /api/v1/stories/691d9c842b82023d2f1fc699 HTTP/1.1" 200 2913 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:42:28 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:42:28 +0000] "POST /api/v1/reactions/story HTTP/1.1" 200 284 "-" "PostmanRuntime/7.49.1"
+2025-11-20 15:42:28 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/reactions*
+2025-11-20 15:42:28 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/stories*
+2025-11-20 15:42:46 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/notifications?page=1&limit=20
+2025-11-20 15:42:46 [[32minfo[39m]: ::1 - - [20/Nov/2025:09:42:46 +0000] "GET /api/v1/notifications?page=1&limit=20 HTTP/1.1" 200 646 "-" "PostmanRuntime/7.49.1"
