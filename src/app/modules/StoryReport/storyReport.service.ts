@@ -72,6 +72,29 @@ const getAllStoryReports = async (query: any) => {
     where: whereConditions,
     skip,
     take,
+    orderBy: {
+      createdAt: "desc",
+    },
+    include: {
+      story: {
+        select: {
+          id: true,
+          title: true,
+          userId: true,
+          createdAt: true,
+          description: true,
+          image: true,
+        },
+      },
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          image: true,
+        },
+      },
+    },
   });
 
   return {
@@ -89,6 +112,26 @@ const getSingleStoryReport = async (id: string) => {
   const storyReport = await prisma.storyReport.findUnique({
     where: {
       id,
+    },
+    include: {
+      story: {
+        select: {
+          id: true,
+          title: true,
+          userId: true,
+          createdAt: true,
+          description: true,
+          image: true,
+        },
+      },
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          image: true,
+        },
+      },
     },
   });
 

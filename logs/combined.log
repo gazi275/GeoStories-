@@ -2277,3 +2277,57 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
 2025-11-23 09:17:11 [[32minfo[39m]: 📝 Environment: development
 2025-11-23 09:17:11 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
 2025-11-23 09:17:11 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-23 09:18:51 [[32minfo[39m]: ::1 - - [23/Nov/2025:03:18:51 +0000] "GET /api/v1/story-reports?page=1&limit=10 HTTP/1.1" 200 444 "-" "PostmanRuntime/7.49.1"
+2025-11-23 09:19:21 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-23 09:19:21 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-23 09:19:21 [[32minfo[39m]: ✅ User events worker started
+2025-11-23 09:19:21 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-23 09:19:24 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-23 09:19:24 [[32minfo[39m]:    ✅ Email worker
+2025-11-23 09:19:24 [[32minfo[39m]:    ✅ Notification worker
+2025-11-23 09:19:24 [[32minfo[39m]:    ✅ User events worker
+2025-11-23 09:19:24 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-23 09:19:24 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-23 09:19:24 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-23 09:19:24 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-23 09:19:24 [[32minfo[39m]: 📝 Environment: development
+2025-11-23 09:19:24 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-23 09:19:24 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-23 09:19:24 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-23 09:19:26 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-23 09:19:30 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-23 09:19:35 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-23 09:19:36 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-23 09:19:39 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-23 09:19:44 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-23 09:19:44 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-23 09:19:44 [[32minfo[39m]: ✅ User events worker started
+2025-11-23 09:19:44 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-23 09:19:47 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-23 09:19:47 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-23 09:19:47 [[32minfo[39m]:    ✅ Email worker
+2025-11-23 09:19:47 [[32minfo[39m]:    ✅ Notification worker
+2025-11-23 09:19:47 [[32minfo[39m]:    ✅ User events worker
+2025-11-23 09:19:47 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-23 09:19:47 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-23 09:19:47 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-23 09:19:47 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-23 09:19:47 [[32minfo[39m]: 📝 Environment: development
+2025-11-23 09:19:47 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-23 09:19:47 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-23 09:20:01 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-23 09:20:01 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-23 09:20:01 [[32minfo[39m]: ✅ User events worker started
+2025-11-23 09:20:01 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-23 09:20:04 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-23 09:20:04 [[32minfo[39m]:    ✅ Email worker
+2025-11-23 09:20:04 [[32minfo[39m]:    ✅ Notification worker
+2025-11-23 09:20:04 [[32minfo[39m]:    ✅ User events worker
+2025-11-23 09:20:04 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-23 09:20:04 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-23 09:20:04 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-23 09:20:04 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-23 09:20:04 [[32minfo[39m]: 📝 Environment: development
+2025-11-23 09:20:04 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-23 09:20:04 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-23 09:20:04 [[32minfo[39m]: ✅ MongoDB Connected Successfully
