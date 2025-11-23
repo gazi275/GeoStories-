@@ -67,6 +67,7 @@ model User {
   commentReactions CommentReaction[]
   approvedStories Story[] @relation("approvedByUser")
   shares UserShare[]
+  commentReports CommentReport[]
 }
 
 model Otp {
@@ -140,6 +141,7 @@ model Comment {
   @@map("comments")
   replies Reply[]
   commentReactions CommentReaction[]
+  commentReports CommentReport[]
 }
 
 model Reply {
@@ -213,6 +215,20 @@ model StoryReport {
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("storyReports")
+}
+
+model CommentReport {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  commentId  String   @db.ObjectId
+  userId     String   @db.ObjectId
+  reason     String
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  comment    Comment  @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("commentReports")
 }
 
 model ReviewToStory {

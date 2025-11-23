@@ -5,10 +5,10 @@ import { StoryReportControllers } from './storyReport.controller';
 
 const router = express.Router();
 
-router.post('/', auth(Role.ADMIN, Role.SUPER_ADMIN), StoryReportControllers.createStoryReport);
+router.post('/', auth(), StoryReportControllers.createStoryReport);
 router.get('/', StoryReportControllers.getAllStoryReports);
 router.get('/:id', StoryReportControllers.getSingleStoryReport);
-router.patch('/:id', auth(Role.ADMIN, Role.SUPER_ADMIN), StoryReportControllers.updateStoryReport);
+router.patch('/:id', auth(), StoryReportControllers.updateStoryReport);
 router.delete('/:id', auth(Role.ADMIN, Role.SUPER_ADMIN), StoryReportControllers.deleteStoryReport);
 
 export const StoryReportRoutes = router;
