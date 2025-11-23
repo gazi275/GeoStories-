@@ -757,3 +757,34 @@ ReferenceError: SearchRoutes is not defined
     at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
     at Module.load (node:internal/modules/cjs/loader:1465:32)
     at Function._load (node:internal/modules/cjs/loader:1282:12)
+2025-11-23 09:15:30 [[31merror[39m]: uncaughtException: Missing initializer in const declaration
+C:\Smt\jayJulianpayne\src\app\modules\StoryReport\storyReport.controller.ts:20
+    const user;
+          ^^^^
+
+SyntaxError: Missing initializer in const declaration
+    at wrapSafe (node:internal/modules/cjs/loader:1662:18)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1704:20)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12) {"error":{},"exception":true,"date":"Sun Nov 23 2025 09:15:30 GMT+0600 (Bangladesh Standard Time)","process":{"pid":1988,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":122871808,"heapTotal":79519744,"heapUsed":46619816,"external":21193029,"arrayBuffers":18516164}},"os":{"loadavg":[0,0,0],"uptime":3527.031},"trace":[{"column":18,"file":"node:internal/modules/cjs/loader","function":"wrapSafe","line":1662,"method":null,"native":false},{"column":20,"file":"node:internal/modules/cjs/loader","function":null,"line":1704,"method":null,"native":false},{"column":25,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\source-map-support\\source-map-support.js","function":"Module._compile","line":568,"method":"_compile","native":false},{"column":33,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-5020346713301811.js","function":"Module.m._compile","line":69,"method":"_compile","native":false},{"column":10,"file":"node:internal/modules/cjs/loader","function":null,"line":1895,"method":null,"native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-5020346713301811.js","function":"require.extensions..jsx.require.extensions..js","line":114,"method":".js","native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-5020346713301811.js","function":"require.extensions.<computed>","line":71,"method":"<computed>","native":false},{"column":13,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\ts-node-dev\\lib\\hook.js","function":"Object.nodeDevHook [as .ts]","line":63,"method":"ts]","native":false},{"column":32,"file":"node:internal/modules/cjs/loader","function":"Module.load","line":1465,"method":"load","native":false},{"column":12,"file":"node:internal/modules/cjs/loader","function":"Function._load","line":1282,"method":"_load","native":false}]}
+C:\Smt\jayJulianpayne\src\app\modules\StoryReport\storyReport.controller.ts:20
+    const user;
+          ^^^^
+
+SyntaxError: Missing initializer in const declaration
+    at wrapSafe (node:internal/modules/cjs/loader:1662:18)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1704:20)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)

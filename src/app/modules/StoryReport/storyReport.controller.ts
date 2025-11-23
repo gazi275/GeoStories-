@@ -3,12 +3,13 @@ import sendResponse from "../../middleware/sendResponse"
 import { StoryReportServices } from "./storyReport.service"
 
 const createStoryReport = catchAsync(async (req, res) => {
-  const storyReport = await StoryReportServices.createStoryReport(req.body)
+  const userId = req.user.id
+  const storyReport = await StoryReportServices.createStoryReport(userId, req.body)
 
   sendResponse(res, {
     statusCode: 200,
     success: true,
-    message: "StoryReport created successfully",
+    message: "Story reported successfully",
     data: storyReport,
   })
 })

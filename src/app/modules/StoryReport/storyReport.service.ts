@@ -1,10 +1,57 @@
 import { StoryReport } from "@prisma/client";
 import { prisma } from "../../../utils/prisma";
-import ApiError from "../../error/ApiErrors"
+import ApiError from "../../error/ApiErrors";
+import { StatusCodes } from "http-status-codes";
 
-const createStoryReport = async (payload: StoryReport) => {
+const createStoryReport = async (userId: string, payload: { storyId: string; reason: string; notes?: string }) => {
+  // Check if story exists
+  const story = await prisma.story.findUnique({
+    where: { id: payload.storyId },
+  });
+
+  if (!story) {
+    throw new ApiError(StatusCodes.NOT_FOUND, "Story not found");
+  }
+
+  // Check if user already reported this story
+  const existingReport = await prisma.storyReport.findFirst({
+    where: {
+      storyId: payload.storyId,
+      userId,
+    },
+  });
+
+  if (existingReport) {
+    throw new ApiError(StatusCodes.BAD_REQUEST, "You have already reported this story");
+  }
+
   const storyReport = await prisma.storyReport.create({
-    data: payload,
+    data: {
+      userId,
+      storyId: payload.storyId,
+      reason: payload.reason,
+      notes: payload.notes,
+    },
+    include: {
+      story: {
+        select: {
+          id: true,
+          title: true,
+          userId: true,
+          createdAt: true,
+          description: true,
+          image: true,
+        },
+      },
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          image: true,
+        },
+      },
+    },
   });
   return storyReport;
 };
