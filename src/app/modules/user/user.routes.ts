@@ -10,7 +10,7 @@ import { cacheMiddleware, clearCacheAfterMutation } from "../../middleware/cache
 
 const route = Router();
 
-
+  
 route.post(
   "/create",
   userController.createUserController

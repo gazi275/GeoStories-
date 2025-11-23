@@ -37,7 +37,7 @@ async function main() {
     }
 
     // Start server
-    server = app.listen(port, () => {
+    server = app.listen(port,"0.0.0.0", () => {
       logger.info(`🚀 Server is running on port ${port}`);
       logger.info(`📝 Environment: ${config.NODE_ENV}`);
       logger.info(`📚 API Docs: http://localhost:${port}/api-docs`);
