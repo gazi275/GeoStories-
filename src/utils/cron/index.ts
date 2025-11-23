@@ -95,49 +95,7 @@ export function initializeCronJobs(): void {
     });
 
     // Send reminder notifications - Every day at 09:00 (9 AM)
-    cron.schedule("0 9 * * *", async () => {
-        logger.info("Running reminder notifications job");
-        try {
-            // Get all bookings for today
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const tomorrow = new Date(today);
-            tomorrow.setDate(tomorrow.getDate() + 1);
-
-            const bookings = await prisma.booking.findMany({
-                where: {
-                    date: {
-                        gte: today,
-                        lt: tomorrow,
-                    },
-                    status: "PENDING",
-                },
-                include: {
-                    serviceDetails: true,
-                },
-            });
-
-            logger.info(
-                `Found ${bookings.length} bookings to send reminders for`
-            );
-
-            // Send reminders (integrate with your notification system)
-            for (const booking of bookings) {
-                await prisma.notifications.create({
-                    data: {
-                        receiverId: booking.userId,
-                        title: "Booking Reminder",
-                        body: `Your booking for ${booking.serviceDetails.name} is scheduled for today`,
-                    },
-                });
-            }
-
-            logger.info("Reminder notifications sent successfully");
-        } catch (error) {
-            logger.error("Reminder notifications failed:", error);
-        }
-    });
-
+    
     logger.info("All cron jobs initialized successfully");
 }
 

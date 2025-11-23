@@ -309,13 +309,21 @@ const updateComment = async (id: string, payload: Partial<Comment>) => {
   return comment;
 };
 
-const deleteComment = async (id: string) => {
+const deleteComment = async (id: string, userId: string, userRole: string) => {
   const comment = await prisma.comment.findUnique({
     where: { id },
   });
 
   if (!comment) {
     throw new ApiError(StatusCodes.NOT_FOUND, "Comment not found");
+  }
+
+  // Check if user is the comment owner or admin
+  const isOwner = comment.userId === userId;
+  const isAdmin = userRole === 'ADMIN' || userRole === 'SUPER_ADMIN';
+
+  if (!isOwner && !isAdmin) {
+    throw new ApiError(StatusCodes.FORBIDDEN, "You don't have permission to delete this comment");
   }
 
   await prisma.comment.delete({
@@ -325,13 +333,21 @@ const deleteComment = async (id: string) => {
   return comment;
 };
 
-const deleteReply = async (id: string) => {
+const deleteReply = async (id: string, userId: string, userRole: string) => {
   const reply = await prisma.reply.findUnique({
     where: { id },
   });
 
   if (!reply) {
     throw new ApiError(StatusCodes.NOT_FOUND, "Reply not found");
+  }
+
+  // Check if user is the reply owner or admin
+  const isOwner = reply.userId === userId;
+  const isAdmin = userRole === 'ADMIN' || userRole === 'SUPER_ADMIN';
+
+  if (!isOwner && !isAdmin) {
+    throw new ApiError(StatusCodes.FORBIDDEN, "You don't have permission to delete this reply");
   }
 
   await prisma.reply.delete({

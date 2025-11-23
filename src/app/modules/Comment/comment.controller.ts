@@ -61,7 +61,8 @@ const updateComment = catchAsync(async (req, res) => {
 });
 
 const deleteComment = catchAsync(async (req, res) => {
-  const comment = await CommentServices.deleteComment(req.params.id);
+  const { id: userId, role: userRole } = req.user;
+  const comment = await CommentServices.deleteComment(req.params.id, userId, userRole);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -72,7 +73,8 @@ const deleteComment = catchAsync(async (req, res) => {
 });
 
 const deleteReply = catchAsync(async (req, res) => {
-  const reply = await CommentServices.deleteReply(req.params.id);
+  const { id: userId, role: userRole } = req.user;
+  const reply = await CommentServices.deleteReply(req.params.id, userId, userRole);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
