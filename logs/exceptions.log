@@ -711,3 +711,49 @@ src/app/modules/Comment/comment.route.ts(11,57): error TS1003: Identifier expect
     at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
     at Module.load (node:internal/modules/cjs/loader:1465:32)
     at Function._load (node:internal/modules/cjs/loader:1282:12)
+2025-11-23 08:55:28 [[31merror[39m]: uncaughtException: Cannot read properties of undefined (reading 'globalSearch')
+TypeError: Cannot read properties of undefined (reading 'globalSearch')
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\modules\search\search.routes.ts:13:42)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12) {"error":{},"exception":true,"date":"Sun Nov 23 2025 08:55:28 GMT+0600 (Bangladesh Standard Time)","process":{"pid":13820,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":93536256,"heapTotal":61231104,"heapUsed":40913160,"external":20866435,"arrayBuffers":18434162}},"os":{"loadavg":[0,0,0],"uptime":2324.812},"trace":[{"column":42,"file":"C:\\Smt\\jayJulianpayne\\src\\app\\modules\\search\\search.routes.ts","function":null,"line":13,"method":null,"native":false},{"column":14,"file":"node:internal/modules/cjs/loader","function":null,"line":1730,"method":null,"native":false},{"column":25,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\source-map-support\\source-map-support.js","function":"Module._compile","line":568,"method":"_compile","native":false},{"column":33,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-5020346713301811.js","function":"Module.m._compile","line":69,"method":"_compile","native":false},{"column":10,"file":"node:internal/modules/cjs/loader","function":null,"line":1895,"method":null,"native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-5020346713301811.js","function":"require.extensions..jsx.require.extensions..js","line":114,"method":".js","native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-5020346713301811.js","function":"require.extensions.<computed>","line":71,"method":"<computed>","native":false},{"column":13,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\ts-node-dev\\lib\\hook.js","function":"Object.nodeDevHook [as .ts]","line":63,"method":"ts]","native":false},{"column":32,"file":"node:internal/modules/cjs/loader","function":"Module.load","line":1465,"method":"load","native":false},{"column":12,"file":"node:internal/modules/cjs/loader","function":"Function._load","line":1282,"method":"_load","native":false}]}
+TypeError: Cannot read properties of undefined (reading 'globalSearch')
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\modules\search\search.routes.ts:13:42)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+2025-11-23 08:55:47 [[31merror[39m]: uncaughtException: SearchRoutes is not defined
+ReferenceError: SearchRoutes is not defined
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\route\route.ts:46:20)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12) {"error":{},"exception":true,"date":"Sun Nov 23 2025 08:55:47 GMT+0600 (Bangladesh Standard Time)","process":{"pid":21540,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":121307136,"heapTotal":78471168,"heapUsed":47135512,"external":21196704,"arrayBuffers":18524142}},"os":{"loadavg":[0,0,0],"uptime":2343.625},"trace":[{"column":20,"file":"C:\\Smt\\jayJulianpayne\\src\\app\\route\\route.ts","function":null,"line":46,"method":null,"native":false},{"column":14,"file":"node:internal/modules/cjs/loader","function":null,"line":1730,"method":null,"native":false},{"column":25,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\source-map-support\\source-map-support.js","function":"Module._compile","line":568,"method":"_compile","native":false},{"column":33,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-5020346713301811.js","function":"Module.m._compile","line":69,"method":"_compile","native":false},{"column":10,"file":"node:internal/modules/cjs/loader","function":null,"line":1895,"method":null,"native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-5020346713301811.js","function":"require.extensions..jsx.require.extensions..js","line":114,"method":".js","native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-5020346713301811.js","function":"require.extensions.<computed>","line":71,"method":"<computed>","native":false},{"column":13,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\ts-node-dev\\lib\\hook.js","function":"Object.nodeDevHook [as .ts]","line":63,"method":"ts]","native":false},{"column":32,"file":"node:internal/modules/cjs/loader","function":"Module.load","line":1465,"method":"load","native":false},{"column":12,"file":"node:internal/modules/cjs/loader","function":"Function._load","line":1282,"method":"_load","native":false}]}
+ReferenceError: SearchRoutes is not defined
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\route\route.ts:46:20)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-5020346713301811.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)

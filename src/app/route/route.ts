@@ -2,7 +2,7 @@ import { Router } from "express"
 import { authRoutes } from "../modules/auth/auth.routes"
 import { NotificationsRouters } from "../modules/notifications/notification.routes"
 import { paymentRoutes } from "../modules/payment/payment.routes"
-import { SearchRoutes } from "../modules/search/search.routes"
+
 import { UploadRoutes } from "../modules/upload/upload.route"
 import { userRoutes } from "../modules/user/user.routes"
 import { webhookRouter } from "../modules/webhook/webhook.Routes"
@@ -40,10 +40,6 @@ const routes = [
     {
         path: "/webhook",
         component: webhookRouter
-    },
-    {
-        path: "/search",
-        component: SearchRoutes
     },
     {
         path: "/followers",
