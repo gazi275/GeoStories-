@@ -25,11 +25,11 @@ const s3Storage = multerS3({
 });
 
 const imageFilter = (req: any, file: any, cb: any) => {
-  const allowedMimes = ["image/png", "image/jpeg", "image/jpg"];
+  const allowedMimes = ["image/png", "image/jpeg", "image/jpg", "image/webp", "image/gif", "image/svg+xml", "image/tiff", "image/bmp"];
 
   if (!allowedMimes.includes(file.mimetype)) {
     return cb(
-      new Error("Invalid file type. Only PNG, JPG, and JPEG are allowed."),
+      new Error("Invalid file type. Only PNG, JPG, JPEG, WEBP, GIF, SVG, TIFF, and BMP are allowed."),
       false
     );
   }
