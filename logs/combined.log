@@ -3193,3 +3193,5 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
 2025-11-24 10:54:49 [[32minfo[39m]: 127.0.0.1 - - [24/Nov/2025:04:54:49 +0000] "GET / HTTP/1.1" 200 68 "http://127.0.0.1:5500/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
 2025-11-24 10:54:51 [[32minfo[39m]: 127.0.0.1 - - [24/Nov/2025:04:54:51 +0000] "GET / HTTP/1.1" 200 68 "http://127.0.0.1:5500/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
 2025-11-24 10:54:51 [[32minfo[39m]: 127.0.0.1 - - [24/Nov/2025:04:54:51 +0000] "GET / HTTP/1.1" 200 68 "http://127.0.0.1:5500/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+2025-11-24 10:57:59 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/users/me
+2025-11-24 10:58:04 [[32minfo[39m]: 10.0.10.192 - - [24/Nov/2025:04:58:04 +0000] "GET /api/v1/users/me HTTP/1.1" 200 1043 "-" "PostmanRuntime/7.49.1"
