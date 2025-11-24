@@ -259,7 +259,8 @@ const getAllStorys = async (query: any, userId?: string) => {
     page = 1,
     limit = 10,
     search,
-    place,
+    latitude,
+    longitude,
     radius = 5,
     status,
     userId: filterByUserId,
@@ -278,6 +279,34 @@ const getAllStorys = async (query: any, userId?: string) => {
   } else {
     whereConditions.status = "APPROVED"; // Default to showing only approved stories
   }
+
+  // Get user's content preferences if logged in
+  let userContentPreferences = { isPGContent: false, isRContent: false };
+  if (userId) {
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { isPGContent: true, isRContent: true },
+    });
+    if (user) {
+      userContentPreferences = user;
+    }
+  }
+
+  // Apply content filtering based on user preferences
+  // If user has isPGContent = false, exclude PG content stories
+  // If user has isRContent = false, exclude R content stories
+  const contentFilter: any = {};
+  
+  if (!userContentPreferences.isPGContent) {
+    contentFilter.isPGContent = false;
+  }
+  
+  if (!userContentPreferences.isRContent) {
+    contentFilter.isRContent = false;
+  }
+
+  // Merge content filter with where conditions
+  Object.assign(whereConditions, contentFilter);
 
   if (search) {
     whereConditions.OR = [
@@ -307,14 +336,14 @@ const getAllStorys = async (query: any, userId?: string) => {
   let stories: any[] = [];
   let totalCount = 0;
 
-  if (place) {
-    const coordinates = getCoordinatesFromPlace(place);
+  // Check if lat/lon coordinates are provided
+  if (latitude && longitude) {
+    const lat = parseFloat(latitude);
+    const lon = parseFloat(longitude);
+    const searchRadius = parseFloat(radius);
 
-    if (!coordinates) {
-      throw new ApiError(
-        400,
-        `Location "${place}" not found. Please try a different location.`
-      );
+    if (isNaN(lat) || isNaN(lon)) {
+      throw new ApiError(400, "Invalid latitude or longitude values");
     }
 
     const allStories = await prisma.story.findMany({
@@ -345,11 +374,11 @@ const getAllStorys = async (query: any, userId?: string) => {
     const filteredStories = allStories.filter((story) => {
       if (story.latitude && story.longitude) {
         return isWithinRadius(
-          coordinates.latitude,
-          coordinates.longitude,
+          lat,
+          lon,
           story.latitude,
           story.longitude,
-          Number(radius)
+          searchRadius
         );
       }
       return false;
@@ -1325,6 +1354,113 @@ const getUserStoryRating = async (storyId: string, userId: string) => {
   return rating ? { ratingType: rating.ratingType } : null;
 };
 
+const getUserStories = async (userId: string, query: any) => {
+  const {
+    page = 1,
+    limit = 10,
+    sortBy,
+  } = query;
+
+  const skip = (Number(page) - 1) * Number(limit);
+  const take = Number(limit);
+
+  // Determine orderBy based on sortBy parameter
+  let orderBy: any = { createdAt: "desc" }; // Default: newest first
+  
+  if (sortBy === "oldest") {
+    orderBy = { createdAt: "asc" };
+  } else if (sortBy === "mostLiked") {
+    orderBy = { likes: "desc" };
+  }
+
+  const totalCount = await prisma.story.count({
+    where: {
+      userId,
+      isActive: true,
+    },
+  });
+
+  const stories = await prisma.story.findMany({
+    where: {
+      userId,
+      isActive: true,
+    },
+    skip,
+    take,
+    include: {
+      user: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          image: true,
+        },
+      },
+      reactions: true,
+      comments: true,
+      _count: {
+        select: {
+          reactions: true,
+          comments: true,
+        },
+      },
+    },
+    orderBy,
+  });
+
+  const enrichedStories = stories.map((story) => {
+    return {
+      id: story.id,
+      title: story.title,
+      description: story.description,
+      image: story.image,
+      imageLink: story.imageLink,
+      tags: story.tags,
+      placeName: story.placeName,
+      isAnonymous: story.isAnonymous,
+      status: story.status,
+      isActive: story.isActive,
+      isPremium: story.isPremium,
+      rating: calculateRatingStats(story.likes, story.dislikes),
+      reactionStats: calculateAverageReaction(story.reactions),
+      author: story.isAnonymous
+        ? null
+        : {
+            id: story.user?.id,
+            name: story.user?.name,
+            email: story.user?.email,
+            image: story.user?.image,
+          },
+      totalLikes: story._count.reactions,
+      totalComments: story._count.comments,
+      timeAgo: timeAgo(story.createdAt),
+      createdAt: story.createdAt,
+      updatedAt: story.updatedAt,
+    };
+  });
+
+  // Apply custom sorting based on sortBy parameter
+  let sortedStories = [...enrichedStories];
+  
+  if (sortBy === "topRated") {
+    sortedStories.sort((a, b) => b.rating.likePercentage - a.rating.likePercentage);
+  } else if (sortBy === "trending") {
+    sortedStories.sort((a, b) => b.reactionStats.averageScore - a.reactionStats.averageScore);
+  } else if (sortBy === "mostCommented") {
+    sortedStories.sort((a, b) => b.totalComments - a.totalComments);
+  }
+
+  return {
+    meta: {
+      page: Number(page),
+      limit: Number(limit),
+      totalCount,
+      totalPages: Math.ceil(totalCount / Number(limit)),
+    },
+    data: sortedStories,
+  };
+};
+
 export const StoryServices = {
   createStory,
   getAllStorys,
@@ -1341,4 +1477,5 @@ export const StoryServices = {
   rateStory,
   getStoryRatingStats,
   getUserStoryRating,
+  getUserStories,
 };

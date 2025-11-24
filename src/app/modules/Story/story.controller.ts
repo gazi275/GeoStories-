@@ -209,6 +209,17 @@ const getUserStoryRating = catchAsync(async (req, res) => {
   });
 });
 
+const getUserStories = catchAsync(async (req, res) => {
+  const stories = await StoryServices.getUserStories(req.params.userId, req.query);
+
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: "User stories retrieved successfully",
+    data: stories,
+  });
+});
+
 export const StoryControllers = {
   createStory,
   getAllStorys,
@@ -225,4 +236,5 @@ export const StoryControllers = {
   rateStory,
   getStoryRatingStats,
   getUserStoryRating,
+  getUserStories,
 };

@@ -3195,3 +3195,245 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
 2025-11-24 10:54:51 [[32minfo[39m]: 127.0.0.1 - - [24/Nov/2025:04:54:51 +0000] "GET / HTTP/1.1" 200 68 "http://127.0.0.1:5500/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
 2025-11-24 10:57:59 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/users/me
 2025-11-24 10:58:04 [[32minfo[39m]: 10.0.10.192 - - [24/Nov/2025:04:58:04 +0000] "GET /api/v1/users/me HTTP/1.1" 200 1043 "-" "PostmanRuntime/7.49.1"
+2025-11-24 11:06:02 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/users/691a92ebd4c5da56765f88aa
+2025-11-24 11:06:07 [[32minfo[39m]: 10.0.10.192 - - [24/Nov/2025:05:06:07 +0000] "GET /api/v1/users/691a92ebd4c5da56765f88aa HTTP/1.1" 200 535 "-" "PostmanRuntime/7.49.1"
+2025-11-24 11:12:24 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 11:12:24 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 11:12:24 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 11:12:24 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 11:12:26 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 11:12:27 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 11:12:27 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 11:12:27 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 11:12:27 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 11:12:27 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 11:12:27 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 11:12:27 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 11:12:27 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 11:12:27 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 11:12:27 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 11:12:27 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 11:12:40 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 11:12:40 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 11:12:40 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 11:12:40 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 11:12:43 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 11:12:43 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 11:12:43 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 11:12:43 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 11:12:43 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 11:12:43 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 11:12:43 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 11:12:43 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 11:12:43 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 11:12:43 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 11:12:43 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 11:12:43 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 11:12:51 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 11:12:51 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 11:12:51 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 11:12:51 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 11:12:54 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 11:12:54 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 11:12:54 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 11:12:54 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 11:12:54 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 11:12:54 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 11:12:54 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 11:12:54 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 11:12:54 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 11:12:54 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 11:12:54 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 11:12:54 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 11:20:14 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/users/all?page=1&limit=10
+2025-11-24 11:20:17 [[32minfo[39m]: 10.0.10.192 - - [24/Nov/2025:05:20:17 +0000] "GET /api/v1/users/all?page=1&limit=10 HTTP/1.1" 200 1807 "-" "PostmanRuntime/7.49.1"
+2025-11-24 11:20:18 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:20:18 +0000] "POST /api/v1/users/create HTTP/1.1" 201 267 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:20:29 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories/user/691a92ebd4c5da56765f88aa
+2025-11-24 11:20:30 [[32minfo[39m]: 10.0.10.192 - - [24/Nov/2025:05:20:30 +0000] "GET /api/v1/stories/user/691a92ebd4c5da56765f88aa HTTP/1.1" 200 5883 "-" "PostmanRuntime/7.49.1"
+2025-11-24 11:20:44 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:20:44 +0000] "POST /api/v1/auth/verify-otp HTTP/1.1" 200 299 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:20:57 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:20:57 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 530 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:34:11 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 11:34:11 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 11:34:11 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 11:34:11 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 11:34:14 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 11:34:14 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 11:34:14 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 11:34:14 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 11:34:14 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 11:34:14 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 11:34:14 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 11:34:14 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 11:34:14 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 11:34:14 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 11:34:14 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 11:34:14 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 11:35:51 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10&status=PENDING&sortBy=trending
+2025-11-24 11:35:52 [[32minfo[39m]: 10.0.10.192 - - [24/Nov/2025:05:35:52 +0000] "GET /api/v1/stories?page=1&limit=10&status=PENDING&sortBy=trending HTTP/1.1" 200 2134 "-" "PostmanRuntime/7.49.1"
+2025-11-24 11:35:58 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10&sortBy=trending
+2025-11-24 11:36:00 [[32minfo[39m]: 10.0.10.192 - - [24/Nov/2025:05:36:00 +0000] "GET /api/v1/stories?page=1&limit=10&sortBy=trending HTTP/1.1" 200 2032 "-" "PostmanRuntime/7.49.1"
+2025-11-24 11:36:02 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:36:02 +0000] "POST /api/v1/users/create HTTP/1.1" 201 265 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:36:31 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:36:31 +0000] "POST /api/v1/auth/verify-otp HTTP/1.1" 200 297 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:36:59 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:36:59 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 526 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:38:59 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10
+2025-11-24 11:39:03 [[32minfo[39m]: 10.0.10.192 - - [24/Nov/2025:05:39:03 +0000] "GET /api/v1/stories?page=1&limit=10 HTTP/1.1" 200 2032 "-" "PostmanRuntime/7.49.1"
+2025-11-24 11:39:35 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10&sortBy=topRated
+2025-11-24 11:39:37 [[32minfo[39m]: 10.0.10.192 - - [24/Nov/2025:05:39:37 +0000] "GET /api/v1/stories?page=1&limit=10&sortBy=topRated HTTP/1.1" 200 2032 "-" "PostmanRuntime/7.49.1"
+2025-11-24 11:39:47 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:39:47 +0000] "POST /api/v1/users/create HTTP/1.1" 201 265 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:40:14 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:40:14 +0000] "POST /api/v1/auth/verify-otp HTTP/1.1" 200 297 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:40:22 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:40:22 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 526 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:49:05 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:49:05 +0000] "POST /api/v1/users/create HTTP/1.1" 201 265 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:49:34 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:49:34 +0000] "POST /api/v1/auth/verify-otp HTTP/1.1" 200 297 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:49:42 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:49:42 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 526 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:55:50 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:55:50 +0000] "POST /api/v1/users/create HTTP/1.1" 201 267 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:56:26 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:56:26 +0000] "POST /api/v1/auth/verify-otp HTTP/1.1" 200 299 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:56:39 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:56:39 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 530 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:59:18 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:59:18 +0000] "POST /api/v1/users/create HTTP/1.1" 201 265 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:59:48 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:59:48 +0000] "POST /api/v1/auth/verify-otp HTTP/1.1" 200 297 "-" "Dart/3.10 (dart:io)"
+2025-11-24 11:59:55 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:05:59:55 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 526 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:02:29 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:02:29 +0000] "POST /api/v1/users/create HTTP/1.1" 201 265 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:02:51 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:02:51 +0000] "POST /api/v1/auth/verify-otp HTTP/1.1" 200 297 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:02:58 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:02:58 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 526 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:06:45 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:06:45 +0000] "POST /api/v1/users/create HTTP/1.1" 201 265 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:07:07 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:07:07 +0000] "POST /api/v1/auth/verify-otp HTTP/1.1" 200 297 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:07:16 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:07:16 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 526 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:07:58 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 12:07:58 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 12:07:58 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 12:07:58 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:08:01 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 12:08:01 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 12:08:01 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 12:08:01 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 12:08:01 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 12:08:01 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 12:08:01 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 12:08:01 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 12:08:01 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 12:08:01 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 12:08:01 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 12:08:01 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 12:09:24 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:09:43 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:10:05 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:10:08 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:13:08 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 12:13:08 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 12:13:08 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 12:13:09 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:13:12 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 12:13:12 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 12:13:12 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 12:13:12 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 12:13:12 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 12:13:12 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 12:13:12 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 12:13:12 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 12:13:12 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 12:13:12 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 12:13:12 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 12:13:12 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 12:13:26 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 12:13:26 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 12:13:26 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 12:13:26 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:13:28 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 12:13:29 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 12:13:29 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 12:13:29 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 12:13:29 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 12:13:29 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 12:13:29 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 12:13:29 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 12:13:29 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 12:13:29 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 12:13:29 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 12:13:29 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 12:13:52 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:13:52 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 689 "-" "PostmanRuntime/7.49.1"
+2025-11-24 12:13:58 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/users/me
+2025-11-24 12:14:00 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:14:00 +0000] "GET /api/v1/users/me HTTP/1.1" 200 1042 "-" "PostmanRuntime/7.49.1"
+2025-11-24 12:18:13 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 12:18:13 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 12:18:13 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 12:18:13 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:18:16 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 12:18:17 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 12:18:17 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 12:18:17 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 12:18:17 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 12:18:17 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 12:18:17 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 12:18:17 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 12:18:17 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 12:18:17 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 12:18:17 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 12:18:17 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 12:18:23 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 12:18:23 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 12:18:23 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 12:18:23 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:18:26 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 12:18:26 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 12:18:26 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 12:18:26 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 12:18:26 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 12:18:26 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 12:18:26 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 12:18:26 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 12:18:26 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 12:18:26 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 12:18:26 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 12:18:26 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 12:24:31 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:24:31 +0000] "GET /api/v1/users/me HTTP/1.1" 401 977 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:28:54 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 12:28:54 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 12:28:54 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 12:28:54 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:28:57 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 12:28:57 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 12:28:57 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 12:28:57 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 12:28:57 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 12:28:57 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 12:28:57 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 12:28:57 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 12:28:57 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 12:28:57 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 12:28:57 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 12:28:57 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 12:39:11 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 12:39:11 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 12:39:11 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 12:39:11 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:39:14 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 12:39:14 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 12:39:14 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 12:39:14 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 12:39:14 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 12:39:14 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 12:39:14 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 12:39:14 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 12:39:14 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 12:39:14 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 12:39:14 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 12:39:14 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 12:40:03 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 12:40:03 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 12:40:03 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 12:40:03 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:40:06 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 12:40:06 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 12:40:06 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 12:40:06 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 12:40:06 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 12:40:06 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 12:40:06 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 12:40:06 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 12:40:06 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 12:40:06 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 12:40:06 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 12:40:06 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 12:40:15 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:40:15 +0000] "GET /api/v1/users/me HTTP/1.1" 401 977 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:40:53 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:40:53 +0000] "PATCH /api/v1/users/me HTTP/1.1" 200 907 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:40:53 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/users/me*
+2025-11-24 12:40:53 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/users/*

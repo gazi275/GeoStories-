@@ -10,6 +10,7 @@ const router = express.Router();
 
 // Public routemnnnmnmms - with optional auth (can be accessed with or without login)
 router.get("/", optionalAuth(), cacheMiddleware(300), StoryControllers.getAllStorys);
+router.get("/user/:userId", cacheMiddleware(300), StoryControllers.getUserStories);
 router.get("/:id", optionalAuth(), cacheMiddleware(600), StoryControllers.getSingleStory); // 10 minutes for single story
 router.post("/", optionalAuth(), checkBanned, clearCacheAfterMutation(["cache:*/api/v1/stories*"]),
 fileUploader.uploadStoryImage,parseBodyMiddleware,
