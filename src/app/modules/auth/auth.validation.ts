@@ -54,11 +54,7 @@ const changePassword = z.object({
     }),
 });
 
-const verifyCaptcha = z.object({
-    token: z.string({
-        required_error: "reCAPTCHA token is required!",
-    }).min(1, "reCAPTCHA token cannot be empty"),
-});
+
 
 export const authValidation = { 
     loginUser, 
@@ -66,5 +62,5 @@ export const authValidation = {
     verifyOtp, 
     changePassword, 
     resetPassword, 
-    verifyCaptcha 
+   
 };

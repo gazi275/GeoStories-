@@ -3437,3 +3437,58 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
 2025-11-24 12:40:53 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:40:53 +0000] "PATCH /api/v1/users/me HTTP/1.1" 200 907 "-" "Dart/3.10 (dart:io)"
 2025-11-24 12:40:53 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/users/me*
 2025-11-24 12:40:53 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/users/*
+2025-11-24 12:43:51 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:43:51 +0000] "GET /api/v1/users/me HTTP/1.1" 401 977 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:45:23 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:45:23 +0000] "GET /api/v1/users/me HTTP/1.1" 401 977 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:46:17 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:46:17 +0000] "PATCH /api/v1/users/me HTTP/1.1" 200 912 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:46:17 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/users/me*
+2025-11-24 12:46:17 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/users/*
+2025-11-24 12:46:35 [[32minfo[39m]: 127.0.0.1 - - [24/Nov/2025:06:46:35 +0000] "OPTIONS /api/v1/auth/verify-captcha HTTP/1.1" 204 0 "http://127.0.0.1:5500/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+2025-11-24 12:46:42 [[32minfo[39m]: 127.0.0.1 - - [24/Nov/2025:06:46:42 +0000] "OPTIONS /api/v1/auth/verify-captcha HTTP/1.1" 204 0 "http://127.0.0.1:5500/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+2025-11-24 12:46:51 [[32minfo[39m]: 127.0.0.1 - - [24/Nov/2025:06:46:51 +0000] "OPTIONS /api/v1/auth/verify-captcha HTTP/1.1" 204 0 "http://127.0.0.1:5500/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+2025-11-24 12:47:38 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:47:38 +0000] "GET /api/v1/users/me HTTP/1.1" 401 977 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:49:22 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:49:22 +0000] "GET /api/v1/users/me HTTP/1.1" 401 977 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:49:45 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:49:45 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 673 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:49:45 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:49:45 +0000] "GET /api/v1/users/me HTTP/1.1" 401 977 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:50:42 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:50:42 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 689 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:51:02 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:51:02 +0000] "GET /api/v1/users/me HTTP/1.1" 401 977 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:51:15 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:51:15 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 689 "-" "PostmanRuntime/7.49.1"
+2025-11-24 12:52:08 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:52:08 +0000] "PATCH /api/v1/users/me HTTP/1.1" 200 893 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:52:08 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/users/me*
+2025-11-24 12:52:08 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/users/*
+2025-11-24 12:53:13 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:53:13 +0000] "GET /api/v1/users/me HTTP/1.1" 401 977 "-" "Dart/3.10 (dart:io)"
+2025-11-24 12:53:43 [[32minfo[39m]: 10.0.10.192 - - [24/Nov/2025:06:53:43 +0000] "POST /api/v1/auth/verify-captcha HTTP/1.1" 400 567 "-" "PostmanRuntime/7.49.1"
+2025-11-24 12:54:09 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 12:54:09 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 12:54:09 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 12:54:09 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:54:12 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 12:54:12 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 12:54:12 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 12:54:12 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 12:54:12 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 12:54:12 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 12:54:12 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 12:54:12 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 12:54:12 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 12:54:12 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 12:54:12 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 12:54:14 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 12:54:20 [[32minfo[39m]: ✅ Booking events worker started
+2025-11-24 12:54:20 [[32minfo[39m]: ✅ Payment events worker started
+2025-11-24 12:54:20 [[32minfo[39m]: ✅ User events worker started
+2025-11-24 12:54:20 [[32minfo[39m]: ✅ Redis connected successfully (Local)
+2025-11-24 12:54:23 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-24 12:54:24 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-24 12:54:24 [[32minfo[39m]:    ✅ Email worker
+2025-11-24 12:54:24 [[32minfo[39m]:    ✅ Notification worker
+2025-11-24 12:54:24 [[32minfo[39m]:    ✅ User events worker
+2025-11-24 12:54:24 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-24 12:54:24 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-24 12:54:24 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-24 12:54:24 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-24 12:54:24 [[32minfo[39m]: 📝 Environment: development
+2025-11-24 12:54:24 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-24 12:54:24 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-24 12:54:27 [[32minfo[39m]: 10.0.10.192 - - [24/Nov/2025:06:54:27 +0000] "POST /api/v1/auth/verify-captcha HTTP/1.1" 400 567 "-" "PostmanRuntime/7.49.1"
+2025-11-24 12:55:20 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/users/me
+2025-11-24 12:55:22 [[32minfo[39m]: 10.0.10.227 - - [24/Nov/2025:06:55:22 +0000] "GET /api/v1/users/me HTTP/1.1" 200 1007 "-" "Dart/3.10 (dart:io)"

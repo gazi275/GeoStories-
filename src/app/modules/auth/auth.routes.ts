@@ -36,7 +36,6 @@ route.post("/social", authController.socialLoginController);
 
 route.post(
   "/verify-captcha",
-  validateRequest(authValidation.verifyCaptcha),
   authController.verifyCaptchaController
 );
 
