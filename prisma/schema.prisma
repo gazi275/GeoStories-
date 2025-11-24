@@ -24,7 +24,12 @@ model User {
   password         String
   isPGContent      Boolean           @default(false)
   isRContent       Boolean           @default(false)
+  is13Plus         Boolean?  
+  is18Plus         Boolean?        
   fcmToken         String?
+  isAppNotified    Boolean           @default(true)
+  isEmailNotified  Boolean           @default(false)
+  isPushNotified   Boolean           @default(false)
   image            String?
   latitude         Float?
   longitude        Float?

@@ -82,6 +82,17 @@ const resetPasswordController = catchAsync(async (req: Request, res: Response) =
   sendResponse(res, {statusCode : StatusCodes.OK, success : true, message : "Password reset successfully", data : result});
 })
 
+const verifyCaptchaController = catchAsync(async (req: Request, res: Response) => {
+  const { token } = req.body;
+  const result = await authService.verifyCaptcha(token);
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: "reCAPTCHA verified successfully",
+    data: result,
+  });
+});
+
 export const authController = {
   logInUserController,
   forgetPasswordController,
@@ -89,5 +100,6 @@ export const authController = {
   resendOtpController,
   socialLoginController,
   resetOtpVerifyController,
-  resetPasswordController
+  resetPasswordController,
+  verifyCaptchaController,
 };

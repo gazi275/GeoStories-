@@ -1,6 +1,9 @@
 import { prisma } from "../../../utils/prisma";
 import ApiError from "../../error/ApiErrors";
 import admin from "../../helper/firebaseAdmin";
+import { sendEmailNotification } from "../../helper/sendEmailNotification";
+
+
 const sendSingleNotification = async (
   senderId: string,
   receiverId: string,
@@ -8,40 +11,69 @@ const sendSingleNotification = async (
 ) => {
   const user = await prisma.user.findUnique({
     where: { id: receiverId },
-  });
-
-  await prisma.notifications.create({
-    data: {
-      receiverId: receiverId,
-      senderId: senderId,
-      ...payload,
+    select: {
+      fcmToken: true,
+      isAppNotified: true,
+      isPushNotified: true,
+      isEmailNotified: true,
+      email: true,
+      name: true,
     },
   });
 
-  if (!user?.fcmToken) {
-    return;
+  if (!user) {
+    throw new ApiError(404, "User not found");
   }
 
-  const message = {
-    notification: {
-      title: payload.title,
-      body: payload.body,
-    },
-    token: user.fcmToken,
-  };
+  // Only create in-app notification if isAppNotified is true
+  if (user.isAppNotified) {
+    await prisma.notifications.create({
+      data: {
+        receiverId: receiverId,
+        senderId: senderId,
+        ...payload,
+      },
+    });
+  }
 
-  try {
-    const response = await admin.messaging().send(message);
-    return response;
-  } catch (error: any) {
-    if (error.code === "messaging/invalid-registration-token") {
-      throw new ApiError(400, "Invalid FCM registration token");
-    } else if (error.code === "messaging/registration-token-not-registered") {
-      throw new ApiError(404, "FCM token is no longer registered");
-    } else {
-      throw new ApiError(500, "Failed to send notification");
+  // Send email notification if isEmailNotified is true
+  if (user.isEmailNotified && user.email) {
+    try {
+      await sendEmailNotification(
+        user.email,
+        payload.title,
+        `<p>${payload.body}</p>`
+      );
+    } catch (error) {
+      console.error("Failed to send email notification:", error);
     }
   }
+
+  // Send push notification if isPushNotified is true and user has FCM token
+  if (user.isPushNotified && user.fcmToken) {
+    const message = {
+      notification: {
+        title: payload.title,
+        body: payload.body,
+      },
+      token: user.fcmToken,
+    };
+
+    try {
+      const response = await admin.messaging().send(message);
+      return response;
+    } catch (error: any) {
+      if (error.code === "messaging/invalid-registration-token") {
+        throw new ApiError(400, "Invalid FCM registration token");
+      } else if (error.code === "messaging/registration-token-not-registered") {
+        throw new ApiError(404, "FCM token is no longer registered");
+      } else {
+        throw new ApiError(500, "Failed to send notification");
+      }
+    }
+  }
+
+  return { message: "Notification sent based on user preferences" };
 };
 
 // Send notifications to all users with valid FCM tokens
@@ -103,6 +135,17 @@ const sendNotifications = async (senderId: string, req: any) => {
 };
 
 const getNotificationsFromDB = async (id: string) => {
+  // Check if user has in-app notifications enabled
+  const user = await prisma.user.findUnique({
+    where: { id },
+    select: { isAppNotified: true },
+  });
+
+  // If in-app notifications are disabled, return empty array
+  if (!user?.isAppNotified) {
+    return [];
+  }
+
   const notifications = await prisma.notifications.findMany({
     where: {
       receiverId: id,

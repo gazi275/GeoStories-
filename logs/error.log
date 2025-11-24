@@ -24,3 +24,9 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
     at TLSSocket.emit (node:domain:489:12)
     at addChunk (node:internal/streams/readable:561:12)
     at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+2025-11-24 09:59:01 [[31merror[39m]: ❌ UNCAUGHT EXCEPTION! Shutting down... {"error":"listen EADDRINUSE: address already in use 0.0.0.0:6016"}
+Error: listen EADDRINUSE: address already in use 0.0.0.0:6016
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)

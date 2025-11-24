@@ -34,4 +34,10 @@ route.post("/reset-password", authController.resetPasswordController);
 
 route.post("/social", authController.socialLoginController);
 
+route.post(
+  "/verify-captcha",
+  validateRequest(authValidation.verifyCaptcha),
+  authController.verifyCaptchaController
+);
+
 export const authRoutes = route;

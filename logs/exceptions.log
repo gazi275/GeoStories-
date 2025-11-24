@@ -991,3 +991,14 @@ src/app/modules/Comment/comment.service.ts(361,1): error TS1128: Declaration or 
     at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
     at Module.load (node:internal/modules/cjs/loader:1465:32)
     at Function._load (node:internal/modules/cjs/loader:1282:12)
+2025-11-24 09:59:01 [[31merror[39m]: uncaughtException: listen EADDRINUSE: address already in use 0.0.0.0:6016
+Error: listen EADDRINUSE: address already in use 0.0.0.0:6016
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:90:21) {"error":{"code":"EADDRINUSE","errno":-4091,"syscall":"listen","address":"0.0.0.0","port":6016},"exception":true,"date":"Mon Nov 24 2025 09:59:01 GMT+0600 (Bangladesh Standard Time)","process":{"pid":22288,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":152326144,"heapTotal":91156480,"heapUsed":58626632,"external":22117303,"arrayBuffers":18393980}},"os":{"loadavg":[0,0,0],"uptime":6085.234},"trace":[{"column":16,"file":"node:net","function":"Server.setupListenHandle [as _listen2]","line":1940,"method":"setupListenHandle [as _listen2]","native":false},{"column":12,"file":"node:net","function":"listenInCluster","line":1997,"method":null,"native":false},{"column":7,"file":"node:net","function":null,"line":2206,"method":null,"native":false},{"column":21,"file":"node:internal/process/task_queues","function":"processTicksAndRejections","line":90,"method":null,"native":false}]}
+Error: listen EADDRINUSE: address already in use 0.0.0.0:6016
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at node:net:2206:7
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)

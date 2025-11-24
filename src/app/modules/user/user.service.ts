@@ -10,6 +10,36 @@ import { prisma } from "../../../utils/prisma";
 import { jwtHelpers } from "../../helper/jwtHelper";
 import nodemailer from "nodemailer";
 
+// Calculate points needed to reach next level
+const calculatePointsToNextLevel = (currentPoints: number, currentLevel: number): number => {
+  const levelThresholds = [
+    { level: 1, minPoints: 0, maxPoints: 199 },
+    { level: 2, minPoints: 200, maxPoints: 499 },
+    { level: 3, minPoints: 500, maxPoints: 999 },
+    { level: 4, minPoints: 1000, maxPoints: 1999 },
+    { level: 5, minPoints: 2000, maxPoints: 4999 },
+    { level: 6, minPoints: 5000, maxPoints: 9999 },
+    { level: 7, minPoints: 10000, maxPoints: 19999 },
+    { level: 8, minPoints: 20000, maxPoints: 49999 },
+    { level: 9, minPoints: 50000, maxPoints: 99999 },
+    { level: 10, minPoints: 100000, maxPoints: Infinity },
+  ];
+
+  const currentLevelData = levelThresholds.find(l => l.level === currentLevel);
+  
+  if (!currentLevelData || currentLevel === 10) {
+    return 0; // Max level reached
+  }
+
+  const nextLevelThreshold = levelThresholds.find(l => l.level === currentLevel + 1);
+  
+  if (!nextLevelThreshold) {
+    return 0;
+  }
+
+  return nextLevelThreshold.minPoints - currentPoints;
+};
+
 const createUserIntoDB = async (payload: User) => {
   const findUser = await prisma.user.findUnique({
     where: {
@@ -142,6 +172,15 @@ const updateUserIntoDB = async (id: string, payload: any, image: any) => {
     parsedData.isRContent = parsedData.isRContent === 'true' || parsedData.isRContent === true;
   }
 
+  // Convert string to Boolean for is13Plus and is18Plus
+  if (parsedData.is13Plus !== undefined) {
+    parsedData.is13Plus = parsedData.is13Plus === 'true' || parsedData.is13Plus === true;
+  }
+  
+  if (parsedData.is18Plus !== undefined) {
+    parsedData.is18Plus = parsedData.is18Plus === 'true' || parsedData.is18Plus === true;
+  }
+
   const result = await prisma.user.update({
     where: {
       id,
@@ -149,20 +188,7 @@ const updateUserIntoDB = async (id: string, payload: any, image: any) => {
     data: {
       ...parsedData,
       image: userImage ?? undefined,
-    },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      image: true,
-      role: true,
-      phoneNumber: true,
-      bio: true,
-      status: true,
-      isVerified: true,
-      createdAt: true,
-      updatedAt: true,
-    },
+    }
   });
   return result;
 };
@@ -172,24 +198,14 @@ const getMyProfile = async (id: string) => {
     where: {
       id,
     },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      phoneNumber: true,
-      bio: true,
-      status: true,
-      isVerified: true,
-      image: true,
-      role: true,
-      createdAt: true,
-      updatedAt: true,
-    },
   });
 
   if (!result) {
     throw new ApiError(StatusCodes.NOT_FOUND, "User not found");
   }
+
+  // Calculate points to next level
+  const pointsToNextLevel = calculatePointsToNextLevel(result.points, result.level);
 
   // Get user stats
   const [totalStories, totalFollowers, totalFollowing, totalLikes] = await Promise.all([
@@ -205,6 +221,7 @@ const getMyProfile = async (id: string) => {
 
   return {
     ...result,
+    pointsToNextLevel,
     stats: {
       totalStories,
       totalFollowers,
@@ -227,6 +244,9 @@ const getUserById = async (id: string, loggedInUserId?: string) => {
       role: true,
       phoneNumber: true,
       bio: true,
+      points: true,
+      level: true,
+      badges: true,
       createdAt: true,
       updatedAt: true,
     },
@@ -235,6 +255,9 @@ const getUserById = async (id: string, loggedInUserId?: string) => {
   if (!result) {
     throw new ApiError(StatusCodes.NOT_FOUND, "User not found");
   }
+
+  // Calculate points to next level
+  const pointsToNextLevel = calculatePointsToNextLevel(result.points, result.level);
 
   // Get user stats and follow status
   const [totalStories, totalFollowers, totalFollowing, totalLikes, followRelation] = await Promise.all([
@@ -257,6 +280,7 @@ const getUserById = async (id: string, loggedInUserId?: string) => {
   return {
     ...result,
     isFollowing: !!followRelation,
+    pointsToNextLevel,
     stats: {
       totalStories,
       totalFollowers,

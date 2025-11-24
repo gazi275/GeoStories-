@@ -53,6 +53,10 @@ const config = {
     REDIS_HOST: env.REDIS_HOST,
     REDIS_PORT: parseInt(env.REDIS_PORT, 10),
 
+    // ReCAPTCHA
+    RECAPTCHA_SITE_KEY: env.RECAPTCHA_SITE_KEY,
+    RECAPTCHA_SECRET_KEY: env.RECAPTCHA_SECRET_KEY,
+
     // Feature flags
     isDevelopment: env.NODE_ENV === "development",
     isProduction: env.NODE_ENV === "production",

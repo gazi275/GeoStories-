@@ -263,6 +263,7 @@ const getAllStorys = async (query: any, userId?: string) => {
     radius = 5,
     status,
     userId: filterByUserId,
+    sortBy,
   } = query;
 
   const skip = (Number(page) - 1) * Number(limit);
@@ -289,6 +290,19 @@ const getAllStorys = async (query: any, userId?: string) => {
   if (filterByUserId) {
     whereConditions.userId = filterByUserId;
   }
+
+  // Determine orderBy based on sortBy parameter
+  let orderBy: any = { createdAt: "desc" }; // Default: newest first
+  
+  if (sortBy === "oldest") {
+    orderBy = { createdAt: "asc" };
+  } else if (sortBy === "mostLiked") {
+    orderBy = { likes: "desc" };
+  } else if (sortBy === "mostCommented") {
+    // For most commented, we'll sort in memory after fetching
+    orderBy = { createdAt: "desc" };
+  }
+  // For "topRated" and "trending", we'll sort in memory after calculating ratings
 
   let stories: any[] = [];
   let totalCount = 0;
@@ -325,9 +339,7 @@ const getAllStorys = async (query: any, userId?: string) => {
           },
         },
       },
-      orderBy: {
-        createdAt: "desc",
-      },
+      orderBy,
     });
 
     const filteredStories = allStories.filter((story) => {
@@ -374,9 +386,7 @@ const getAllStorys = async (query: any, userId?: string) => {
           },
         },
       },
-      orderBy: {
-        createdAt: "desc",
-      },
+      orderBy,
     });
   }
 
@@ -452,6 +462,21 @@ const getAllStorys = async (query: any, userId?: string) => {
     })
   );
 
+  // Apply custom sorting based on sortBy parameter
+  let sortedStories = [...enrichedStories];
+  
+  if (sortBy === "topRated") {
+    // Sort by like percentage (highest first)
+    sortedStories.sort((a, b) => b.rating.likePercentage - a.rating.likePercentage);
+  } else if (sortBy === "trending") {
+    // Sort by average reaction score (highest first)
+    sortedStories.sort((a, b) => b.reactionStats.averageScore - a.reactionStats.averageScore);
+  } else if (sortBy === "mostCommented") {
+    // Sort by total comments (highest first)
+    sortedStories.sort((a, b) => b.totalComments - a.totalComments);
+  }
+  // For "newest", "oldest", "mostLiked" - already sorted by database orderBy
+
   return {
     meta: {
       page: Number(page),
@@ -459,7 +484,7 @@ const getAllStorys = async (query: any, userId?: string) => {
       totalCount,
       totalPages: Math.ceil(totalCount / Number(limit)),
     },
-    data: enrichedStories,
+    data: sortedStories,
   };
 };
 const getSingleStory = async (id: string, userId?: string) => {

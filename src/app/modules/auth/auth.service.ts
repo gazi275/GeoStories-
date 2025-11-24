@@ -8,6 +8,8 @@ import OTPVerify from "../../helper/OTPVerify";
 import { StatusCodes } from "http-status-codes";
 import { stripe } from "../../../config/stripe";
 import { createStripeCustomerAcc } from "../../helper/createStripeCustomerAcc";
+import config from "../../../config";
+import axios from "axios";
 
 const prisma = new PrismaClient();
 const logInFromDB = async (payload: {
@@ -244,6 +246,58 @@ const resetPassword = async (payload: { email: string; password: string }) => {
   return result;
 };
 
+const verifyCaptcha = async (token: string) => {
+  if (!token) {
+    throw new ApiError(StatusCodes.BAD_REQUEST, "reCAPTCHA token is required");
+  }
+
+  const secretKey = config.RECAPTCHA_SECRET_KEY;
+
+  if (!secretKey) {
+    throw new ApiError(StatusCodes.INTERNAL_SERVER_ERROR, "reCAPTCHA secret key not configured");
+  }
+
+  try {
+    const response = await axios.post(
+      `https://www.google.com/recaptcha/api/siteverify`,
+      null,
+      {
+        params: {
+          secret: secretKey,
+          response: token,
+        },
+      }
+    );
+
+    const { success, score, action, challenge_ts, hostname, 'error-codes': errorCodes } = response.data;
+
+    if (!success) {
+      throw new ApiError(
+        StatusCodes.BAD_REQUEST,
+        `reCAPTCHA verification failed: ${errorCodes ? errorCodes.join(', ') : 'Invalid token'}`
+      );
+    }
+
+    return {
+      success: true,
+      message: "reCAPTCHA verified successfully",
+      data: {
+        verified: true,
+        challenge_ts,
+        hostname,
+      },
+    };
+  } catch (error: any) {
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    throw new ApiError(
+      StatusCodes.INTERNAL_SERVER_ERROR,
+      `reCAPTCHA verification error: ${error.message}`
+    );
+  }
+};
+
 export const authService = {
   logInFromDB,
   forgetPassword,
@@ -252,4 +306,5 @@ export const authService = {
   socialLogin,
   resetOtpVerify,
   resetPassword,
+  verifyCaptcha,
 };
