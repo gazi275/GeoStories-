@@ -213,6 +213,7 @@ const createStory = async (payload: any, userId?: string, image?: any) => {
     isAnonymous: parsedPayload.isAnonymous || false,
     isPGContent: parsedPayload.isPGContent || false,
     isRContent: parsedPayload.isRContent || false,
+    imageDescription: parsedPayload.imageDescription,
 
   };
 
@@ -233,7 +234,8 @@ const createStory = async (payload: any, userId?: string, image?: any) => {
           name: true,
           email: true,
           image: true,
-        },
+          
+          
       },
     },
   });
@@ -697,7 +699,7 @@ const getSingleStory = async (id: string, userId?: string) => {
     isFollowing,
     createdAt: story.createdAt,
     updatedAt: story.updatedAt,
-    imagedescription: story.imageDescription
+    imageDescription: story.imageDescription
   };
 };
 const updateStory = async (id: string, payload: Partial<Story>, userId: string, image?: any) => {
