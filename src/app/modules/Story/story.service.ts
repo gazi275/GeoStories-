@@ -280,34 +280,6 @@ const getAllStorys = async (query: any, userId?: string) => {
     whereConditions.status = "APPROVED"; // Default to showing only approved stories
   }
 
-  // Get user's content preferences if logged in
-  let userContentPreferences = { isPGContent: false, isRContent: false };
-  if (userId) {
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
-      select: { isPGContent: true, isRContent: true },
-    });
-    if (user) {
-      userContentPreferences = user;
-    }
-  }
-
-  // Apply content filtering based on user preferences
-  // If user has isPGContent = false, exclude PG content stories
-  // If user has isRContent = false, exclude R content stories
-  const contentFilter: any = {};
-  
-  if (!userContentPreferences.isPGContent) {
-    contentFilter.isPGContent = false;
-  }
-  
-  if (!userContentPreferences.isRContent) {
-    contentFilter.isRContent = false;
-  }
-
-  // Merge content filter with where conditions
-  Object.assign(whereConditions, contentFilter);
-
   if (search) {
     whereConditions.OR = [
       { title: { contains: search, mode: "insensitive" } },
