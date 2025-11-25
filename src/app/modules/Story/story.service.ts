@@ -233,11 +233,10 @@ const createStory = async (payload: any, userId?: string, image?: any) => {
           id: true,
           name: true,
           email: true,
-          image: true,
-          
-          
+          image: true 
       },
     },
+  }
   });
 
   // Increment totalStories for the user
