@@ -7,23 +7,36 @@ class RedisClient {
   private client: Redis;
 
   private constructor() {
-    this.client = new Redis({
+    const redisOptions: any = {
       host: config.REDIS_HOST || "127.0.0.1",
       port: config.REDIS_PORT || 6379,
       retryStrategy: (times) => Math.min(times * 50, 2000),
       maxRetriesPerRequest: 3,
-    });
+      lazyConnect: false,
+      enableOfflineQueue: true,
+    };
+
+    // Add password if exists in config
+    if (config.REDIS_PASSWORD) {
+      redisOptions.password = config.REDIS_PASSWORD;
+    }
+
+    this.client = new Redis(redisOptions);
 
     this.client.on("connect", () => {
-      logger.info("✅ Redis connected successfully (Local)");
+      logger.info("✅ Redis connected successfully");
     });
 
     this.client.on("error", (error) => {
-      logger.error("❌ Redis connection error:", error);
+      logger.error("❌ Redis connection error:", error.message);
     });
 
     this.client.on("reconnecting", () => {
       logger.info("🔄 Redis reconnecting...");
+    });
+
+    this.client.on("close", () => {
+      logger.warn("⚠️ Redis connection closed");
     });
   }
 

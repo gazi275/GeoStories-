@@ -52,6 +52,7 @@ const config = {
     // Redis
     REDIS_HOST: env.REDIS_HOST,
     REDIS_PORT: parseInt(env.REDIS_PORT, 10),
+    REDIS_PASSWORD: env.REDIS_PASSWORD,
 
     // ReCAPTCHA
     RECAPTCHA_SITE_KEY: env.RECAPTCHA_SITE_KEY,
