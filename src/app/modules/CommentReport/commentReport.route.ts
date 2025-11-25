@@ -3,7 +3,7 @@ import auth from '../../middleware/auth';
 import { Role } from '@prisma/client';
 import { CommentReportControllers } from './commentReport.controller';
 import validateRequest from '../../middleware/validateRequest';
-import { CommentReportValidations } from './commentReport.validation';
+
 import { clearCacheAfterMutation } from '../../middleware/cache';
 
 const router = express.Router();
@@ -12,7 +12,6 @@ const router = express.Router();
 router.post(
   '/',
   auth(),
-  validateRequest(CommentReportValidations.createCommentReportSchema),
   clearCacheAfterMutation(["cache:*/api/v1/comment-reports*"]),
   CommentReportControllers.createCommentReport
 );
