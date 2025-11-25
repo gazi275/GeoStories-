@@ -10,7 +10,7 @@ class RedisClient {
     const redisOptions: any = {
       host: config.REDIS_HOST || "127.0.0.1",
       port: config.REDIS_PORT || 6379,
-      retryStrategy: (times) => Math.min(times * 50, 2000),
+      retryStrategy: (times: number) => Math.min(times * 50, 2000),
       maxRetriesPerRequest: 3,
       lazyConnect: false,
       enableOfflineQueue: true,

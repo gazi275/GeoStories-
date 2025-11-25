@@ -1322,3 +1322,32 @@ Require stack:
     at require (node:internal/modules/helpers:135:16)
     at Object.<anonymous> (C:\Smt\jayJulianpayne\src\server.ts:13:1)
     at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+2025-11-25 10:00:42 [[31merror[39m]: uncaughtException: ⨯ Unable to compile TypeScript:
+src/utils/redis.ts(13,29): error TS1110: Type expected.
+
+Error: ⨯ Unable to compile TypeScript:
+src/utils/redis.ts(13,29): error TS1110: Type expected.
+
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\utils\redis.ts:1:7)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9327709282823999.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9327709282823999.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9327709282823999.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12) {"error":{},"exception":true,"date":"Tue Nov 25 2025 10:00:42 GMT+0600 (Bangladesh Standard Time)","process":{"pid":8844,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":90525696,"heapTotal":61489152,"heapUsed":36874616,"external":21844878,"arrayBuffers":18437147}},"os":{"loadavg":[0,0,0],"uptime":6190.312},"trace":[{"column":7,"file":"C:\\Smt\\jayJulianpayne\\src\\utils\\redis.ts","function":null,"line":1,"method":null,"native":false},{"column":14,"file":"node:internal/modules/cjs/loader","function":null,"line":1730,"method":null,"native":false},{"column":25,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\source-map-support\\source-map-support.js","function":"Module._compile","line":568,"method":"_compile","native":false},{"column":33,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-9327709282823999.js","function":"Module.m._compile","line":69,"method":"_compile","native":false},{"column":10,"file":"node:internal/modules/cjs/loader","function":null,"line":1895,"method":null,"native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-9327709282823999.js","function":"require.extensions..jsx.require.extensions..js","line":114,"method":".js","native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-9327709282823999.js","function":"require.extensions.<computed>","line":71,"method":"<computed>","native":false},{"column":13,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\ts-node-dev\\lib\\hook.js","function":"Object.nodeDevHook [as .ts]","line":63,"method":"ts]","native":false},{"column":32,"file":"node:internal/modules/cjs/loader","function":"Module.load","line":1465,"method":"load","native":false},{"column":12,"file":"node:internal/modules/cjs/loader","function":"Function._load","line":1282,"method":"_load","native":false}]}
+Error: ⨯ Unable to compile TypeScript:
+src/utils/redis.ts(13,29): error TS1110: Type expected.
+
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\utils\redis.ts:1:7)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9327709282823999.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9327709282823999.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-9327709282823999.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)

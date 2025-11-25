@@ -3735,3 +3735,37 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
 2025-11-25 09:53:14 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
 2025-11-25 09:53:14 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
 2025-11-25 09:53:27 [[32minfo[39m]: 127.0.0.1 - - [25/Nov/2025:03:53:27 +0000] "POST /api/v1/stories HTTP/1.1" 500 1487 "-" "PostmanRuntime/7.49.1"
+2025-11-25 09:54:01 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 09:54:01 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 09:54:04 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-25 09:54:04 [[32minfo[39m]:    ✅ Email worker
+2025-11-25 09:54:04 [[32minfo[39m]:    ✅ Notification worker
+2025-11-25 09:54:04 [[32minfo[39m]:    ✅ User events worker
+2025-11-25 09:54:04 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-25 09:54:04 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-25 09:54:04 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-25 09:54:04 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-25 09:54:04 [[32minfo[39m]: 📝 Environment: development
+2025-11-25 09:54:04 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-25 09:54:04 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-25 09:54:04 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-25 10:00:24 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 10:00:24 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 10:00:27 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-25 10:00:27 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-25 10:00:27 [[32minfo[39m]:    ✅ Email worker
+2025-11-25 10:00:27 [[32minfo[39m]:    ✅ Notification worker
+2025-11-25 10:00:27 [[32minfo[39m]:    ✅ User events worker
+2025-11-25 10:00:27 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-25 10:00:27 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-25 10:00:27 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-25 10:00:27 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-25 10:00:27 [[32minfo[39m]: 📝 Environment: development
+2025-11-25 10:00:27 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-25 10:00:27 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-25 10:00:36 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 10:00:36 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 10:00:40 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 10:00:40 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 10:00:46 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 10:00:46 [[32minfo[39m]: ✅ Redis connected successfully
