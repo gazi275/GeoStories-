@@ -135,7 +135,7 @@ const changePasswordIntoDB = async (id: string, payload: any) => {
   return result;
 };
 
-const updateUserIntoDB = async (id: string, payload: any, image: any) => {
+const updateUserIntoDB = async (id: string, payload: any, image?: any) => {
   const userImage = await getImageUrl(image);
 
   const findUser = await prisma.user.findUnique({
@@ -181,14 +181,19 @@ const updateUserIntoDB = async (id: string, payload: any, image: any) => {
     parsedData.is18Plus = parsedData.is18Plus === 'true' || parsedData.is18Plus === true;
   }
 
+  // Prepare update data
+  const updateData: any = { ...parsedData };
+  
+  // Only update image if new image is provided
+  if (userImage) {
+    updateData.image = userImage;
+  }
+
   const result = await prisma.user.update({
     where: {
       id,
     },
-    data: {
-      ...parsedData,
-      image: userImage ?? undefined,
-    }
+    data: updateData,
   });
   return result;
 };
