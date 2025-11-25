@@ -55,4 +55,10 @@ const changePassword = zod_1.default.object({
         required_error: "New password is required!",
     }),
 });
-exports.authValidation = { loginUser, forgotPassword, verifyOtp, changePassword, resetPassword };
+exports.authValidation = {
+    loginUser,
+    forgotPassword,
+    verifyOtp,
+    changePassword,
+    resetPassword,
+};

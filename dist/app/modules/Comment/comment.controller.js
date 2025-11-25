@@ -65,7 +65,8 @@ const updateComment = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, 
     });
 }));
 const deleteComment = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const comment = yield comment_service_1.CommentServices.deleteComment(req.params.id);
+    const { id: userId, role: userRole } = req.user;
+    const comment = yield comment_service_1.CommentServices.deleteComment(req.params.id, userId, userRole);
     (0, sendResponse_1.default)(res, {
         statusCode: http_status_codes_1.StatusCodes.OK,
         success: true,
@@ -74,7 +75,8 @@ const deleteComment = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, 
     });
 }));
 const deleteReply = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const reply = yield comment_service_1.CommentServices.deleteReply(req.params.id);
+    const { id: userId, role: userRole } = req.user;
+    const reply = yield comment_service_1.CommentServices.deleteReply(req.params.id, userId, userRole);
     (0, sendResponse_1.default)(res, {
         statusCode: http_status_codes_1.StatusCodes.OK,
         success: true,

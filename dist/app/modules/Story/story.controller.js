@@ -53,8 +53,9 @@ const getSingleStory = (0, catchAsync_1.default)((req, res) => __awaiter(void 0,
     });
 }));
 const updateStory = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const storyImage = req.file;
-    const story = yield story_service_1.StoryServices.updateStory(req.params.id, req.body, storyImage);
+    const { id: userId } = req.user;
+    const storyImage = req === null || req === void 0 ? void 0 : req.file;
+    const story = yield story_service_1.StoryServices.updateStory(req.params.id, req.body, userId, storyImage);
     (0, sendResponse_1.default)(res, {
         statusCode: http_status_codes_1.StatusCodes.OK,
         success: true,
@@ -145,6 +146,58 @@ const getStoriesByStatus = (0, catchAsync_1.default)((req, res) => __awaiter(voi
         data: stories,
     });
 }));
+const adminUpdateStory = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const storyImage = req === null || req === void 0 ? void 0 : req.file;
+    const story = yield story_service_1.StoryServices.adminUpdateStory(req.params.id, req.body, storyImage);
+    (0, sendResponse_1.default)(res, {
+        statusCode: http_status_codes_1.StatusCodes.OK,
+        success: true,
+        message: "Story updated successfully by admin",
+        data: story,
+    });
+}));
+const rateStory = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const { id: userId } = req.user;
+    const { storyId, ratingType } = req.body;
+    if (!["LIKE", "DISLIKE"].includes(ratingType)) {
+        throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.BAD_REQUEST, "Invalid rating type. Use LIKE or DISLIKE");
+    }
+    const result = yield story_service_1.StoryServices.rateStory(storyId, userId, ratingType);
+    (0, sendResponse_1.default)(res, {
+        statusCode: http_status_codes_1.StatusCodes.OK,
+        success: true,
+        message: result.message,
+        data: null,
+    });
+}));
+const getStoryRatingStats = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const stats = yield story_service_1.StoryServices.getStoryRatingStats(req.params.id);
+    (0, sendResponse_1.default)(res, {
+        statusCode: http_status_codes_1.StatusCodes.OK,
+        success: true,
+        message: "Story rating stats retrieved successfully",
+        data: stats,
+    });
+}));
+const getUserStoryRating = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const { id: userId } = req.user;
+    const rating = yield story_service_1.StoryServices.getUserStoryRating(req.params.id, userId);
+    (0, sendResponse_1.default)(res, {
+        statusCode: http_status_codes_1.StatusCodes.OK,
+        success: true,
+        message: "User rating retrieved successfully",
+        data: rating,
+    });
+}));
+const getUserStories = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const stories = yield story_service_1.StoryServices.getUserStories(req.params.userId, req.query);
+    (0, sendResponse_1.default)(res, {
+        statusCode: http_status_codes_1.StatusCodes.OK,
+        success: true,
+        message: "User stories retrieved successfully",
+        data: stories,
+    });
+}));
 exports.StoryControllers = {
     createStory,
     getAllStorys,
@@ -157,4 +210,9 @@ exports.StoryControllers = {
     getSavedStories,
     updateStoryStatus,
     getStoriesByStatus,
+    adminUpdateStory,
+    rateStory,
+    getStoryRatingStats,
+    getUserStoryRating,
+    getUserStories,
 };

@@ -19,7 +19,6 @@ const index_1 = require("../index");
 const connection = {
     host: config_1.default.REDIS_HOST,
     port: config_1.default.REDIS_PORT,
-    password: config_1.default.REDIS_PASSWORD,
 };
 /**
  * User Events Worker

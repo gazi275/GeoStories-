@@ -16,38 +16,63 @@ exports.notificationServices = void 0;
 const prisma_1 = require("../../../utils/prisma");
 const ApiErrors_1 = __importDefault(require("../../error/ApiErrors"));
 const firebaseAdmin_1 = __importDefault(require("../../helper/firebaseAdmin"));
+const sendEmailNotification_1 = require("../../helper/sendEmailNotification");
 const sendSingleNotification = (senderId, receiverId, payload) => __awaiter(void 0, void 0, void 0, function* () {
     const user = yield prisma_1.prisma.user.findUnique({
         where: { id: receiverId },
-    });
-    yield prisma_1.prisma.notifications.create({
-        data: Object.assign({ receiverId: receiverId, senderId: senderId }, payload),
-    });
-    if (!(user === null || user === void 0 ? void 0 : user.fcmToken)) {
-        return;
-    }
-    const message = {
-        notification: {
-            title: payload.title,
-            body: payload.body,
+        select: {
+            fcmToken: true,
+            isAppNotified: true,
+            isPushNotified: true,
+            isEmailNotified: true,
+            email: true,
+            name: true,
         },
-        token: user.fcmToken,
-    };
-    try {
-        const response = yield firebaseAdmin_1.default.messaging().send(message);
-        return response;
+    });
+    if (!user) {
+        throw new ApiErrors_1.default(404, "User not found");
     }
-    catch (error) {
-        if (error.code === "messaging/invalid-registration-token") {
-            throw new ApiErrors_1.default(400, "Invalid FCM registration token");
+    // Only create in-app notification if isAppNotified is true
+    if (user.isAppNotified) {
+        yield prisma_1.prisma.notifications.create({
+            data: Object.assign({ receiverId: receiverId, senderId: senderId }, payload),
+        });
+    }
+    // Send email notification if isEmailNotified is true
+    if (user.isEmailNotified && user.email) {
+        try {
+            yield (0, sendEmailNotification_1.sendEmailNotification)(user.email, payload.title, `<p>${payload.body}</p>`);
         }
-        else if (error.code === "messaging/registration-token-not-registered") {
-            throw new ApiErrors_1.default(404, "FCM token is no longer registered");
-        }
-        else {
-            throw new ApiErrors_1.default(500, "Failed to send notification");
+        catch (error) {
+            console.error("Failed to send email notification:", error);
         }
     }
+    // Send push notification if isPushNotified is true and user has FCM token
+    if (user.isPushNotified && user.fcmToken) {
+        const message = {
+            notification: {
+                title: payload.title,
+                body: payload.body,
+            },
+            token: user.fcmToken,
+        };
+        try {
+            const response = yield firebaseAdmin_1.default.messaging().send(message);
+            return response;
+        }
+        catch (error) {
+            if (error.code === "messaging/invalid-registration-token") {
+                throw new ApiErrors_1.default(400, "Invalid FCM registration token");
+            }
+            else if (error.code === "messaging/registration-token-not-registered") {
+                throw new ApiErrors_1.default(404, "FCM token is no longer registered");
+            }
+            else {
+                throw new ApiErrors_1.default(500, "Failed to send notification");
+            }
+        }
+    }
+    return { message: "Notification sent based on user preferences" };
 });
 // Send notifications to all users with valid FCM tokens
 const sendNotifications = (senderId, req) => __awaiter(void 0, void 0, void 0, function* () {
@@ -97,6 +122,15 @@ const sendNotifications = (senderId, req) => __awaiter(void 0, void 0, void 0, f
     };
 });
 const getNotificationsFromDB = (id) => __awaiter(void 0, void 0, void 0, function* () {
+    // Check if user has in-app notifications enabled
+    const user = yield prisma_1.prisma.user.findUnique({
+        where: { id },
+        select: { isAppNotified: true },
+    });
+    // If in-app notifications are disabled, return empty array
+    if (!(user === null || user === void 0 ? void 0 : user.isAppNotified)) {
+        return [];
+    }
     const notifications = yield prisma_1.prisma.notifications.findMany({
         where: {
             receiverId: id,

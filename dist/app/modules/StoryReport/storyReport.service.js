@@ -15,9 +15,52 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.StoryReportServices = void 0;
 const prisma_1 = require("../../../utils/prisma");
 const ApiErrors_1 = __importDefault(require("../../error/ApiErrors"));
-const createStoryReport = (payload) => __awaiter(void 0, void 0, void 0, function* () {
+const http_status_codes_1 = require("http-status-codes");
+const createStoryReport = (userId, payload) => __awaiter(void 0, void 0, void 0, function* () {
+    // Check if story exists
+    const story = yield prisma_1.prisma.story.findUnique({
+        where: { id: payload.storyId },
+    });
+    if (!story) {
+        throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.NOT_FOUND, "Story not found");
+    }
+    // Check if user already reported this story
+    const existingReport = yield prisma_1.prisma.storyReport.findFirst({
+        where: {
+            storyId: payload.storyId,
+            userId,
+        },
+    });
+    if (existingReport) {
+        throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.BAD_REQUEST, "You have already reported this story");
+    }
     const storyReport = yield prisma_1.prisma.storyReport.create({
-        data: payload,
+        data: {
+            userId,
+            storyId: payload.storyId,
+            reason: payload.reason,
+            notes: payload.notes,
+        },
+        include: {
+            story: {
+                select: {
+                    id: true,
+                    title: true,
+                    userId: true,
+                    createdAt: true,
+                    description: true,
+                    image: true,
+                },
+            },
+            user: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                    image: true,
+                },
+            },
+        },
     });
     return storyReport;
 });
@@ -33,6 +76,29 @@ const getAllStoryReports = (query) => __awaiter(void 0, void 0, void 0, function
         where: whereConditions,
         skip,
         take,
+        orderBy: {
+            createdAt: "desc",
+        },
+        include: {
+            story: {
+                select: {
+                    id: true,
+                    title: true,
+                    userId: true,
+                    createdAt: true,
+                    description: true,
+                    image: true,
+                },
+            },
+            user: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                    image: true,
+                },
+            },
+        },
     });
     return {
         meta: {
@@ -48,6 +114,26 @@ const getSingleStoryReport = (id) => __awaiter(void 0, void 0, void 0, function*
     const storyReport = yield prisma_1.prisma.storyReport.findUnique({
         where: {
             id,
+        },
+        include: {
+            story: {
+                select: {
+                    id: true,
+                    title: true,
+                    userId: true,
+                    createdAt: true,
+                    description: true,
+                    image: true,
+                },
+            },
+            user: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                    image: true,
+                },
+            },
         },
     });
     if (!storyReport) {

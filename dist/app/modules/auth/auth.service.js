@@ -21,6 +21,8 @@ const OTPFn_1 = require("../../helper/OTPFn");
 const OTPVerify_1 = __importDefault(require("../../helper/OTPVerify"));
 const http_status_codes_1 = require("http-status-codes");
 const createStripeCustomerAcc_1 = require("../../helper/createStripeCustomerAcc");
+const config_1 = __importDefault(require("../../../config"));
+const axios_1 = __importDefault(require("axios"));
 const prisma = new client_1.PrismaClient();
 const logInFromDB = (payload) => __awaiter(void 0, void 0, void 0, function* () {
     const findUser = yield prisma.user.findUnique({
@@ -204,6 +206,42 @@ const resetPassword = (payload) => __awaiter(void 0, void 0, void 0, function* (
     });
     return result;
 });
+const verifyCaptcha = (token) => __awaiter(void 0, void 0, void 0, function* () {
+    if (!token) {
+        throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.BAD_REQUEST, "reCAPTCHA token is required");
+    }
+    const secretKey = config_1.default.RECAPTCHA_SECRET_KEY;
+    if (!secretKey) {
+        throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.INTERNAL_SERVER_ERROR, "reCAPTCHA secret key not configured");
+    }
+    try {
+        const response = yield axios_1.default.post(`https://www.google.com/recaptcha/api/siteverify`, null, {
+            params: {
+                secret: secretKey,
+                response: token,
+            },
+        });
+        const { success, score, action, challenge_ts, hostname, 'error-codes': errorCodes } = response.data;
+        if (!success) {
+            throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.BAD_REQUEST, `reCAPTCHA verification failed: ${errorCodes ? errorCodes.join(', ') : 'Invalid token'}`);
+        }
+        return {
+            success: true,
+            message: "reCAPTCHA verified successfully",
+            data: {
+                verified: true,
+                challenge_ts,
+                hostname,
+            },
+        };
+    }
+    catch (error) {
+        if (error instanceof ApiErrors_1.default) {
+            throw error;
+        }
+        throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.INTERNAL_SERVER_ERROR, `reCAPTCHA verification error: ${error.message}`);
+    }
+});
 exports.authService = {
     logInFromDB,
     forgetPassword,
@@ -212,4 +250,5 @@ exports.authService = {
     socialLogin,
     resetOtpVerify,
     resetPassword,
+    verifyCaptcha,
 };

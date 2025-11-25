@@ -20,7 +20,6 @@ const logger_1 = __importDefault(require("../logger"));
 const connection = {
     host: config_1.default.REDIS_HOST,
     port: config_1.default.REDIS_PORT,
-    password: config_1.default.REDIS_PASSWORD,
 };
 // Email Queue
 exports.emailQueue = new bullmq_1.Queue("email", { connection });

@@ -19,7 +19,7 @@ const follower_service_1 = require("./follower.service");
 const http_status_codes_1 = require("http-status-codes");
 const followUser = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const { id: followerId } = req.user;
-    const { userId: followeeId } = req.body;
+    const { followeeId } = req.body;
     const result = yield follower_service_1.FollowerServices.followUser(followerId, followeeId);
     (0, sendResponse_1.default)(res, {
         statusCode: http_status_codes_1.StatusCodes.CREATED,
@@ -30,7 +30,7 @@ const followUser = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, voi
 }));
 const unfollowUser = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const { id: followerId } = req.user;
-    const { userId: followeeId } = req.body;
+    const { followeeId } = req.body;
     const result = yield follower_service_1.FollowerServices.unfollowUser(followerId, followeeId);
     (0, sendResponse_1.default)(res, {
         statusCode: http_status_codes_1.StatusCodes.OK,

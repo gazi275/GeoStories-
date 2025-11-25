@@ -17,6 +17,7 @@ const prisma_1 = require("../../../utils/prisma");
 const ApiErrors_1 = __importDefault(require("../../error/ApiErrors"));
 const http_status_codes_1 = require("http-status-codes");
 const timeFormatter_1 = require("../../helper/timeFormatter");
+const points_service_1 = require("../points/points.service");
 const createComment = (payload, userId) => __awaiter(void 0, void 0, void 0, function* () {
     const { storyId, content } = payload;
     // Check if story exists
@@ -43,6 +44,8 @@ const createComment = (payload, userId) => __awaiter(void 0, void 0, void 0, fun
             },
         },
     });
+    // Add points for comment (1 point if > 50 characters)
+    yield points_service_1.PointsServices.handleCommentPoints(userId, content.length);
     // Notify story author if it's not their own story
     if (story.userId && story.userId !== userId) {
         yield prisma_1.prisma.notifications.create({
@@ -294,24 +297,36 @@ const updateComment = (id, payload) => __awaiter(void 0, void 0, void 0, functio
     });
     return comment;
 });
-const deleteComment = (id) => __awaiter(void 0, void 0, void 0, function* () {
+const deleteComment = (id, userId, userRole) => __awaiter(void 0, void 0, void 0, function* () {
     const comment = yield prisma_1.prisma.comment.findUnique({
         where: { id },
     });
     if (!comment) {
         throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.NOT_FOUND, "Comment not found");
     }
+    // Check if user is the comment owner or admin
+    const isOwner = comment.userId === userId;
+    const isAdmin = userRole === 'ADMIN' || userRole === 'SUPER_ADMIN';
+    if (!isOwner && !isAdmin) {
+        throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.FORBIDDEN, "You don't have permission to delete this comment");
+    }
     yield prisma_1.prisma.comment.delete({
         where: { id },
     });
     return comment;
 });
-const deleteReply = (id) => __awaiter(void 0, void 0, void 0, function* () {
+const deleteReply = (id, userId, userRole) => __awaiter(void 0, void 0, void 0, function* () {
     const reply = yield prisma_1.prisma.reply.findUnique({
         where: { id },
     });
     if (!reply) {
         throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.NOT_FOUND, "Reply not found");
+    }
+    // Check if user is the reply owner or admin
+    const isOwner = reply.userId === userId;
+    const isAdmin = userRole === 'ADMIN' || userRole === 'SUPER_ADMIN';
+    if (!isOwner && !isAdmin) {
+        throw new ApiErrors_1.default(http_status_codes_1.StatusCodes.FORBIDDEN, "You don't have permission to delete this reply");
     }
     yield prisma_1.prisma.reply.delete({
         where: { id },

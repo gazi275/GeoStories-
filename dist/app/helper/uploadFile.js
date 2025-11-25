@@ -29,7 +29,7 @@ const s3 = new client_s3_1.S3Client({
 const s3Storage = (0, multer_s3_1.default)({
     s3: s3,
     bucket: process.env.DO_SPACE_BUCKET || "", // Replace with your bucket name
-    // acl: "public-read", // Ensure files are publicly accessible
+    acl: "public-read", // Ensure files are publicly accessible
     contentType: multer_s3_1.default.AUTO_CONTENT_TYPE, // Automatically detect content type
     key: (req, file, cb) => {
         const uniqueName = `${Date.now()}-${file.originalname}`;
@@ -37,9 +37,9 @@ const s3Storage = (0, multer_s3_1.default)({
     },
 });
 const imageFilter = (req, file, cb) => {
-    const allowedMimes = ["image/png", "image/jpeg", "image/jpg"];
+    const allowedMimes = ["image/png", "image/jpeg", "image/jpg", "image/webp", "image/gif", "image/svg+xml", "image/tiff", "image/bmp"];
     if (!allowedMimes.includes(file.mimetype)) {
-        return cb(new Error("Invalid file type. Only PNG, JPG, and JPEG are allowed."), false);
+        return cb(new Error("Invalid file type. Only PNG, JPG, JPEG, WEBP, GIF, SVG, TIFF, and BMP are allowed."), false);
     }
     cb(null, true);
 };

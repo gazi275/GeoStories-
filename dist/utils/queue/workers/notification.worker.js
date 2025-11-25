@@ -19,8 +19,7 @@ const logger_1 = __importDefault(require("../../logger"));
 const prisma_1 = require("../../prisma");
 const connection = {
     host: config_1.default.REDIS_HOST,
-    port: config_1.default.REDIS_PORT,
-    password: config_1.default.REDIS_PASSWORD,
+    port: config_1.default.REDIS_PORT
 };
 // Notification Worker
 exports.notificationWorker = new bullmq_1.Worker("notification", (job) => __awaiter(void 0, void 0, void 0, function* () {

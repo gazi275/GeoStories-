@@ -24,30 +24,14 @@ export async function generateDailyReports(): Promise<void> {
         });
 
         // Count bookings created yesterday
-        const newBookings = await prisma.booking.count({
-            where: {
-                createdAt: {
-                    gte: yesterday,
-                    lt: today,
-                },
-            },
-        });
+       
 
         // Count reviews submitted yesterday
-        const newReviews = await prisma.review.count({
-            where: {
-                createdAt: {
-                    gte: yesterday,
-                    lt: today,
-                },
-            },
-        });
+      
 
         logger.info("Daily Report Generated:", {
             date: yesterday.toISOString().split("T")[0],
-            newUsers,
-            newBookings,
-            newReviews,
+            newUsers
         });
 
         // You can store this in a DailyReport model or send to analytics service

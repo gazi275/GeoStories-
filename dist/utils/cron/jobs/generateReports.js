@@ -36,28 +36,10 @@ function generateDailyReports() {
                 },
             });
             // Count bookings created yesterday
-            const newBookings = yield prisma_1.prisma.booking.count({
-                where: {
-                    createdAt: {
-                        gte: yesterday,
-                        lt: today,
-                    },
-                },
-            });
             // Count reviews submitted yesterday
-            const newReviews = yield prisma_1.prisma.review.count({
-                where: {
-                    createdAt: {
-                        gte: yesterday,
-                        lt: today,
-                    },
-                },
-            });
             logger_1.default.info("Daily Report Generated:", {
                 date: yesterday.toISOString().split("T")[0],
-                newUsers,
-                newBookings,
-                newReviews,
+                newUsers
             });
             // You can store this in a DailyReport model or send to analytics service
         }

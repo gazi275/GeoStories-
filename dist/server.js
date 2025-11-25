@@ -44,7 +44,7 @@ function main() {
                 logger_1.default.info("⏰ Cron jobs initialized");
             }
             // Start server
-            server = app_1.default.listen(port, () => {
+            server = app_1.default.listen(port, "0.0.0.0", () => {
                 logger_1.default.info(`🚀 Server is running on port ${port}`);
                 logger_1.default.info(`📝 Environment: ${index_1.default.NODE_ENV}`);
                 logger_1.default.info(`📚 API Docs: http://localhost:${port}/api-docs`);

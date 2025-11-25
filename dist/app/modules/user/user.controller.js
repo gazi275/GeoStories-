@@ -22,6 +22,10 @@ const createUserController = (0, catchAsync_1.default)((req, res) => __awaiter(v
     const result = yield user_service_1.userServices.createUserIntoDB(body);
     (0, sendResponse_1.default)(res, { statusCode: http_status_codes_1.StatusCodes.CREATED, message: "Please check your email for verification", data: result, success: true });
 }));
+const getAllUsersController = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const result = yield user_service_1.userServices.getAllUsersFromDB(req.query);
+    (0, sendResponse_1.default)(res, { statusCode: http_status_codes_1.StatusCodes.OK, message: "Users retrieved successfully", data: result, success: true });
+}));
 const changePasswordController = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const { id } = req.user;
     const body = req.body;
@@ -41,8 +45,10 @@ const getMyProfileController = (0, catchAsync_1.default)((req, res) => __awaiter
     (0, sendResponse_1.default)(res, { statusCode: http_status_codes_1.StatusCodes.OK, message: "User profile retrieved successfully", data: result, success: true });
 }));
 const getUserByIdController = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    var _a;
     const { id } = req.params;
-    const result = yield user_service_1.userServices.getUserById(id);
+    const loggedInUserId = (_a = req.user) === null || _a === void 0 ? void 0 : _a.id;
+    const result = yield user_service_1.userServices.getUserById(id, loggedInUserId);
     (0, sendResponse_1.default)(res, { statusCode: http_status_codes_1.StatusCodes.OK, message: "User retrieved successfully", data: result, success: true });
 }));
 const deleteUserController = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
@@ -55,4 +61,24 @@ const deleteMeController = (0, catchAsync_1.default)((req, res) => __awaiter(voi
     const result = yield user_service_1.userServices.deleteUserFromDB(id);
     (0, sendResponse_1.default)(res, { statusCode: http_status_codes_1.StatusCodes.OK, message: "User deleted successfully", data: result, success: true });
 }));
-exports.userController = { createUserController, updateUserController, changePasswordController, getMyProfileController, getUserByIdController, deleteUserController, deleteMeController };
+const toggleUserBanController = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    const { id } = req.params;
+    const result = yield user_service_1.userServices.toggleUserBan(id);
+    (0, sendResponse_1.default)(res, {
+        statusCode: http_status_codes_1.StatusCodes.OK,
+        message: result.isBanned ? "User banned successfully" : "User unbanned successfully",
+        data: result,
+        success: true
+    });
+}));
+exports.userController = {
+    createUserController,
+    updateUserController,
+    changePasswordController,
+    getMyProfileController,
+    getUserByIdController,
+    deleteUserController,
+    deleteMeController,
+    toggleUserBanController,
+    getAllUsersController
+};

@@ -1,7 +1,7 @@
 import { Router } from "express"
 import { authRoutes } from "../modules/auth/auth.routes"
 import { NotificationsRouters } from "../modules/notifications/notification.routes"
-import { paymentRoutes } from "../modules/payment/payment.routes"
+
 
 import { UploadRoutes } from "../modules/upload/upload.route"
 import { userRoutes } from "../modules/user/user.routes"
@@ -33,10 +33,7 @@ const routes = [
         path: "/notifications",
         component: NotificationsRouters
     },
-    {
-        path: "/payments",
-        component: paymentRoutes
-    },
+
     {
         path: "/webhook",
         component: webhookRouter

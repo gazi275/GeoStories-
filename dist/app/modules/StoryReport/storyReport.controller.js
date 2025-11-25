@@ -17,11 +17,12 @@ const catchAsync_1 = __importDefault(require("../../../shared/catchAsync"));
 const sendResponse_1 = __importDefault(require("../../middleware/sendResponse"));
 const storyReport_service_1 = require("./storyReport.service");
 const createStoryReport = (0, catchAsync_1.default)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
-    const storyReport = yield storyReport_service_1.StoryReportServices.createStoryReport(req.body);
+    const userId = req.user.id;
+    const storyReport = yield storyReport_service_1.StoryReportServices.createStoryReport(userId, req.body);
     (0, sendResponse_1.default)(res, {
         statusCode: 200,
         success: true,
-        message: "StoryReport created successfully",
+        message: "Story reported successfully",
         data: storyReport,
     });
 }));

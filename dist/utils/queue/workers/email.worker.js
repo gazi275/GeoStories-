@@ -19,8 +19,7 @@ const config_1 = __importDefault(require("../../../config"));
 const logger_1 = __importDefault(require("../../logger"));
 const connection = {
     host: config_1.default.REDIS_HOST,
-    port: config_1.default.REDIS_PORT,
-    password: config_1.default.REDIS_PASSWORD,
+    port: config_1.default.REDIS_PORT
 };
 // Create email transporter
 const transporter = nodemailer_1.default.createTransport({

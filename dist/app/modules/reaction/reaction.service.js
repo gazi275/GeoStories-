@@ -50,6 +50,13 @@ const createOrUpdateStoryReaction = (userId, storyId, type) => __awaiter(void 0,
                 type,
             },
         });
+        // Increment totalLikesGiven for the user
+        yield prisma_1.prisma.user.update({
+            where: { id: userId },
+            data: {
+                totalLikesGiven: { increment: 1 },
+            },
+        });
         // Notify story author if it's not their own story
         if (story.userId && story.userId !== userId) {
             yield prisma_1.prisma.notifications.create({

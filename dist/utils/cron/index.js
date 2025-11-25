@@ -22,6 +22,7 @@ const backupDatabase_1 = require("./jobs/backupDatabase");
 const cleanupLogs_1 = require("./jobs/cleanupLogs");
 const cleanupOTPs_1 = require("./jobs/cleanupOTPs");
 const generateReports_1 = require("./jobs/generateReports");
+const updatePremiumStories_1 = require("./jobs/updatePremiumStories");
 /**
  * Initialize all cron jobs
  */
@@ -71,6 +72,19 @@ function initializeCronJobs() {
             logger_1.default.error("Database backup failed:", error);
         }
     }));
+    // Update premium stories - Every Sunday at 05:00 (5 AM GMT)
+    node_cron_1.default.schedule("0 5 * * 0", () => __awaiter(this, void 0, void 0, function* () {
+        logger_1.default.info("Running premium stories update job");
+        try {
+            yield (0, updatePremiumStories_1.updatePremiumStories)();
+            logger_1.default.info("Premium stories update completed successfully");
+        }
+        catch (error) {
+            logger_1.default.error("Premium stories update failed:", error);
+        }
+    }), {
+        timezone: "GMT"
+    });
     // Cleanup inactive sessions - Every 6 hours
     node_cron_1.default.schedule("0 */6 * * *", () => __awaiter(this, void 0, void 0, function* () {
         logger_1.default.info("Running inactive session cleanup job");
@@ -92,43 +106,6 @@ function initializeCronJobs() {
         }
     }));
     // Send reminder notifications - Every day at 09:00 (9 AM)
-    node_cron_1.default.schedule("0 9 * * *", () => __awaiter(this, void 0, void 0, function* () {
-        logger_1.default.info("Running reminder notifications job");
-        try {
-            // Get all bookings for today
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const tomorrow = new Date(today);
-            tomorrow.setDate(tomorrow.getDate() + 1);
-            const bookings = yield prisma_1.prisma.booking.findMany({
-                where: {
-                    date: {
-                        gte: today,
-                        lt: tomorrow,
-                    },
-                    status: "PENDING",
-                },
-                include: {
-                    serviceDetails: true,
-                },
-            });
-            logger_1.default.info(`Found ${bookings.length} bookings to send reminders for`);
-            // Send reminders (integrate with your notification system)
-            for (const booking of bookings) {
-                yield prisma_1.prisma.notifications.create({
-                    data: {
-                        receiverId: booking.userId,
-                        title: "Booking Reminder",
-                        body: `Your booking for ${booking.serviceDetails.name} is scheduled for today`,
-                    },
-                });
-            }
-            logger_1.default.info("Reminder notifications sent successfully");
-        }
-        catch (error) {
-            logger_1.default.error("Reminder notifications failed:", error);
-        }
-    }));
     logger_1.default.info("All cron jobs initialized successfully");
 }
 /**

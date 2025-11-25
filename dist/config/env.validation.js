@@ -34,6 +34,9 @@ const envSchema = zod_1.z.object({
     TWILIO_ACCOUNT_SID: zod_1.z.string().optional(),
     TWILIO_AUTH_TOKEN: zod_1.z.string().optional(),
     TWILIO_PHONE_NUMBER: zod_1.z.string().optional(),
+    // ReCAPTCHA
+    RECAPTCHA_SITE_KEY: zod_1.z.string().optional(),
+    RECAPTCHA_SECRET_KEY: zod_1.z.string().optional(),
     // Redis
     REDIS_HOST: zod_1.z.string().default("localhost"),
     REDIS_PORT: zod_1.z.string().default("6379"),
