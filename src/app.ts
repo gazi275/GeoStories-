@@ -22,9 +22,7 @@ const app = express();
 app.set("trust proxy", 1);
 
 export const corsOptions = {
-  origin: config.isProduction
-    ? [process.env.CLIENT_URL || "https://yourdomain.com"]
-    : ["http://localhost:3000", "http://localhost:5173", "*"],
+  origin:  ["http://localhost:7200", ],
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
