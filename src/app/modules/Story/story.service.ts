@@ -459,6 +459,8 @@ const getAllStorys = async (query: any, userId?: string) => {
         isFollowing,
         createdAt: story.createdAt,
         updatedAt: story.updatedAt,
+        latitude: story.latitude,
+        longitude: story.longitude,
       };
     })
   );

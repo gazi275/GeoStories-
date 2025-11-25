@@ -4008,3 +4008,11 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
 2025-11-25 12:46:15 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
 2025-11-25 12:46:15 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
 2025-11-25 12:46:15 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-25 12:56:44 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 12:56:44 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 12:56:46 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 12:56:46 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 12:56:48 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 12:56:48 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 12:56:50 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 12:56:50 [[32minfo[39m]: ✅ Redis connected successfully
