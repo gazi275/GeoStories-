@@ -7,10 +7,9 @@ import { disconnectPrisma } from "./utils/prisma";
 import { closeQueues } from "./utils/queue";
 
 // Import workers to start them
-import "./utils/queue/workers/booking-events.worker";
+
 import "./utils/queue/workers/email.worker";
 import "./utils/queue/workers/notification.worker";
-import "./utils/queue/workers/payment-events.worker";
 import "./utils/queue/workers/user-events.worker";
 
 const port = config.port || 5000;

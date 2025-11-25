@@ -1264,3 +1264,61 @@ Require stack:
     at require (node:internal/modules/helpers:135:16)
     at Object.<anonymous> (C:\Smt\jayJulianpayne\src\server.ts:13:1)
     at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+2025-11-25 08:40:15 [[31merror[39m]: uncaughtException: Cannot find module './utils/queue/workers/booking-events.worker'
+Require stack:
+- C:\Smt\jayJulianpayne\src\server.ts
+Error: Cannot find module './utils/queue/workers/booking-events.worker'
+Require stack:
+- C:\Smt\jayJulianpayne\src\server.ts
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at require (node:internal/modules/helpers:135:16)
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\server.ts:10:1)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14) {"error":{"code":"MODULE_NOT_FOUND","requireStack":["C:\\Smt\\jayJulianpayne\\src\\server.ts"]},"exception":true,"date":"Tue Nov 25 2025 08:40:15 GMT+0600 (Bangladesh Standard Time)","process":{"pid":22928,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":133361664,"heapTotal":86437888,"heapUsed":54454792,"external":21926361,"arrayBuffers":18629207}},"os":{"loadavg":[0,0,0],"uptime":1363.593},"trace":[{"column":15,"file":"node:internal/modules/cjs/loader","function":"Function._resolveFilename","line":1401,"method":"_resolveFilename","native":false},{"column":19,"file":"node:internal/modules/cjs/loader","function":"defaultResolveImpl","line":1057,"method":null,"native":false},{"column":22,"file":"node:internal/modules/cjs/loader","function":"resolveForCJSWithHooks","line":1062,"method":null,"native":false},{"column":37,"file":"node:internal/modules/cjs/loader","function":"Function._load","line":1211,"method":"_load","native":false},{"column":14,"file":"node:diagnostics_channel","function":"TracingChannel.traceSync","line":322,"method":"traceSync","native":false},{"column":24,"file":"node:internal/modules/cjs/loader","function":"wrapModuleLoad","line":235,"method":null,"native":false},{"column":12,"file":"node:internal/modules/cjs/loader","function":"Module.require","line":1487,"method":"require","native":false},{"column":16,"file":"node:internal/modules/helpers","function":"require","line":135,"method":null,"native":false},{"column":1,"file":"C:\\Smt\\jayJulianpayne\\src\\server.ts","function":null,"line":10,"method":null,"native":false},{"column":14,"file":"node:internal/modules/cjs/loader","function":null,"line":1730,"method":null,"native":false}]}
+Error: Cannot find module './utils/queue/workers/booking-events.worker'
+Require stack:
+- C:\Smt\jayJulianpayne\src\server.ts
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at require (node:internal/modules/helpers:135:16)
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\server.ts:10:1)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+2025-11-25 08:40:34 [[31merror[39m]: uncaughtException: Cannot find module './utils/queue/workers/payment-events.worker'
+Require stack:
+- C:\Smt\jayJulianpayne\src\server.ts
+Error: Cannot find module './utils/queue/workers/payment-events.worker'
+Require stack:
+- C:\Smt\jayJulianpayne\src\server.ts
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at require (node:internal/modules/helpers:135:16)
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\server.ts:13:1)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14) {"error":{"code":"MODULE_NOT_FOUND","requireStack":["C:\\Smt\\jayJulianpayne\\src\\server.ts"]},"exception":true,"date":"Tue Nov 25 2025 08:40:34 GMT+0600 (Bangladesh Standard Time)","process":{"pid":20376,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":134270976,"heapTotal":86962176,"heapUsed":54482240,"external":21926301,"arrayBuffers":18629916}},"os":{"loadavg":[0,0,0],"uptime":1382.718},"trace":[{"column":15,"file":"node:internal/modules/cjs/loader","function":"Function._resolveFilename","line":1401,"method":"_resolveFilename","native":false},{"column":19,"file":"node:internal/modules/cjs/loader","function":"defaultResolveImpl","line":1057,"method":null,"native":false},{"column":22,"file":"node:internal/modules/cjs/loader","function":"resolveForCJSWithHooks","line":1062,"method":null,"native":false},{"column":37,"file":"node:internal/modules/cjs/loader","function":"Function._load","line":1211,"method":"_load","native":false},{"column":14,"file":"node:diagnostics_channel","function":"TracingChannel.traceSync","line":322,"method":"traceSync","native":false},{"column":24,"file":"node:internal/modules/cjs/loader","function":"wrapModuleLoad","line":235,"method":null,"native":false},{"column":12,"file":"node:internal/modules/cjs/loader","function":"Module.require","line":1487,"method":"require","native":false},{"column":16,"file":"node:internal/modules/helpers","function":"require","line":135,"method":null,"native":false},{"column":1,"file":"C:\\Smt\\jayJulianpayne\\src\\server.ts","function":null,"line":13,"method":null,"native":false},{"column":14,"file":"node:internal/modules/cjs/loader","function":null,"line":1730,"method":null,"native":false}]}
+Error: Cannot find module './utils/queue/workers/payment-events.worker'
+Require stack:
+- C:\Smt\jayJulianpayne\src\server.ts
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1401:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1057:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1062:22)
+    at Function._load (node:internal/modules/cjs/loader:1211:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at Module.require (node:internal/modules/cjs/loader:1487:12)
+    at require (node:internal/modules/helpers:135:16)
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\server.ts:13:1)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
