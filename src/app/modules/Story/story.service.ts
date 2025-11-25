@@ -572,6 +572,7 @@ const getSingleStory = async (id: string, userId?: string) => {
         select: {
           reactions: true,
           comments: true,
+          savedBy: true,
         },
       },
     },
@@ -580,6 +581,14 @@ const getSingleStory = async (id: string, userId?: string) => {
   if (!story) {
     throw new ApiError(400, "Story not found");
   }
+
+  // Get share count for this story
+  const shareCount = await prisma.userShare.count({
+    where: {
+      storyId: id,
+      shareType: "STORY",
+    },
+  });
 
   let distance = null;
   let isFollowing = false;
@@ -630,16 +639,28 @@ const getSingleStory = async (id: string, userId?: string) => {
 
   return {
     id: story.id,
+    userId: story.userId,
     title: story.title,
     description: story.description,
     image: story.image,
     imageLink: story.imageLink,
+    longitude: story.longitude,
+    latitude: story.latitude,
     tags: story.tags,
+    source: story.source,
     placeName: story.placeName,
     isAnonymous: story.isAnonymous,
     status: story.status,
     isActive: story.isActive,
     isPremium: story.isPremium,
+    isPGContent: story.isPGContent,
+    isRContent: story.isRContent,
+    approvedBy: story.approvedBy,
+    approvedAt: story.approvedAt,
+    rejectedAt: story.rejectedAt,
+    pointsEarned: story.pointsEarned,
+    likes: story.likes,
+    dislikes: story.dislikes,
     rating: calculateRatingStats(story.likes, story.dislikes),
     reactionStats: {
       ...reactionStats,
@@ -652,9 +673,13 @@ const getSingleStory = async (id: string, userId?: string) => {
           name: story.user?.name,
           email: story.user?.email,
           image: story.user?.image,
+          latitude: story.user?.latitude,
+          longitude: story.user?.longitude,
         },
     totalLikes: story._count.reactions,
     totalComments: story._count.comments,
+    totalSaves: story._count.savedBy,
+    totalShares: shareCount,
     reactions: reactionsByType,
     comments: story.comments.map((comment) => ({
       id: comment.id,
@@ -672,6 +697,7 @@ const getSingleStory = async (id: string, userId?: string) => {
     isFollowing,
     createdAt: story.createdAt,
     updatedAt: story.updatedAt,
+    imagedescription: story.imageDescription
   };
 };
 const updateStory = async (id: string, payload: Partial<Story>, userId: string, image?: any) => {

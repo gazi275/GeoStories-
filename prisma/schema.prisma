@@ -93,6 +93,7 @@ model Story{
   title      String
   description String
   image      String?
+  imageDescription String?
   longitude  Float?
   latitude   Float?
   imageLink  String?
