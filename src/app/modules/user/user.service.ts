@@ -106,6 +106,49 @@ const getAllUsersFromDB = async (query: any) => {
   };
 };
 
+const getBannedUsersFromDB = async (query: any) => {
+  const page = parseInt(query.page as string) || 1;
+  const limit = parseInt(query.limit as string) || 10;
+  const skip = (page - 1) * limit;
+  
+  const bannedUsers = await prisma.user.findMany({
+    where: {
+      isBanned: true,
+    },
+    skip,
+    take: limit,
+    select: {
+      id: true,
+      name: true,
+      email: true,
+      role: true,
+      image: true,
+      phoneNumber: true,
+      bio: true,
+      isBanned: true,
+      isVerified: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+    orderBy: {
+      updatedAt: 'desc',
+    },
+  });
+  
+  const totalBannedUsers = await prisma.user.count({
+    where: {
+      isBanned: true,
+    },
+  });
+
+  return {
+    users: bannedUsers,
+    totalUsers: totalBannedUsers,
+    currentPage: page,
+    totalPages: Math.ceil(totalBannedUsers / limit),
+  };
+};
+
 const changePasswordIntoDB = async (id: string, payload: any) => {
   const findUser = await prisma.user.findUnique({
     where: {
@@ -403,4 +446,5 @@ export const userServices = {
   deleteUserFromDB,
   toggleUserBan,
   getAllUsersFromDB,
+  getBannedUsersFromDB,
 };

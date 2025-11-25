@@ -67,6 +67,16 @@ const toggleUserBanController = catchAsync(async (req: Request, res: Response) =
     })
 })
 
+const getBannedUsersController = catchAsync(async (req: Request, res: Response) => {
+    const result = await userServices.getBannedUsersFromDB(req.query)
+    sendResponse(res, { 
+        statusCode: StatusCodes.OK, 
+        message: "Banned users retrieved successfully", 
+        data: result, 
+        success: true 
+    })
+})
+
 export const userController = { 
     createUserController, 
     updateUserController, 
@@ -76,5 +86,6 @@ export const userController = {
     deleteUserController, 
     deleteMeController,
     toggleUserBanController,
-    getAllUsersController
+    getAllUsersController,
+    getBannedUsersController
 }

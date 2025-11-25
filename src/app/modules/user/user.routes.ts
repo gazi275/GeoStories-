@@ -17,6 +17,7 @@ route.post(
 );
 
 route.get("/all", auth(Role.ADMIN, Role.SUPER_ADMIN), cacheMiddleware(300), userController.getAllUsersController);
+route.get("/banned", auth(Role.ADMIN, Role.SUPER_ADMIN), cacheMiddleware(300), userController.getBannedUsersController);
 
 route.patch(
   "/change-password",
