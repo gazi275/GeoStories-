@@ -87,6 +87,7 @@ const getAllUsersFromDB = async (query: any) => {
       name: true,
       email: true,
       role: true,
+      status: true,
       image: true,
       phoneNumber: true,
       bio: true,
@@ -94,6 +95,9 @@ const getAllUsersFromDB = async (query: any) => {
       isVerified: true,
       createdAt: true,
       updatedAt: true,
+    },
+    orderBy: {
+      createdAt: 'desc',
     },
   });
   const totalUsers = await prisma.user.count();
@@ -295,6 +299,9 @@ const getUserById = async (id: string, loggedInUserId?: string) => {
       points: true,
       level: true,
       badges: true,
+      isBanned: true,
+      isVerified: true,
+      status: true,
       createdAt: true,
       updatedAt: true,
     },
