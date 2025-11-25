@@ -4475,3 +4475,7 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
 2025-11-25 16:35:13 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
 2025-11-25 16:35:20 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:10:35:20 +0000] "POST /api/v1/stories HTTP/1.1" 201 1082 "-" "PostmanRuntime/7.49.1"
 2025-11-25 16:35:20 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/stories*
+2025-11-25 16:46:27 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories/692551d5f055191494b630dc
+2025-11-25 16:46:34 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:10:46:34 +0000] "GET /api/v1/stories/692551d5f055191494b630dc HTTP/1.1" 200 2975 "-" "PostmanRuntime/7.49.1"
+2025-11-25 16:47:04 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 16:47:04 [[32minfo[39m]: ✅ Redis connected successfully

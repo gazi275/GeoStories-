@@ -79,7 +79,7 @@ router.delete(
   StoryControllers.deleteStory
 );
 
-router.patch("adminUpdate/:id",
+router.patch("/adminUpdate/:id",
   auth(Role.ADMIN, Role.SUPER_ADMIN),
   fileUploader.uploadStoryImage,
   parseBodyMiddleware,
