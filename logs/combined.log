@@ -4084,3 +4084,136 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
 2025-11-25 15:03:43 [[32minfo[39m]: 📝 Environment: development
 2025-11-25 15:03:43 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
 2025-11-25 15:03:43 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-25 15:11:28 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:11:28 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10
+2025-11-25 15:11:28 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/users/me
+2025-11-25 15:11:33 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:11:33 +0000] "GET /api/v1/stories?page=1&limit=10 HTTP/1.1" 200 2053 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:11:34 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:11:34 +0000] "GET /api/v1/users/me HTTP/1.1" 200 1079 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:11:36 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:11:36 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 2086 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:12:48 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=1000000
+2025-11-25 15:12:50 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:12:50 +0000] "GET /api/v1/stories?page=1&limit=1000000 HTTP/1.1" 200 2088 "-" "PostmanRuntime/7.49.1"
+2025-11-25 15:13:00 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:13:00 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:13:00 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 2086 "-" "PostmanRuntime/7.49.1"
+2025-11-25 15:14:22 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:14:22 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:14:22 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 2086 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:14:38 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:14:38 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:14:38 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 2086 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:15:29 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:15:29 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:15:29 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 2086 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:19:33 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:19:38 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:19:38 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 2086 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:21:30 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10000&status=PENDING
+2025-11-25 15:21:35 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:21:35 +0000] "GET /api/v1/stories?page=1&limit=10000&status=PENDING HTTP/1.1" 200 12891 "-" "PostmanRuntime/7.49.1"
+2025-11-25 15:21:51 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:21:51 +0000] "PATCH /api/v1/stories/692551d5f055191494b630dc/status HTTP/1.1" 401 977 "-" "PostmanRuntime/7.49.1"
+2025-11-25 15:22:03 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:22:03 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 528 "-" "PostmanRuntime/7.49.1"
+2025-11-25 15:22:17 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:22:17 +0000] "PATCH /api/v1/stories/692551d5f055191494b630dc/status HTTP/1.1" 200 935 "-" "PostmanRuntime/7.49.1"
+2025-11-25 15:22:17 [[32minfo[39m]: Cache cleared for pattern: cache:*/api/v1/stories*
+2025-11-25 15:22:41 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:22:43 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:22:43 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 3234 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:25:44 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories/692551d5f055191494b630dc
+2025-11-25 15:25:48 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:25:48 +0000] "GET /api/v1/stories/692551d5f055191494b630dc HTTP/1.1" 200 1204 "-" "PostmanRuntime/7.49.1"
+2025-11-25 15:30:06 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:30:11 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:30:11 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 3234 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:43:06 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:43:12 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:43:12 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 3234 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:43:29 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:43:29 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:43:29 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 3234 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:43:36 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:43:36 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:43:36 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 3234 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:44:01 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:44:01 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:44:01 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 3234 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:44:11 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories/692551d5f055191494b630dc
+2025-11-25 15:44:13 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:44:13 +0000] "GET /api/v1/stories/692551d5f055191494b630dc HTTP/1.1" 200 1204 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:45:07 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories/692551d5f055191494b630dc
+2025-11-25 15:45:07 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:45:07 +0000] "GET /api/v1/stories/692551d5f055191494b630dc HTTP/1.1" 200 1204 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:46:20 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories/692551d5f055191494b630dc
+2025-11-25 15:46:20 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:46:20 +0000] "GET /api/v1/stories/692551d5f055191494b630dc HTTP/1.1" 200 1204 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:46:24 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:46:24 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:46:24 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 3234 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:46:26 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:46:26 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:46:26 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 3234 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:46:27 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:46:27 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:46:27 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 3234 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:46:28 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:46:28 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:46:28 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 3234 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:46:45 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 15:46:45 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:46:45 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 3234 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:46:45 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10
+2025-11-25 15:46:45 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/users/me
+2025-11-25 15:46:49 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:46:49 +0000] "GET /api/v1/stories?page=1&limit=10 HTTP/1.1" 200 3186 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:46:50 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:46:50 +0000] "GET /api/v1/users/me HTTP/1.1" 200 1079 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:47:08 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories/692551d5f055191494b630dc
+2025-11-25 15:47:08 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:47:08 +0000] "GET /api/v1/stories/692551d5f055191494b630dc HTTP/1.1" 200 1204 "-" "Dart/3.10 (dart:io)"
+2025-11-25 15:48:53 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories/692551d5f055191494b630dc
+2025-11-25 15:48:53 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:09:48:53 +0000] "GET /api/v1/stories/692551d5f055191494b630dc HTTP/1.1" 200 1204 "-" "Dart/3.10 (dart:io)"
+2025-11-25 16:00:34 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10000
+2025-11-25 16:00:34 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10
+2025-11-25 16:00:34 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/users/me
+2025-11-25 16:00:39 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:10:00:39 +0000] "GET /api/v1/users/me HTTP/1.1" 200 1079 "-" "Dart/3.10 (dart:io)"
+2025-11-25 16:00:39 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:10:00:39 +0000] "GET /api/v1/stories?page=1&limit=10000 HTTP/1.1" 200 3234 "-" "Dart/3.10 (dart:io)"
+2025-11-25 16:00:40 [[32minfo[39m]: 10.0.10.227 - - [25/Nov/2025:10:00:40 +0000] "GET /api/v1/stories?page=1&limit=10 HTTP/1.1" 200 3186 "-" "Dart/3.10 (dart:io)"
+2025-11-25 16:03:02 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 16:03:02 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:05 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 16:03:05 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:08 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-25 16:03:08 [[32minfo[39m]:    ✅ Email worker
+2025-11-25 16:03:08 [[32minfo[39m]:    ✅ Notification worker
+2025-11-25 16:03:08 [[32minfo[39m]:    ✅ User events worker
+2025-11-25 16:03:08 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-25 16:03:08 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-25 16:03:08 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-25 16:03:08 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-25 16:03:08 [[32minfo[39m]: 📝 Environment: development
+2025-11-25 16:03:08 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-25 16:03:08 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-25 16:03:08 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-25 16:03:11 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 16:03:11 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:14 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:16 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 16:03:17 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:19 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 16:03:19 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:22 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 16:03:22 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:24 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 16:03:24 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:26 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:27 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:30 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:34 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:38 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:40 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:41 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:43 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:44 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:45 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:47 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 16:03:47 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:50 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-25 16:03:50 [[32minfo[39m]:    ✅ Email worker
+2025-11-25 16:03:50 [[32minfo[39m]:    ✅ Notification worker
+2025-11-25 16:03:50 [[32minfo[39m]:    ✅ User events worker
+2025-11-25 16:03:50 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-25 16:03:50 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-25 16:03:50 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-25 16:03:50 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-25 16:03:50 [[32minfo[39m]: 📝 Environment: development
+2025-11-25 16:03:50 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-25 16:03:50 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-25 16:03:50 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-25 16:03:53 [[32minfo[39m]: ✅ User events worker started
+2025-11-25 16:03:53 [[32minfo[39m]: ✅ Redis connected successfully
+2025-11-25 16:03:56 [[32minfo[39m]: ✅ MongoDB Connected Successfully
+2025-11-25 16:03:56 [[32minfo[39m]: 📡 BullMQ workers initialized
+2025-11-25 16:03:56 [[32minfo[39m]:    ✅ Email worker
+2025-11-25 16:03:56 [[32minfo[39m]:    ✅ Notification worker
+2025-11-25 16:03:56 [[32minfo[39m]:    ✅ User events worker
+2025-11-25 16:03:56 [[32minfo[39m]:    ✅ Booking events worker
+2025-11-25 16:03:56 [[32minfo[39m]:    ✅ Payment events worker
+2025-11-25 16:03:56 [[32minfo[39m]: ⏰ Cron jobs initialized
+2025-11-25 16:03:56 [[32minfo[39m]: 🚀 Server is running on port 6016
+2025-11-25 16:03:56 [[32minfo[39m]: 📝 Environment: development
+2025-11-25 16:03:56 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
+2025-11-25 16:03:56 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health

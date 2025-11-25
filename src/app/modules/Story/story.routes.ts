@@ -79,4 +79,13 @@ router.delete(
   StoryControllers.deleteStory
 );
 
+router.patch("adminUpdate/:id",
+  auth(Role.ADMIN, Role.SUPER_ADMIN),
+  fileUploader.uploadStoryImage,
+  parseBodyMiddleware,
+  clearCacheAfterMutation(["cache:*/api/v1/stories*"]),
+  StoryControllers.adminUpdateStory
+);
+
+
 export const StoryRoutes = router;
