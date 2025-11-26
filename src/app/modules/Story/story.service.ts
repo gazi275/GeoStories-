@@ -271,14 +271,16 @@ const getAllStorys = async (query: any, userId?: string) => {
   const skip = (Number(page) - 1) * Number(limit);
   const take = Number(limit);
 
-  const whereConditions: any = {
-    isActive: true,
-  };
+  const whereConditions: any = {};
 
-  if (status !== undefined) {
-    whereConditions.status = status;
-  } else {
+  // Only filter by isActive if status is not explicitly provided
+  if (status === undefined) {
+    whereConditions.isActive = true;
     whereConditions.status = "APPROVED"; // Default to showing only approved stories
+  } else {
+    // If status is provided, filter by that status
+    whereConditions.status = status;
+    // Don't filter by isActive when status is explicitly provided
   }
 
   if (search) {
