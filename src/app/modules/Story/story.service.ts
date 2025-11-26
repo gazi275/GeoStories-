@@ -596,6 +596,7 @@ const getSingleStory = async (id: string, userId?: string) => {
   let isReacted = false;
   let isReported = false;
   let isSaved = false;
+  let userReactionType = null;
 
   if (userId) {
     const currentUser = await prisma.user.findUnique({
@@ -633,6 +634,7 @@ const getSingleStory = async (id: string, userId?: string) => {
       },
     });
     isReacted = !!userReaction;
+    userReactionType = userReaction?.type || null;
 
     // Check if user has reported this story
     const userReport = await prisma.storyReport.findFirst({
@@ -727,6 +729,7 @@ const getSingleStory = async (id: string, userId?: string) => {
     distance,
     isFollowing,
     isReacted,
+    userReactionType,
     isReported,
     isSaved,
     createdAt: story.createdAt,
