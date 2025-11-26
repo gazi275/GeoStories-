@@ -89,171 +89,143 @@ const removeStoryReaction = async (userId: string, storyId: string) => {
   return { message: "Reaction removed successfully" };
 };
 
-// Comment Reactions
-const createOrUpdateCommentReaction = async (
+// Comment Reactions - Toggle system (no type needed)
+const toggleCommentReaction = async (
   userId: string,
-  commentId: string,
-  type: ReactionType
+  commentId?: string,
+  replyId?: string
 ) => {
-  // Check if comment exists
-  const comment = await prisma.comment.findUnique({
-    where: { id: commentId },
-    select: { 
-      userId: true, 
-      content: true,
-      storyId: true,
-    },
-  });
-
-  if (!comment) {
-    throw new ApiError(StatusCodes.NOT_FOUND, "Comment not found");
+  // Validate that either commentId or replyId is provided
+  if (!commentId && !replyId) {
+    throw new ApiError(StatusCodes.BAD_REQUEST, "Either commentId or replyId is required");
   }
 
-  // Check if user already reacted to this comment
-  const existingReaction = await prisma.commentReaction.findFirst({
-    where: {
-      userId,
-      commentId,
-    },
-  });
-
-  let reaction;
-
-  if (existingReaction) {
-    // Update existing reaction
-    reaction = await prisma.commentReaction.update({
-      where: { id: existingReaction.id },
-      data: { type },
+  // Check if it's a comment or reply
+  if (commentId) {
+    // Check if comment exists
+    const comment = await prisma.comment.findUnique({
+      where: { id: commentId },
+      select: { 
+        userId: true, 
+        content: true,
+        storyId: true,
+      },
     });
-  } else {
-    // Create new reaction
-    reaction = await prisma.commentReaction.create({
-      data: {
+
+    if (!comment) {
+      throw new ApiError(StatusCodes.NOT_FOUND, "Comment not found");
+    }
+
+    // Check if user already reacted to this comment
+    const existingReaction = await prisma.commentReaction.findFirst({
+      where: {
         userId,
         commentId,
-        type,
       },
     });
 
-    // Notify comment author if it's not their own comment
-    if (comment.userId && comment.userId !== userId) {
-      await prisma.notifications.create({
+    if (existingReaction) {
+      // Remove reaction (unreact)
+      await prisma.commentReaction.delete({
+        where: { id: existingReaction.id },
+      });
+
+      return { 
+        message: "Comment unreacted successfully",
+        isReacted: false,
+      };
+    } else {
+      // Create new reaction (react)
+      const reaction = await prisma.commentReaction.create({
         data: {
-          receiverId: comment.userId,
-          senderId: userId,
-          title: "Reaction on Comment",
-          body: `Someone reacted to your comment`,
-          read: false,
+          userId,
+          commentId,
+          type: "LIKE_HIGH", // Default reaction type
         },
       });
+
+      // Notify comment author if it's not their own comment
+      if (comment.userId && comment.userId !== userId) {
+        await prisma.notifications.create({
+          data: {
+            receiverId: comment.userId,
+            senderId: userId,
+            title: "Reaction on Comment",
+            body: `Someone reacted to your comment`,
+            read: false,
+          },
+        });
+      }
+
+      return { 
+        message: "Comment reacted successfully",
+        isReacted: true,
+        reaction,
+      };
     }
-  }
-
-  return reaction;
-};
-
-const removeCommentReaction = async (userId: string, commentId: string) => {
-  const reaction = await prisma.commentReaction.findFirst({
-    where: {
-      userId,
-      commentId,
-    },
-  });
-
-  if (!reaction) {
-    throw new ApiError(StatusCodes.NOT_FOUND, "Reaction not found");
-  }
-
-  await prisma.commentReaction.delete({
-    where: { id: reaction.id },
-  });
-
-  return { message: "Reaction removed successfully" };
-};
-
-// Reply Reactions  
-const createOrUpdateReplyReaction = async (
-  userId: string,
-  replyId: string,
-  type: ReactionType
-) => {
-  // Check if reply exists
-  const reply = await prisma.reply.findUnique({
-    where: { id: replyId },
-    select: { userId: true },
-  });
-
-  if (!reply) {
-    throw new ApiError(StatusCodes.NOT_FOUND, "Reply not found");
-  }
-
-  // Check if user already reacted to this reply
-  const existingReaction = await prisma.commentReaction.findFirst({
-    where: {
-      userId,
-      replyId,
-    },
-  });
-
-  let reaction;
-
-  if (existingReaction) {
-    // Update existing reaction
-    reaction = await prisma.commentReaction.update({
-      where: { id: existingReaction.id },
-      data: { type },
+  } else if (replyId) {
+    // Check if reply exists
+    const reply = await prisma.reply.findUnique({
+      where: { id: replyId },
+      select: { userId: true },
     });
-  } else {
-    // Create new reaction
-    reaction = await prisma.commentReaction.create({
-      data: {
+
+    if (!reply) {
+      throw new ApiError(StatusCodes.NOT_FOUND, "Reply not found");
+    }
+
+    // Check if user already reacted to this reply
+    const existingReaction = await prisma.commentReaction.findFirst({
+      where: {
         userId,
         replyId,
-        type,
       },
     });
 
-    // Notify reply author if it's not their own reply
-    if (reply.userId && reply.userId !== userId) {
-      await prisma.notifications.create({
+    if (existingReaction) {
+      // Remove reaction (unreact)
+      await prisma.commentReaction.delete({
+        where: { id: existingReaction.id },
+      });
+
+      return { 
+        message: "Reply unreacted successfully",
+        isReacted: false,
+      };
+    } else {
+      // Create new reaction (react)
+      const reaction = await prisma.commentReaction.create({
         data: {
-          receiverId: reply.userId,
-          senderId: userId,
-          title: "Reaction on Reply",
-          body: `Someone reacted to your reply`,
-          read: false,
+          userId,
+          replyId,
+          type: "LIKE_HIGH", // Default reaction type
         },
       });
+
+      // Notify reply author if it's not their own reply
+      if (reply.userId && reply.userId !== userId) {
+        await prisma.notifications.create({
+          data: {
+            receiverId: reply.userId,
+            senderId: userId,
+            title: "Reaction on Reply",
+            body: `Someone reacted to your reply`,
+            read: false,
+          },
+        });
+      }
+
+      return { 
+        message: "Reply reacted successfully",
+        isReacted: true,
+        reaction,
+      };
     }
   }
-
-  return reaction;
-};
-
-const removeReplyReaction = async (userId: string, replyId: string) => {
-  const reaction = await prisma.commentReaction.findFirst({
-    where: {
-      userId,
-      replyId,
-    },
-  });
-
-  if (!reaction) {
-    throw new ApiError(StatusCodes.NOT_FOUND, "Reaction not found");
-  }
-
-  await prisma.commentReaction.delete({
-    where: { id: reaction.id },
-  });
-
-  return { message: "Reaction removed successfully" };
 };
 
 export const ReactionServices = {
   createOrUpdateStoryReaction,
   removeStoryReaction,
-  createOrUpdateCommentReaction,
-  removeCommentReaction,
-  createOrUpdateReplyReaction,
-  removeReplyReaction,
+  toggleCommentReaction,
 };

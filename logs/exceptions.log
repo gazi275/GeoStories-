@@ -1832,3 +1832,55 @@ src/app/modules/Story/story.service.ts(240,3): error TS1005: ',' expected.
     at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
     at Module.load (node:internal/modules/cjs/loader:1465:32)
     at Function._load (node:internal/modules/cjs/loader:1282:12)
+2025-11-26 13:04:56 [[31merror[39m]: uncaughtException: ⨯ Unable to compile TypeScript:
+src/app/modules/reaction/reaction.service.ts(258,1): error TS1128: Declaration or statement expected.
+
+Error: ⨯ Unable to compile TypeScript:
+src/app/modules/reaction/reaction.service.ts(258,1): error TS1128: Declaration or statement expected.
+
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\modules\reaction\reaction.service.ts:1:7)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-46911595972600484.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-46911595972600484.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-46911595972600484.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12) {"error":{},"exception":true,"date":"Wed Nov 26 2025 13:04:56 GMT+0600 (Bangladesh Standard Time)","process":{"pid":9852,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":122314752,"heapTotal":78995456,"heapUsed":50246480,"external":21896988,"arrayBuffers":18565299}},"os":{"loadavg":[0,0,0],"uptime":17357.64},"trace":[{"column":7,"file":"C:\\Smt\\jayJulianpayne\\src\\app\\modules\\reaction\\reaction.service.ts","function":null,"line":1,"method":null,"native":false},{"column":14,"file":"node:internal/modules/cjs/loader","function":null,"line":1730,"method":null,"native":false},{"column":25,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\source-map-support\\source-map-support.js","function":"Module._compile","line":568,"method":"_compile","native":false},{"column":33,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-46911595972600484.js","function":"Module.m._compile","line":69,"method":"_compile","native":false},{"column":10,"file":"node:internal/modules/cjs/loader","function":null,"line":1895,"method":null,"native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-46911595972600484.js","function":"require.extensions..jsx.require.extensions..js","line":114,"method":".js","native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-46911595972600484.js","function":"require.extensions.<computed>","line":71,"method":"<computed>","native":false},{"column":13,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\ts-node-dev\\lib\\hook.js","function":"Object.nodeDevHook [as .ts]","line":63,"method":"ts]","native":false},{"column":32,"file":"node:internal/modules/cjs/loader","function":"Module.load","line":1465,"method":"load","native":false},{"column":12,"file":"node:internal/modules/cjs/loader","function":"Function._load","line":1282,"method":"_load","native":false}]}
+Error: ⨯ Unable to compile TypeScript:
+src/app/modules/reaction/reaction.service.ts(258,1): error TS1128: Declaration or statement expected.
+
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\modules\reaction\reaction.service.ts:1:7)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-46911595972600484.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-46911595972600484.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-46911595972600484.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)
+    at Module.load (node:internal/modules/cjs/loader:1465:32)
+    at Function._load (node:internal/modules/cjs/loader:1282:12)
+2025-11-26 13:07:54 [[31merror[39m]: uncaughtException: Route.post() requires a callback function but got a [object Undefined]
+Error: Route.post() requires a callback function but got a [object Undefined]
+    at Route.<computed> [as post] (C:\Smt\jayJulianpayne\node_modules\express\lib\router\route.js:216:15)
+    at Function.proto.<computed> [as post] (C:\Smt\jayJulianpayne\node_modules\express\lib\router\index.js:521:19)
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\modules\reaction\reaction.route.ts:28:8)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-46911595972600484.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-46911595972600484.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-46911595972600484.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13) {"error":{},"exception":true,"date":"Wed Nov 26 2025 13:07:54 GMT+0600 (Bangladesh Standard Time)","process":{"pid":24648,"uid":null,"gid":null,"cwd":"C:\\Smt\\jayJulianpayne","execPath":"C:\\Program Files\\nodejs\\node.exe","version":"v22.17.1","argv":["C:\\Program Files\\nodejs\\node.exe","src/server.ts"],"memoryUsage":{"rss":124334080,"heapTotal":80830464,"heapUsed":49257080,"external":21900657,"arrayBuffers":18568903}},"os":{"loadavg":[0,0,0],"uptime":17535.765},"trace":[{"column":15,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\express\\lib\\router\\route.js","function":"Route.<computed> [as post]","line":216,"method":"<computed> [as post]","native":false},{"column":19,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\express\\lib\\router\\index.js","function":"Function.proto.<computed> [as post]","line":521,"method":"<computed> [as post]","native":false},{"column":8,"file":"C:\\Smt\\jayJulianpayne\\src\\app\\modules\\reaction\\reaction.route.ts","function":null,"line":28,"method":null,"native":false},{"column":14,"file":"node:internal/modules/cjs/loader","function":null,"line":1730,"method":null,"native":false},{"column":25,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\source-map-support\\source-map-support.js","function":"Module._compile","line":568,"method":"_compile","native":false},{"column":33,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-46911595972600484.js","function":"Module.m._compile","line":69,"method":"_compile","native":false},{"column":10,"file":"node:internal/modules/cjs/loader","function":null,"line":1895,"method":null,"native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-46911595972600484.js","function":"require.extensions..jsx.require.extensions..js","line":114,"method":".js","native":false},{"column":20,"file":"C:\\Users\\AZAD\\AppData\\Local\\Temp\\ts-node-dev-hook-46911595972600484.js","function":"require.extensions.<computed>","line":71,"method":"<computed>","native":false},{"column":13,"file":"C:\\Smt\\jayJulianpayne\\node_modules\\ts-node-dev\\lib\\hook.js","function":"Object.nodeDevHook [as .ts]","line":63,"method":"ts]","native":false}]}
+Error: Route.post() requires a callback function but got a [object Undefined]
+    at Route.<computed> [as post] (C:\Smt\jayJulianpayne\node_modules\express\lib\router\route.js:216:15)
+    at Function.proto.<computed> [as post] (C:\Smt\jayJulianpayne\node_modules\express\lib\router\index.js:521:19)
+    at Object.<anonymous> (C:\Smt\jayJulianpayne\src\app\modules\reaction\reaction.route.ts:28:8)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1730:14)
+    at Module._compile (C:\Smt\jayJulianpayne\node_modules\source-map-support\source-map-support.js:568:25)
+    at Module.m._compile (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-46911595972600484.js:69:33)
+    at node:internal/modules/cjs/loader:1895:10
+    at require.extensions..jsx.require.extensions..js (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-46911595972600484.js:114:20)
+    at require.extensions.<computed> (C:\Users\AZAD\AppData\Local\Temp\ts-node-dev-hook-46911595972600484.js:71:20)
+    at Object.nodeDevHook [as .ts] (C:\Smt\jayJulianpayne\node_modules\ts-node-dev\lib\hook.js:63:13)

@@ -298,8 +298,8 @@ const getAllStorys = async (query: any, userId?: string) => {
   // Determine orderBy based on sortBy parameter
   let orderBy: any = { createdAt: "desc" }; // Default: newest first
   
-  if (sortBy === "oldest") {
-    orderBy = { createdAt: "asc" };
+  if (sortBy === "newest") {
+    orderBy = { createdAt: "desc" };
   } else if (sortBy === "mostLiked") {
     orderBy = { likes: "desc" };
   } else if (sortBy === "mostCommented") {

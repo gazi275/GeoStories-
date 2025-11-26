@@ -35,75 +35,28 @@ const removeStoryReaction = catchAsync(async (req, res) => {
   });
 });
 
-const reactToComment = catchAsync(async (req, res) => {
+const toggleCommentReaction = catchAsync(async (req, res) => {
   const { id: userId } = req.user;
-  const { commentId, type } = req.body;
+  const { commentId, replyId } = req.body;
 
-  const reaction = await ReactionServices.createOrUpdateCommentReaction(
+  const result = await ReactionServices.toggleCommentReaction(
     userId,
     commentId,
-    type
+    replyId
   );
 
-  sendResponse(res, {
-    statusCode: StatusCodes.OK,
-    success: true,
-    message: "Reacted to comment successfully",
-    data: reaction,
-  });
-});
-
-const removeCommentReaction = catchAsync(async (req, res) => {
-  const { id: userId } = req.user;
-  const { commentId } = req.body;
-
-  const result = await ReactionServices.removeCommentReaction(userId, commentId);
+  const message = result?.message ?? "Comment reaction toggled successfully";
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
     success: true,
-    message: "Reaction removed successfully",
-    data: result,
-  });
-});
-
-const reactToReply = catchAsync(async (req, res) => {
-  const { id: userId } = req.user;
-  const { replyId, type } = req.body;
-
-  const reaction = await ReactionServices.createOrUpdateReplyReaction(
-    userId,
-    replyId,
-    type
-  );
-
-  sendResponse(res, {
-    statusCode: StatusCodes.OK,
-    success: true,
-    message: "Reacted to reply successfully",
-    data: reaction,
-  });
-});
-
-const removeReplyReaction = catchAsync(async (req, res) => {
-  const { id: userId } = req.user;
-  const { replyId } = req.body;
-
-  const result = await ReactionServices.removeReplyReaction(userId, replyId);
-
-  sendResponse(res, {
-    statusCode: StatusCodes.OK,
-    success: true,
-    message: "Reaction removed successfully",
-    data: result,
+    message,
+    data: result ?? null,
   });
 });
 
 export const ReactionControllers = {
   reactToStory,
   removeStoryReaction,
-  reactToComment,
-  removeCommentReaction,
-  reactToReply,
-  removeReplyReaction,
+  toggleCommentReaction,
 };
