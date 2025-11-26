@@ -593,6 +593,8 @@ const getSingleStory = async (id: string, userId?: string) => {
 
   let distance = null;
   let isFollowing = false;
+  let isReacted = false;
+  let isReported = false;
 
   if (userId) {
     const currentUser = await prisma.user.findUnique({
@@ -621,6 +623,24 @@ const getSingleStory = async (id: string, userId?: string) => {
         story.userId
       );
     }
+
+    // Check if user has reacted to this story
+    const userReaction = await prisma.reaction.findFirst({
+      where: {
+        storyId: id,
+        userId: userId,
+      },
+    });
+    isReacted = !!userReaction;
+
+    // Check if user has reported this story
+    const userReport = await prisma.storyReport.findFirst({
+      where: {
+        storyId: id,
+        userId: userId,
+      },
+    });
+    isReported = !!userReport;
   }
 
   const reactionsByType = story.reactions.reduce((acc: any, reaction) => {
@@ -696,6 +716,8 @@ const getSingleStory = async (id: string, userId?: string) => {
     timeAgo: timeAgo(story.createdAt),
     distance,
     isFollowing,
+    isReacted,
+    isReported,
     createdAt: story.createdAt,
     updatedAt: story.updatedAt,
     imageDescription: story.imageDescription
