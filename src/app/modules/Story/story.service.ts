@@ -472,16 +472,34 @@ const getAllStorys = async (query: any, userId?: string) => {
   let sortedStories = [...enrichedStories];
   
   if (sortBy === "topRated") {
-    // Sort by like percentage (highest first)
-    sortedStories.sort((a, b) => b.rating.likePercentage - a.rating.likePercentage);
+    // Sort by like percentage (highest first), then by total ratings
+    sortedStories.sort((a, b) => {
+      if (b.rating.likePercentage !== a.rating.likePercentage) {
+        return b.rating.likePercentage - a.rating.likePercentage;
+      }
+      return b.rating.totalRatings - a.rating.totalRatings;
+    });
   } else if (sortBy === "trending") {
-    // Sort by average reaction score (highest first)
-    sortedStories.sort((a, b) => b.reactionStats.averageScore - a.reactionStats.averageScore);
+    // Calculate trending score: (reactions * 3) + (comments * 2) + recency bonus
+    const now = new Date().getTime();
+    sortedStories.sort((a, b) => {
+      // Recency: stories within last 24h get bonus points
+      const aDaysOld = (now - new Date(a.createdAt).getTime()) / (1000 * 60 * 60 * 24);
+      const bDaysOld = (now - new Date(b.createdAt).getTime()) / (1000 * 60 * 60 * 24);
+      const aRecencyBonus = aDaysOld <= 1 ? 10 : aDaysOld <= 7 ? 5 : 0;
+      const bRecencyBonus = bDaysOld <= 1 ? 10 : bDaysOld <= 7 ? 5 : 0;
+      
+      // Trending score = (reactions * 3) + (comments * 2) + recency bonus
+      const aTrendingScore = (a.totalLikes * 3) + (a.totalComments * 2) + aRecencyBonus;
+      const bTrendingScore = (b.totalLikes * 3) + (b.totalComments * 2) + bRecencyBonus;
+      
+      return bTrendingScore - aTrendingScore;
+    });
   } else if (sortBy === "mostCommented") {
     // Sort by total comments (highest first)
     sortedStories.sort((a, b) => b.totalComments - a.totalComments);
   }
-  // For "newest", "oldest", "mostLiked" - already sorted by database orderBy
+  // For "newest", "mostLiked" - already sorted by database orderBy
 
   return {
     meta: {
@@ -1482,10 +1500,31 @@ const getUserStories = async (userId: string, query: any) => {
   let sortedStories = [...enrichedStories];
   
   if (sortBy === "topRated") {
-    sortedStories.sort((a, b) => b.rating.likePercentage - a.rating.likePercentage);
+    // Sort by like percentage (highest first), then by total ratings
+    sortedStories.sort((a, b) => {
+      if (b.rating.likePercentage !== a.rating.likePercentage) {
+        return b.rating.likePercentage - a.rating.likePercentage;
+      }
+      return b.rating.totalRatings - a.rating.totalRatings;
+    });
   } else if (sortBy === "trending") {
-    sortedStories.sort((a, b) => b.reactionStats.averageScore - a.reactionStats.averageScore);
+    // Calculate trending score: (reactions * 3) + (comments * 2) + recency bonus
+    const now = new Date().getTime();
+    sortedStories.sort((a, b) => {
+      // Recency: stories within last 24h get bonus points
+      const aDaysOld = (now - new Date(a.createdAt).getTime()) / (1000 * 60 * 60 * 24);
+      const bDaysOld = (now - new Date(b.createdAt).getTime()) / (1000 * 60 * 60 * 24);
+      const aRecencyBonus = aDaysOld <= 1 ? 10 : aDaysOld <= 7 ? 5 : 0;
+      const bRecencyBonus = bDaysOld <= 1 ? 10 : bDaysOld <= 7 ? 5 : 0;
+      
+      // Trending score = (reactions * 3) + (comments * 2) + recency bonus
+      const aTrendingScore = (a.totalLikes * 3) + (a.totalComments * 2) + aRecencyBonus;
+      const bTrendingScore = (b.totalLikes * 3) + (b.totalComments * 2) + bRecencyBonus;
+      
+      return bTrendingScore - aTrendingScore;
+    });
   } else if (sortBy === "mostCommented") {
+    // Sort by total comments (highest first)
     sortedStories.sort((a, b) => b.totalComments - a.totalComments);
   }
 
