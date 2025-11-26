@@ -18,8 +18,8 @@ fileUploader.uploadStoryImage,parseBodyMiddleware,
 
 // Authenticated user routes
 router.get("/my/stories", auth(Role.USER), cacheMiddleware(180), StoryControllers.getMyStories); // 3 minutes
-router.post("/save", auth(Role.USER), clearCacheAfterMutation(["cache:*/api/v1/stories/my/saved*"]), StoryControllers.saveStory);
-router.post("/unsave", auth(Role.USER), clearCacheAfterMutation(["cache:*/api/v1/stories/my/saved*"]), StoryControllers.unsaveStory);
+router.post("/save", auth(Role.USER), clearCacheAfterMutation(["cache:*/api/v1/stories/*", "cache:*/api/v1/stories/my/saved*"]), StoryControllers.saveStory);
+router.post("/unsave", auth(Role.USER), clearCacheAfterMutation(["cache:*/api/v1/stories/*", "cache:*/api/v1/stories/my/saved*"]), StoryControllers.unsaveStory);
 router.get(
   "/my/saved",
   auth(Role.USER),

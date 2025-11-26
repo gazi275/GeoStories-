@@ -3,6 +3,47 @@ import logger from "../../utils/logger";
 import { CacheService } from "../../utils/redis";
 
 /**
+ * ========================================
+ * REDIS CACHING STRATEGY
+ * ========================================
+ * 
+ * CACHE PATTERNS:
+ * 
+ * 1. STORIES:
+ *    - GET /api/v1/stories/:id (600s = 10min)
+ *    - GET /api/v1/stories (300s = 5min)
+ *    - CLEAR ON: create, update, delete story | create/update/delete comment | create/delete reaction | save/unsave | report story
+ * 
+ * 2. COMMENTS:
+ *    - GET /api/v1/comments (180s = 3min)
+ *    - GET /api/v1/comments/:id (300s = 5min)
+ *    - CLEAR ON: create, update, delete comment/reply | create/delete comment reaction
+ * 
+ * 3. USERS:
+ *    - GET /api/v1/users/me (300s = 5min)
+ *    - GET /api/v1/users/:id (600s = 10min)
+ *    - CLEAR ON: update user | change password | ban/unban user
+ * 
+ * 4. NOTIFICATIONS:
+ *    - GET /api/v1/notifications (120s = 2min)
+ *    - CLEAR ON: create, update, mark as read notification
+ * 
+ * CACHE INVALIDATION RULES:
+ * - Story mutations clear all story caches using wildcard pattern
+ * - Comment mutations clear both comments and stories caches
+ * - Reaction mutations clear both reactions and related resource caches
+ * - Report mutations clear both report cache and stories caches
+ * - Save/Unsave operations clear stories caches (affects isSaved field in response)
+ * 
+ * WHY THIS STRATEGY:
+ * - Single story API returns comments, reactions, saves data
+ * - When any of these change, story cache must be cleared to show updated data
+ * - Comments API returns replies and reactions
+ * - When replies or reactions change, comment cache must be cleared
+ * - Wildcard patterns ensure all related caches are properly invalidated
+ */
+
+/**
  * Cache middleware for GET requests
  * @param duration - Cache duration in seconds (default: 300 = 5 minutes)
  */
