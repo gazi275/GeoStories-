@@ -5,6 +5,12 @@ import { StatusCodes } from "http-status-codes";
 import Stripe from "stripe";
 import config from "../../../config";
 import { stripe } from "../../../utils/stripe";
+import {
+  createStripeSubscription,
+  cancelStripeSubscription,
+  updateStripeSubscription,
+  getStripeSubscription,
+} from "../../../utils/stripeSubscription";
 
 
 
@@ -245,10 +251,228 @@ const deleteSubscription = async (id: string) => {
   }
 };
 
+// User subscribes to a plan
+const purchaseSubscription = async (
+  userId: string,
+  subscriptionPlanId: string,
+  paymentMethodId: string
+) => {
+  // Check if user already has an active subscription
+  const existingSubscription = await prisma.subscriptionUser.findUnique({
+    where: { userId },
+    include: { subscriptionPlan: true },
+  });
+
+  if (existingSubscription && existingSubscription.subscriptionStatus === "ACTIVE") {
+    throw new ApiError(
+      StatusCodes.BAD_REQUEST,
+      "You already have an active subscription"
+    );
+  }
+
+  // Create Stripe subscription
+  const stripeSubscription = await createStripeSubscription(
+    userId,
+    subscriptionPlanId,
+    paymentMethodId
+  );
+
+  // Check payment status
+  let paymentStatus = "unknown";
+  if (stripeSubscription.latest_invoice) {
+    const latestInvoice = stripeSubscription.latest_invoice as any;
+    if (latestInvoice.payment_intent) {
+      const paymentIntent = typeof latestInvoice.payment_intent === 'string' 
+        ? await stripe.paymentIntents.retrieve(latestInvoice.payment_intent)
+        : latestInvoice.payment_intent;
+      
+      paymentStatus = paymentIntent.status;
+      
+      if (paymentIntent.status !== "succeeded") {
+        throw new ApiError(
+          StatusCodes.PAYMENT_REQUIRED,
+          "Payment failed. Please check your payment method."
+        );
+      }
+    }
+  }
+
+  // Save subscription to database
+  const subscriptionData = stripeSubscription as any;
+  const subscriptionUser = await prisma.subscriptionUser.upsert({
+    where: { userId },
+    create: {
+      userId,
+      subscriptionPlanId,
+      subscriptionId: stripeSubscription.id,
+      paymentMethodId,
+      subscriptionStatus: "ACTIVE",
+      subscriptionStart: new Date((subscriptionData.current_period_start || 0) * 1000),
+      subscriptionEnd: new Date((subscriptionData.current_period_end || 0) * 1000),
+    },
+    update: {
+      subscriptionPlanId,
+      subscriptionId: stripeSubscription.id,
+      paymentMethodId,
+      subscriptionStatus: "ACTIVE",
+      subscriptionStart: new Date((subscriptionData.current_period_start || 0) * 1000),
+      subscriptionEnd: new Date((subscriptionData.current_period_end || 0) * 1000),
+    },
+    include: {
+      subscriptionPlan: true,
+      userDetails: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          image: true,
+        },
+      },
+    },
+  });
+
+  // Update user subscription plan enum
+  await prisma.user.update({
+    where: { id: userId },
+    data: {
+      subscriptionPlan: "PRO", // or based on plan type
+    },
+  });
+
+  return {
+    subscription: subscriptionUser,
+    paymentStatus: paymentStatus,
+    message: "Subscription activated successfully",
+  };
+};
+
+// Get user's active subscription
+const getMySubscription = async (userId: string) => {
+  const subscription = await prisma.subscriptionUser.findUnique({
+    where: { userId },
+    include: {
+      subscriptionPlan: true,
+    },
+  });
+
+  if (!subscription) {
+    return null;
+  }
+
+  // Get latest Stripe subscription status
+  const stripeSubscription = await getStripeSubscription(
+    subscription.subscriptionId
+  );
+
+  return {
+    ...subscription,
+    stripeStatus: stripeSubscription.status,
+    currentPeriodEnd: stripeSubscription.currentPeriodEnd,
+    cancelAtPeriodEnd: stripeSubscription.cancelAtPeriodEnd,
+  };
+};
+
+// Cancel user subscription
+const cancelMySubscription = async (
+  userId: string,
+  cancelAtPeriodEnd: boolean = true
+) => {
+  const subscription = await prisma.subscriptionUser.findUnique({
+    where: { userId },
+  });
+
+  if (!subscription) {
+    throw new ApiError(StatusCodes.NOT_FOUND, "No active subscription found");
+  }
+
+  // Cancel in Stripe
+  await cancelStripeSubscription(
+    subscription.subscriptionId,
+    cancelAtPeriodEnd
+  );
+
+  // Update database
+  const updatedSubscription = await prisma.subscriptionUser.update({
+    where: { userId },
+    data: {
+      subscriptionStatus: cancelAtPeriodEnd ? "ACTIVE" : "CANCELLED",
+    },
+    include: {
+      subscriptionPlan: true,
+    },
+  });
+
+  // Update user subscription plan if canceled immediately
+  if (!cancelAtPeriodEnd) {
+    await prisma.user.update({
+      where: { id: userId },
+      data: {
+        subscriptionPlan: "EXPIRED",
+      },
+    });
+  }
+
+  return {
+    subscription: updatedSubscription,
+    message: cancelAtPeriodEnd
+      ? "Subscription will be canceled at the end of billing period"
+      : "Subscription canceled immediately",
+  };
+};
+
+// Change subscription plan
+const changeSubscriptionPlan = async (
+  userId: string,
+  newSubscriptionPlanId: string
+) => {
+  const currentSubscription = await prisma.subscriptionUser.findUnique({
+    where: { userId },
+    include: { subscriptionPlan: true },
+  });
+
+  if (!currentSubscription) {
+    throw new ApiError(StatusCodes.NOT_FOUND, "No active subscription found");
+  }
+
+  const newPlan = await prisma.subscription.findUnique({
+    where: { id: newSubscriptionPlanId },
+  });
+
+  if (!newPlan) {
+    throw new ApiError(StatusCodes.NOT_FOUND, "New subscription plan not found");
+  }
+
+  // Update in Stripe
+  await updateStripeSubscription(
+    currentSubscription.subscriptionId,
+    newPlan.stripePriceId
+  );
+
+  // Update in database
+  const updatedSubscription = await prisma.subscriptionUser.update({
+    where: { userId },
+    data: {
+      subscriptionPlanId: newSubscriptionPlanId,
+    },
+    include: {
+      subscriptionPlan: true,
+    },
+  });
+
+  return {
+    subscription: updatedSubscription,
+    message: "Subscription plan updated successfully",
+  };
+};
+
 export const SubscriptionServices = {
   createSubscription,
   getAllSubscriptions,
   getSingleSubscription,
   updateSubscription,
   deleteSubscription,
+  purchaseSubscription,
+  getMySubscription,
+  cancelMySubscription,
+  changeSubscriptionPlan,
 };

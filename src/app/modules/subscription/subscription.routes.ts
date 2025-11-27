@@ -42,4 +42,33 @@ router.delete(
   SubscriptionControllers.deleteSubscription
 );
 
+// User subscription routes
+router.post(
+  "/purchase",
+  auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
+  clearCacheAfterMutation(["cache:*/api/v1/subscriptions/my-subscription"]),
+  SubscriptionControllers.purchaseSubscription
+);
+
+router.get(
+  "/my-subscription",
+  auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
+  cacheMiddleware(180), // 3 minutes cache
+  SubscriptionControllers.getMySubscription
+);
+
+router.post(
+  "/cancel",
+  auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
+  clearCacheAfterMutation(["cache:*/api/v1/subscriptions/my-subscription"]),
+  SubscriptionControllers.cancelMySubscription
+);
+
+router.post(
+  "/change-plan",
+  auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
+  clearCacheAfterMutation(["cache:*/api/v1/subscriptions/my-subscription"]),
+  SubscriptionControllers.changeSubscriptionPlan
+);
+
 export const SubscriptionRoutes = router;

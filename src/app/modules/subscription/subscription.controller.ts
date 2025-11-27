@@ -59,10 +59,79 @@ const deleteSubscription = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+// User subscription endpoints
+const purchaseSubscription = catchAsync(async (req: Request, res: Response) => {
+  const userId = req.user.id;
+  const { subscriptionPlanId, paymentMethodId } = req.body;
+  
+  const result = await SubscriptionServices.purchaseSubscription(
+    userId,
+    subscriptionPlanId,
+    paymentMethodId
+  );
+  
+  sendResponse(res, {
+    statusCode: StatusCodes.CREATED,
+    message: result.message,
+    data: result.subscription,
+    success: true,
+  });
+});
+
+const getMySubscription = catchAsync(async (req: Request, res: Response) => {
+  const userId = req.user.id;
+  const result = await SubscriptionServices.getMySubscription(userId);
+  
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    message: result ? "Subscription retrieved successfully" : "No active subscription",
+    data: result,
+    success: true,
+  });
+});
+
+const cancelMySubscription = catchAsync(async (req: Request, res: Response) => {
+  const userId = req.user.id;
+  const { cancelAtPeriodEnd } = req.body;
+  
+  const result = await SubscriptionServices.cancelMySubscription(
+    userId,
+    cancelAtPeriodEnd
+  );
+  
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    message: result.message,
+    data: result.subscription,
+    success: true,
+  });
+});
+
+const changeSubscriptionPlan = catchAsync(async (req: Request, res: Response) => {
+  const userId = req.user.id;
+  const { newSubscriptionPlanId } = req.body;
+  
+  const result = await SubscriptionServices.changeSubscriptionPlan(
+    userId,
+    newSubscriptionPlanId
+  );
+  
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    message: result.message,
+    data: result.subscription,
+    success: true,
+  });
+});
+
 export const SubscriptionControllers = {
   createSubscription,
   getAllSubscriptions,
   getSingleSubscription,
   updateSubscription,
   deleteSubscription,
+  purchaseSubscription,
+  getMySubscription,
+  cancelMySubscription,
+  changeSubscriptionPlan,
 };
