@@ -4926,3 +4926,9 @@ Error: Invalid login: 535-5.7.8 Username and Password not accepted. For more inf
 2025-11-26 15:11:35 [[32minfo[39m]: 📝 Environment: development
 2025-11-26 15:11:35 [[32minfo[39m]: 📚 API Docs: http://localhost:6016/api-docs
 2025-11-26 15:11:35 [[32minfo[39m]: ❤️  Health Check: http://localhost:6016/health
+2025-11-26 15:15:36 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10&sortBy=topRated
+2025-11-26 15:15:44 [[32minfo[39m]: 127.0.0.1 - - [26/Nov/2025:09:15:44 +0000] "GET /api/v1/stories?page=1&limit=10&sortBy=topRated HTTP/1.1" 200 12092 "-" "PostmanRuntime/7.49.1"
+2025-11-26 15:16:31 [[34mdebug[39m]: Cache MISS for key: cache:/api/v1/stories?page=1&limit=10&sortBy=trending
+2025-11-26 15:16:35 [[32minfo[39m]: 127.0.0.1 - - [26/Nov/2025:09:16:35 +0000] "GET /api/v1/stories?page=1&limit=10&sortBy=trending HTTP/1.1" 200 12092 "-" "PostmanRuntime/7.49.1"
+2025-11-26 15:16:41 [[34mdebug[39m]: Cache HIT for key: cache:/api/v1/stories?page=1&limit=10&sortBy=trending
+2025-11-26 15:16:41 [[32minfo[39m]: 127.0.0.1 - - [26/Nov/2025:09:16:41 +0000] "GET /api/v1/stories?page=1&limit=10&sortBy=trending HTTP/1.1" 200 12092 "-" "PostmanRuntime/7.49.1"

@@ -12,7 +12,6 @@ const router = express.Router();
 router.post(
   "/",
   auth(Role.ADMIN, Role.SUPER_ADMIN),
-  validateRequest(SubscriptionValidation.createSubscriptionSchema),
   clearCacheAfterMutation(["cache:*/api/v1/subscriptions*"]),
   SubscriptionControllers.createSubscription
 );
