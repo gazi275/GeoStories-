@@ -734,17 +734,45 @@ const getSingleStory = async (id: string, userId?: string) => {
     totalSaves: story._count.savedBy,
     totalShares: shareCount,
     reactions: reactionsByType,
-    comments: story.comments.map((comment) => ({
-      id: comment.id,
-      content: comment.content,
-      user: comment.user,
-      totalReplies: comment._count.replies,
-      totalReactions: comment._count.commentReactions,
-      replies: comment.replies,
-      reactions: comment.commentReactions,
-      createdAt: comment.createdAt,
-      timeAgo: timeAgo(comment.createdAt),
-    })),
+    comments: story.comments.map((comment) => {
+      // Check if logged in user reacted to this comment
+      const userCommentReaction = userId 
+        ? comment.commentReactions.find(r => r.userId === userId && r.commentId === comment.id)
+        : null;
+
+      return {
+        id: comment.id,
+        content: comment.content,
+        user: comment.user,
+        totalReplies: comment._count.replies,
+        totalReactions: comment._count.commentReactions,
+        isReacted: !!userCommentReaction,
+        replies: comment.replies.map((reply) => {
+          // Check if logged in user reacted to this reply
+          const userReplyReaction = userId
+            ? reply.commentReactions.find(r => r.userId === userId && r.replyId === reply.id)
+            : null;
+
+          return {
+            id: reply.id,
+            commentId: reply.commentId,
+            replyToId: reply.replyToId,
+            userId: reply.userId,
+            content: reply.content,
+            user: reply.user,
+            totalReactions: reply.commentReactions.length,
+            isReacted: !!userReplyReaction,
+            reactions: reply.commentReactions,
+            createdAt: reply.createdAt,
+            updatedAt: reply.updatedAt,
+            timeAgo: timeAgo(reply.createdAt),
+          };
+        }),
+        reactions: comment.commentReactions,
+        createdAt: comment.createdAt,
+        timeAgo: timeAgo(comment.createdAt),
+      };
+    }),
     timeAgo: timeAgo(story.createdAt),
     distance,
     isFollowing,
