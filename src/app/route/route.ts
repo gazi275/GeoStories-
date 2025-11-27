@@ -15,6 +15,7 @@ import { PointsRoutes } from "../modules/points/points.route"
 import { CommentReportRoutes } from "../modules/CommentReport/commentReport.route"
 import { AnalyticsRoutes } from "../modules/analytics/analytics.routes"
 import { SubscriptionRoutes } from "../modules/subscription/subscription.routes"
+import { TagRoutes } from "../modules/tags/tags.routes"
 
 
 const router = Router()
@@ -75,6 +76,10 @@ const routes = [
     {
         path: "/subscriptions",
         component: SubscriptionRoutes
+    },
+    {
+        path: "/tags",
+        component: TagRoutes
     },
 ]
 
