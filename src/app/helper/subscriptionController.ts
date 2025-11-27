@@ -16,7 +16,7 @@ export const startSubscriptionExpiryCron = () => {
           lt: today,
         },
         subscriptionStatus: {
-          not: "active",
+          not: "ACTIVE",
         },
       },
       include: {
