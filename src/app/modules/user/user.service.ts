@@ -183,7 +183,7 @@ const changePasswordIntoDB = async (id: string, payload: any) => {
 };
 
 const updateUserIntoDB = async (id: string, payload: any, image?: any) => {
-  const userImage = await getImageUrl(image);
+  
 
   const findUser = await prisma.user.findUnique({
     where: {
@@ -232,7 +232,8 @@ const updateUserIntoDB = async (id: string, payload: any, image?: any) => {
   const updateData: any = { ...parsedData };
   
   // Only update image if new image is provided
-  if (userImage) {
+  if (image) {
+    const userImage = await getImageUrl(image);
     updateData.image = userImage;
   }
 
