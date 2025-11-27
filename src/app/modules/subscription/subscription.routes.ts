@@ -31,7 +31,6 @@ router.get(
 router.patch(
   "/:id",
   auth(Role.ADMIN, Role.SUPER_ADMIN),
-  validateRequest(SubscriptionValidation.updateSubscriptionSchema),
   clearCacheAfterMutation(["cache:*/api/v1/subscriptions*"]),
   SubscriptionControllers.updateSubscription
 );
