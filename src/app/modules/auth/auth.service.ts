@@ -41,16 +41,27 @@ const logInFromDB = async (payload: {
     );
   }
 
+  // Check if this is the first login
+  const isFirstLogin = findUser.isFirstLogin;
+
+  // Update FCM token and set isFirstLogin to false after first login
+  const updateData: any = {};
   if (payload.fcmToken) {
+    updateData.fcmToken = payload.fcmToken;
+  }
+  if (isFirstLogin) {
+    updateData.isFirstLogin = false;
+  }
+
+  if (Object.keys(updateData).length > 0) {
     await prisma.user.update({
       where: {
         email: payload.email,
       },
-      data: {
-        fcmToken: payload.fcmToken,
-      },
+      data: updateData,
     });
   }
+
   const userInfo = {
     email: findUser.email,
     name: findUser.name,
@@ -58,7 +69,8 @@ const logInFromDB = async (payload: {
     image: findUser.image,
     role: findUser.role,
     status: findUser.status,
-    fcmToken: findUser.fcmToken,
+    fcmToken: payload.fcmToken || findUser.fcmToken,
+    isFirstLogin, // Return the original value (true for first login, false for subsequent)
   };
   const token = jwtHelpers.generateToken(userInfo, { expiresIn: "30d" });
   return { accessToken: token, ...userInfo };

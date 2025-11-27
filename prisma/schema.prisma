@@ -39,6 +39,7 @@ model User {
   subscriptionPlan SubscriptionPlan?
   isVerified       Boolean           @default(false)
   isBanned         Boolean           @default(false)
+  isFirstLogin     Boolean           @default(true)
   points           Int               @default(0)
   level            Int               @default(1)
   badges           String[]          @default([])
