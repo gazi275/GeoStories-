@@ -62,6 +62,14 @@ export const webHookService = catchAsync(async (
         },
       });
 
+      // ✅ Update User.isSubscribed based on subscription status
+      await prisma.user.update({
+        where: { id: subscription.metadata.userId },
+        data: {
+          isSubscribed: subscription.status === 'active',
+        },
+      });
+
       // await prisma.payment.create({
       //   data: {
       //     serviceId: subscription.metadata.userId,
@@ -137,6 +145,12 @@ export const webHookService = catchAsync(async (
           } catch (notifyErr: any) {
             console.error('Failed to create subscription notification:', notifyErr.message || notifyErr);
           }
+
+          // ✅ Update User.isSubscribed to true
+          await prisma.user.update({
+            where: { id: userId },
+            data: { isSubscribed: true },
+          });
         }
       } catch (err: any) {
         console.error('Error handling checkout.session.completed:', err.message || err);
@@ -210,6 +224,12 @@ export const webHookService = catchAsync(async (
             } catch (notifyErr: any) {
               console.error('Failed to create invoice payment notification:', notifyErr.message || notifyErr);
             }
+
+            // ✅ Update User.isSubscribed to true (renewal payment succeeded)
+            await prisma.user.update({
+              where: { id: userId },
+              data: { isSubscribed: true },
+            });
           }
         }
       } catch (err: any) {
@@ -222,6 +242,43 @@ export const webHookService = catchAsync(async (
     case "invoice.payment_failed": {
       const invoice = event.data.object as Stripe.Invoice;
       console.warn("⚠️ Payment failed for invoice:", invoice.id);
+      
+      // Try to resolve user and mark subscription as inactive
+      try {
+        let userId: string | undefined = undefined;
+
+        // Try to get userId from metadata
+        if (invoice.metadata?.userId) {
+          userId = invoice.metadata.userId as string;
+        }
+
+        // If no userId, try customer lookup
+        if (!userId && invoice.customer) {
+          const customerId = invoice.customer as string;
+          const user = await prisma.user.findFirst({ where: { customerId } });
+          if (user) userId = user.id;
+        }
+
+        if (userId) {
+          // ❌ Update User.isSubscribed to false
+          await prisma.user.update({
+            where: { id: userId },
+            data: { isSubscribed: false },
+          });
+
+          // Send notification about failed payment
+          await prisma.notifications.create({
+            data: {
+              receiverId: userId,
+              title: 'Payment failed',
+              body: `Your subscription payment of ${(invoice.amount_due || 0) / 100} ${invoice.currency?.toUpperCase() || ''} failed. Please update your payment method.`,
+            },
+          });
+        }
+      } catch (err: any) {
+        console.error('Error handling invoice.payment_failed:', err.message || err);
+      }
+
       break;
     }
 
