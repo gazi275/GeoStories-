@@ -5,7 +5,8 @@ import { NotificationsRouters } from "../modules/notifications/notification.rout
 
 import { UploadRoutes } from "../modules/upload/upload.route"
 import { userRoutes } from "../modules/user/user.routes"
-import { webhookRouter } from "../modules/webhook/webhook.Routes"
+// ⚠️ Webhook route is registered directly in app.ts (BEFORE express.json middleware)
+// import { webhookRouter } from "../modules/webhook/webhook.Routes"
 import { FollowerRoutes } from "../modules/follower/follower.route"
 import { CommentRoutes } from "../modules/Comment/comment.route"
 import { ReactionRoutes } from "../modules/reaction/reaction.route"
@@ -37,10 +38,11 @@ const routes = [
         component: NotificationsRouters
     },
 
-    {
-        path: "/webhook",
-        component: webhookRouter
-    },
+    // ⚠️ Webhook route removed - registered in app.ts for raw body access
+    // {
+    //     path: "/webhook",
+    //     component: webhookRouter
+    // },
     {
         path: "/followers",
         component: FollowerRoutes
