@@ -22,6 +22,8 @@ const envSchema = z.object({
     // Stripe
     STRIPE_SECRET_KEY: z.string().optional(),
     STRIPE_WEBHOOK_SECRET: z.string().optional(),
+    STRIPE_SUCCESS_URL: z.string().optional(),
+    STRIPE_CANCEL_URL: z.string().optional(),
 
     // Firebase (Optional)
     FIREBASE_PROJECT_ID: z.string().optional(),

@@ -177,6 +177,16 @@ logs/                         # Application logs
    STRIPE_SECRET_KEY=sk_test_...
    STRIPE_WEBHOOK_SECRET=whsec_...
 
+   # Redis (Optional)
+   REDIS_HOST=localhost
+   REDIS_PORT=6379
+   REDIS_PASSWORD=
+
+   # Firebase (Optional)
+   FIREBASE_PROJECT_ID=your-project-id
+   FIREBASE_CLIENT_EMAIL=firebase-adminsdk@...
+   FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+
    # Email (Optional)
    SMTP_HOST=smtp.gmail.com
    SMTP_PORT=587
@@ -233,6 +243,16 @@ logs/                         # Application logs
 - `GET /api/v1/notifications` - Get notifications
 - `POST /api/v1/payments/create` - Create payment
 
+### Subscription APIs (Stripe) 💳
+- `GET /api/v1/subscriptions` - Get available subscription plans
+- `POST /api/v1/subscriptions/checkout-session` - Create Stripe Checkout Session
+- `GET /api/v1/subscriptions/my-subscription` - Check current subscription status
+- `POST /api/v1/subscriptions/cancel` - Cancel subscription
+- `POST /api/v1/subscriptions/change-plan` - Change subscription plan
+- `POST /api/v1/webhook/stripe-webhook` - Stripe webhook endpoint (automatic)
+
+**📚 See [docs/SUBSCRIPTION_QUICK_REFERENCE.md](docs/SUBSCRIPTION_QUICK_REFERENCE.md) for complete subscription flow**
+
 ### Documentation
 - `GET /api-docs` - Swagger UI documentation
 
@@ -244,6 +264,7 @@ A comprehensive Postman collection is available in the `postman/` directory with
 - ✅ **2 environments** (Local & Production)
 - ✅ **Test scripts** for automated testing
 - ✅ **Examples** for all request types
+- ✅ **Stripe subscription flow** included
 
 ### Quick Import
 1. Open Postman
@@ -254,6 +275,45 @@ A comprehensive Postman collection is available in the `postman/` directory with
    - `Production.postman_environment.json`
 
 See [postman/README.md](postman/README.md) for detailed usage instructions.
+
+## 💳 Stripe Subscription System
+
+This project includes a **complete subscription payment system** using Stripe Checkout and Webhooks.
+
+### Documentation
+- 📖 **[Complete Flow Guide](docs/STRIPE_SUBSCRIPTION_FLOW.md)** - Detailed API documentation with examples
+- 🚀 **[Quick Reference](docs/SUBSCRIPTION_QUICK_REFERENCE.md)** - API summary and code snippets
+- 📊 **[Flow Diagram](docs/SUBSCRIPTION_FLOW_DIAGRAM.md)** - Visual flow charts and architecture
+
+### Key Features
+- ✅ Stripe Checkout Session (no sensitive data on your server)
+- ✅ Webhook handling for automatic subscription updates
+- ✅ Recurring billing (automatic monthly/yearly charges)
+- ✅ Subscription management (cancel, change plan)
+- ✅ User notifications on payment events
+- ✅ Test mode support with Stripe CLI
+- ✅ Production-ready implementation
+
+### Quick Start
+```bash
+# 1. Set environment variables
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+
+# 2. Test webhook locally
+stripe listen --forward-to localhost:3000/api/v1/webhook/stripe-webhook
+
+# 3. Create subscription plan (Admin)
+POST /api/v1/subscriptions
+
+# 4. User subscribes
+POST /api/v1/subscriptions/checkout-session
+→ Redirect user to returned Stripe URL
+→ User pays
+→ Webhook automatically updates database
+```
+
+See documentation for complete implementation details.
 
 ## �🛡️ Security Features
 

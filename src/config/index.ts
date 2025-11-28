@@ -31,6 +31,10 @@ const config = {
     // Stripe
     STRIPE_SECRET_KEY: env.STRIPE_SECRET_KEY,
     STRIPE_WEBHOOK_SECRET: env.STRIPE_WEBHOOK_SECRET,
+    
+    // Stripe Checkout Default URLs (for mobile apps)
+    STRIPE_SUCCESS_URL: env.STRIPE_SUCCESS_URL || 'myapp://subscription/success?session_id={CHECKOUT_SESSION_ID}',
+    STRIPE_CANCEL_URL: env.STRIPE_CANCEL_URL || 'myapp://subscription/cancel',
 
     // Firebase
     FIREBASE_PROJECT_ID: env.FIREBASE_PROJECT_ID,
