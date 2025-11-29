@@ -512,6 +512,62 @@ const changeSubscriptionPlan = async (
   };
 };
 
+// Get all subscribed users (Admin only)
+const getAllSubscribedUsers = async (page: number = 1, limit: number = 10, status?: "ACTIVE" | "CANCELLED") => {
+  const skip = (page - 1) * limit;
+
+  // Build where clause
+  const whereClause: any = {};
+  if (status) {
+    whereClause.subscriptionStatus = status;
+  }
+
+  // Get total count
+  const total = await prisma.subscriptionUser.count({ where: whereClause });
+
+  // Get subscribed users with details
+  const subscribedUsers = await prisma.subscriptionUser.findMany({
+    where: whereClause,
+    skip,
+    take: limit,
+    orderBy: {
+      createdAt: "desc",
+    },
+    include: {
+      userDetails: {
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          image: true,
+          subscriptionPlan: true,
+          isSubscribed: true,
+        },
+      },
+      subscriptionPlan: {
+        select: {
+          id: true,
+          name: true,
+          price: true,
+          currency: true,
+          interval: true,
+          description: true,
+        },
+      },
+    },
+  });
+
+  return {
+    data: subscribedUsers,
+    meta: {
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    },
+  };
+};
+
 export const SubscriptionServices = {
   createSubscription,
   getAllSubscriptions,
@@ -541,4 +597,5 @@ export const SubscriptionServices = {
   getMySubscription,
   cancelMySubscription,
   changeSubscriptionPlan,
+  getAllSubscribedUsers,
 };

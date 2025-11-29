@@ -9,6 +9,13 @@ import { cacheMiddleware, clearCacheAfterMutation } from "../../middleware/cache
 const router = express.Router();
 
 // Admin only routes
+router.get(
+  "/subscribed-users",
+  auth(Role.ADMIN, Role.SUPER_ADMIN),
+  cacheMiddleware(180), // 3 minutes cache
+  SubscriptionControllers.getAllSubscribedUsers
+);
+
 router.post(
   "/",
   auth(Role.ADMIN, Role.SUPER_ADMIN),

@@ -152,6 +152,23 @@ const changeSubscriptionPlan = catchAsync(async (req: Request, res: Response) =>
   });
 });
 
+// Admin: Get all subscribed users
+const getAllSubscribedUsers = catchAsync(async (req: Request, res: Response) => {
+  const page = parseInt(req.query.page as string) || 1;
+  const limit = parseInt(req.query.limit as string) || 10;
+  const status = req.query.status as "ACTIVE" | "CANCELLED" | undefined;
+  
+  const result = await SubscriptionServices.getAllSubscribedUsers(page, limit, status);
+  
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    message: "Subscribed users retrieved successfully",
+    data: result.data,
+    success: true,
+    meta: result.meta,
+  });
+});
+
 export const SubscriptionControllers = {
   createSubscription,
   getAllSubscriptions,
@@ -163,4 +180,5 @@ export const SubscriptionControllers = {
   getMySubscription,
   cancelMySubscription,
   changeSubscriptionPlan,
+  getAllSubscribedUsers,
 };
