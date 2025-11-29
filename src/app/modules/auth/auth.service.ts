@@ -191,6 +191,17 @@ const socialLogin = async (payload: {
   });
 
   if (userData) {
+    // Existing user - check if first login
+    const isFirstLogin = userData.status === "PENDING" || !userData.phoneNumber;
+    
+    // Update isFirstLogin to false if it's their first social login
+    if (isFirstLogin) {
+      await prisma.user.update({
+        where: { id: userData.id },
+        data: { isFirstLogin: false },
+      });
+    }
+
     const accessToken = jwtHelpers.generateToken(
       { id: userData.id, email: userData.email, role: userData.role },
       { expiresIn: "24h" }
@@ -198,15 +209,18 @@ const socialLogin = async (payload: {
     return {
       ...userData,
       accessToken,
+      isFirstLogin,
     };
   } else {
+    // New user - create account
     const result = await prisma.user.create({
       data: {
         ...payload,
         password: "12345678",
         status: "ACTIVE",
         isVerified: true,
-        role:Role.USER
+        role: Role.USER,
+        isFirstLogin: true, // First time login
       },
       select: {
         id: true,
@@ -217,6 +231,7 @@ const socialLogin = async (payload: {
         customerId: true,
         status: true,
         connectAccountId: true,
+        isFirstLogin: true,
         createdAt: true,
         updatedAt: true,
       },
