@@ -22,7 +22,26 @@ const app = express();
 app.set("trust proxy", 1);
 
 export const corsOptions = {
-  origin:  ["http://localhost:7200","http://206.162.244.141:6020" ],
+  origin: function (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) {
+    const allowedOrigins = [
+      "http://localhost:7200",
+      "http://206.162.244.141:6020",
+      "https://206.162.244.141:6020", // HTTPS support
+      "http://206.162.244.141", // Without port
+      "https://206.162.244.141", // HTTPS without port
+    ];
+    
+    // Allow requests with no origin (like mobile apps, Postman, curl)
+    if (!origin) return callback(null, true);
+    
+    // Check if origin is allowed
+    if (allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      console.warn(`⚠️ CORS blocked origin: ${origin}`);
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
