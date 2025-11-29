@@ -315,18 +315,18 @@ enum ShareType {
 }
 
 model Subscription {
-  id               String            @id @default(auto()) @map("_id") @db.ObjectId
+  id               String                @id @default(auto()) @map("_id") @db.ObjectId
   name             String
   stripeProductId  String
   stripePriceId    String
   price            Float
-  discount         Float             @default(0)
+  discount         Float                 @default(0)
   description      String
   currency         String
-  interval         String?
-  status           Status            @default(ACTIVE)
-  createdAt        DateTime          @default(now())
-  updatedAt        DateTime          @updatedAt
+  interval         SubscriptionInterval?
+  status           Status                @default(ACTIVE)
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
   SubscriptionUser SubscriptionUser?
 }
 
@@ -396,4 +396,9 @@ enum SubscriptionPlan {
 enum SubscriptionStatus {
   ACTIVE
   CANCELLED
+}
+
+enum SubscriptionInterval {
+  MONTH
+  YEAR
 }
