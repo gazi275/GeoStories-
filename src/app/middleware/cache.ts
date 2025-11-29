@@ -3,6 +3,7 @@ import logger from "../../utils/logger";
 import { CacheService } from "../../utils/redis";
 
 /**
+/**
  * ========================================
  * REDIS CACHING STRATEGY
  * ========================================
@@ -12,7 +13,7 @@ import { CacheService } from "../../utils/redis";
  * 1. STORIES:
  *    - GET /api/v1/stories/:id (600s = 10min)
  *    - GET /api/v1/stories (300s = 5min)
- *    - CLEAR ON: create, update, delete story | create/update/delete comment | create/delete reaction | save/unsave | report story
+ *    - CLEAR ON: create, update, delete story | create/update/delete comment | create/delete reaction | save/unsave | report story | cron job updates
  * 
  * 2. COMMENTS:
  *    - GET /api/v1/comments (180s = 3min)
@@ -22,25 +23,45 @@ import { CacheService } from "../../utils/redis";
  * 3. USERS:
  *    - GET /api/v1/users/me (300s = 5min)
  *    - GET /api/v1/users/:id (600s = 10min)
- *    - CLEAR ON: update user | change password | ban/unban user
+ *    - CLEAR ON: update user | change password | ban/unban user | follow/unfollow | earn points (share, comment, story rating)
  * 
  * 4. NOTIFICATIONS:
  *    - GET /api/v1/notifications (120s = 2min)
  *    - CLEAR ON: create, update, mark as read notification
  * 
+ * 5. POINTS & GAMIFICATION:
+ *    - GET /api/v1/points/stats (60s = 1min) - Real-time feel
+ *    - GET /api/v1/points/stats/:userId (120s = 2min)
+ *    - CLEAR ON: earn points (share, comment, story rating via cron)
+ * 
+ * 6. FOLLOWERS:
+ *    - GET /api/v1/followers/my-followers (120s = 2min)
+ *    - GET /api/v1/followers/my-following (120s = 2min)
+ *    - GET /api/v1/followers/:id/followers (180s = 3min)
+ *    - GET /api/v1/followers/:id/following (180s = 3min)
+ *    - CLEAR ON: follow/unfollow
+ * 
  * CACHE INVALIDATION RULES:
  * - Story mutations clear all story caches using wildcard pattern
- * - Comment mutations clear both comments and stories caches
+ * - Comment mutations clear both comments and stories caches (+ user/points cache when earning points)
  * - Reaction mutations clear both reactions and related resource caches
  * - Report mutations clear both report cache and stories caches
  * - Save/Unsave operations clear stories caches (affects isSaved field in response)
+ * - Follow/Unfollow clear followers + user profile caches (affects follower counts)
+ * - Points earning (share, comment >50 chars, story rating) clear user + points caches for real-time updates
+ * - Cron jobs (premium story updates) clear stories + users + points caches after batch updates
  * 
  * WHY THIS STRATEGY:
  * - Single story API returns comments, reactions, saves data
  * - When any of these change, story cache must be cleared to show updated data
  * - Comments API returns replies and reactions
  * - When replies or reactions change, comment cache must be cleared
+ * - User profile shows points, level, badges, followers count
+ * - When points earned or follow status changes, user cache must be cleared for real-time feel
  * - Wildcard patterns ensure all related caches are properly invalidated
+ * - Short TTL (60-120s) for frequently changing data (points, followers)
+ * - Medium TTL (180-300s) for moderately changing data (comments, user profiles)
+ * - Longer TTL (600s) for rarely changing data (single story view, single user profile)
  */
 
 /**

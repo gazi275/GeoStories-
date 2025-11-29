@@ -12,14 +12,22 @@ const router = express.Router();
 router.post(
   "/follow",
   auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
-  clearCacheAfterMutation(["cache:*/api/v1/followers/*"]),
+  clearCacheAfterMutation([
+    "cache:*/api/v1/followers/*",
+    "cache:*/api/v1/users/me*",
+    "cache:*/api/v1/users/*"
+  ]),
   FollowerControllers.followUser
 );
 
 router.post(
   "/unfollow",
   auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
-  clearCacheAfterMutation(["cache:*/api/v1/followers/*"]),
+  clearCacheAfterMutation([
+    "cache:*/api/v1/followers/*",
+    "cache:*/api/v1/users/me*",
+    "cache:*/api/v1/users/*"
+  ]),
   FollowerControllers.unfollowUser
 );
 

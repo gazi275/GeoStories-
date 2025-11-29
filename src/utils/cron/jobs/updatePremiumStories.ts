@@ -1,6 +1,7 @@
 import { prisma } from "../../prisma";
 import logger from "../../logger";
 import { PointsServices } from "../../../app/modules/points/points.service";
+import { CacheService } from "../../redis";
 
 /**
  * Update stories to premium based on rating percentage
@@ -122,6 +123,16 @@ export async function updatePremiumStories(): Promise<void> {
     logger.info(
       `Premium stories update completed: ${updatedCount} stories updated (${premiumCount} promoted, ${demotedCount} demoted, ${pointsAwarded} points awarded)`
     );
+
+    // Clear relevant caches after updates
+    if (updatedCount > 0) {
+      await Promise.all([
+        CacheService.deletePattern("cache:*/api/v1/stories*"),
+        CacheService.deletePattern("cache:*/api/v1/users/*"),
+        CacheService.deletePattern("cache:*/api/v1/points*"),
+      ]);
+      logger.info("Cache cleared after premium stories update");
+    }
   } catch (error) {
     logger.error("Failed to update premium stories:", error);
     throw error;
