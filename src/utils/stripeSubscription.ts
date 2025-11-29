@@ -289,10 +289,17 @@ export const createStripeCheckoutSession = async (
         quantity: 1,
       },
     ],
-    // Save user info for webhook mapping
+    // Save user info for webhook mapping (session metadata)
     metadata: {
       userId,
       subscriptionPlanId,
+    },
+    // ✅ IMPORTANT: Also add metadata to the subscription itself
+    subscription_data: {
+      metadata: {
+        userId,
+        subscriptionPlanId,
+      },
     },
     success_url: successUrl,
     cancel_url: cancelUrl,

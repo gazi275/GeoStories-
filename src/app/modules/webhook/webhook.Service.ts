@@ -31,14 +31,24 @@ export const webHookService = catchAsync(async (
     case "customer.subscription.deleted": {
       const subscription = event.data.object as Stripe.Subscription;
 
-      if (!subscription.metadata?.userId) {
-        res.status(400).send("Missing userId in metadata");
+      // Try to get userId from metadata first, otherwise lookup by customer
+      let userId = subscription.metadata?.userId as string | undefined;
+
+      if (!userId && subscription.customer) {
+        const customerId = subscription.customer as string;
+        const user = await prisma.user.findFirst({ where: { customerId } });
+        if (user) userId = user.id;
+      }
+
+      if (!userId) {
+        console.warn(`⚠️ Could not resolve userId for subscription ${subscription.id}`);
+        res.status(400).send("Missing userId in metadata and could not resolve from customer");
         return;
       }
 
       // Upsert subscription user info
       await prisma.subscriptionUser.upsert({
-        where: { userId: subscription.metadata.userId },
+        where: { userId },
         update: {
           subscriptionStatus: subscription.status === 'active' ? 'ACTIVE' : 'CANCELLED',
           subscriptionStart: new Date(
@@ -51,7 +61,7 @@ export const webHookService = catchAsync(async (
           subscriptionPlanId: subscription.items?.data[0]?.plan?.id || "",
         },
         create: {
-          userId: subscription.metadata.userId,
+          userId,
           subscriptionStatus: subscription.status === 'active' ? 'ACTIVE' : 'CANCELLED',
           subscriptionStart: new Date(
             subscription.items.data[0].current_period_start * 1000
@@ -64,18 +74,30 @@ export const webHookService = catchAsync(async (
         },
       });
 
-      // ✅ Update User.isSubscribed to false and subscriptionPlan to EXPIRED
-      await prisma.user.update({
-        where: { id: subscription.metadata.userId },
-        data: {
-          isSubscribed: false,
-          subscriptionPlan: "EXPIRED",
-        },
-      });
+      // Update user based on event type
+      if (event.type === "customer.subscription.deleted") {
+        // ✅ Update User.isSubscribed to false and subscriptionPlan to EXPIRED
+        await prisma.user.update({
+          where: { id: userId },
+          data: {
+            isSubscribed: false,
+            subscriptionPlan: "EXPIRED",
+          },
+        });
+      } else if (subscription.status === 'active') {
+        // ✅ Update User.isSubscribed to true and subscriptionPlan to PRO (for created/updated)
+        await prisma.user.update({
+          where: { id: userId },
+          data: {
+            isSubscribed: true,
+            subscriptionPlan: "PRO",
+          },
+        });
+      }
 
       // Clear user and subscription caches
       await CacheService.deletePattern(`cache:*/api/v1/users/me*`);
-      await CacheService.deletePattern(`cache:*/api/v1/users/${subscription.metadata.userId}*`);
+      await CacheService.deletePattern(`cache:*/api/v1/users/${userId}*`);
       await CacheService.deletePattern(`cache:*/api/v1/subscriptions/my-subscription*`);
 
       // await prisma.payment.create({
