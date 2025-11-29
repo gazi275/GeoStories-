@@ -10,6 +10,7 @@ import {
   cancelStripeSubscription,
   updateStripeSubscription,
   getStripeSubscription,
+  createStripeCheckoutSession,
 } from "../../../utils/stripeSubscription";
 
 
@@ -472,6 +473,25 @@ export const SubscriptionServices = {
   updateSubscription,
   deleteSubscription,
   purchaseSubscription,
+  createCheckoutSession: async (
+    userId: string,
+    subscriptionPlanId: string,
+    successUrl?: string,
+    cancelUrl?: string
+  ) => {
+    // Use provided URLs or fallback to config defaults
+    const defaultSuccessUrl = successUrl || config.STRIPE_SUCCESS_URL;
+    const defaultCancelUrl = cancelUrl || config.STRIPE_CANCEL_URL;
+    
+    const session = await createStripeCheckoutSession(
+      userId,
+      subscriptionPlanId,
+      defaultSuccessUrl,
+      defaultCancelUrl
+    );
+
+    return session;
+  },
   getMySubscription,
   cancelMySubscription,
   changeSubscriptionPlan,

@@ -50,6 +50,14 @@ router.post(
   SubscriptionControllers.purchaseSubscription
 );
 
+// Create Checkout Session (recommended flow)
+router.post(
+  "/checkout-session",
+  auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
+  clearCacheAfterMutation(["cache:*/api/v1/subscriptions/my-subscription"]),
+  SubscriptionControllers.createCheckoutSession
+);
+
 router.get(
   "/my-subscription",
   auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),

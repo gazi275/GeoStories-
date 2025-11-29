@@ -224,3 +224,67 @@ export const getStripeSubscription = async (subscriptionId: string) => {
     );
   }
 };
+
+/**
+ * Create a Stripe Checkout Session for a subscription (recommended flow)
+ * Frontend should redirect user to the returned session.url. Webhook will
+ * pick up the subscription events and update the DB (see webhook service).
+ *
+ * @param userId - local user id
+ * @param subscriptionPlanId - id from local `Subscription` table
+ * @param successUrl - where Stripe should redirect after successful checkout
+ * @param cancelUrl - where Stripe should redirect if user cancels
+ */
+export const createStripeCheckoutSession = async (
+  userId: string,
+  subscriptionPlanId: string,
+  successUrl: string,
+  cancelUrl: string
+) => {
+  // Find user and plan
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user) {
+    throw new ApiError(StatusCodes.NOT_FOUND, "User not found");
+  }
+
+  const subscriptionPlan = await prisma.subscription.findUnique({
+    where: { id: subscriptionPlanId },
+  });
+  if (!subscriptionPlan) {
+    throw new ApiError(StatusCodes.NOT_FOUND, "Subscription plan not found");
+  }
+
+  // Create Stripe customer if not exists
+  let customerId = user.customerId;
+  if (!customerId) {
+    const stripeCustomer = await stripe.customers.create({
+      email: user.email,
+      name: user.name || undefined,
+      metadata: { userId },
+    });
+    await prisma.user.update({ where: { id: userId }, data: { customerId: stripeCustomer.id } });
+    customerId = stripeCustomer.id;
+  }
+
+  // Create Checkout Session in subscription mode
+  const session = await stripe.checkout.sessions.create({
+    mode: "subscription",
+    customer: customerId,
+    line_items: [
+      {
+        price: subscriptionPlan.stripePriceId,
+        quantity: 1,
+      },
+    ],
+    // Save user info for webhook mapping
+    metadata: {
+      userId,
+      subscriptionPlanId,
+    },
+    success_url: successUrl,
+    cancel_url: cancelUrl,
+    payment_method_types: ["card"],
+  });
+
+  return session;
+};

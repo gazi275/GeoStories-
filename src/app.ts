@@ -34,7 +34,19 @@ applySecurityMiddleware(app);
 // Request logging with Morgan + Winston
 app.use(morgan("combined", { stream: morganStream }));
 
-// Body parsers
+// ⚠️ IMPORTANT: Webhook route MUST come BEFORE express.json() to get raw body
+// Stripe webhook needs raw body for signature verification
+app.post(
+  "/api/v1/webhook/stripe-webhook",
+  express.raw({ type: "application/json" }),
+  async (req, res, next) => {
+    // Import webhook service dynamically to avoid circular dependency
+    const { webHookService } = await import("./app/modules/webhook/webhook.Service");
+    return webHookService(req, res, next);
+  }
+);
+
+// Body parsers (applied after webhook route)
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(cors(corsOptions));

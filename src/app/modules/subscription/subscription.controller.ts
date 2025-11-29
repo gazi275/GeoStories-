@@ -78,6 +78,34 @@ const purchaseSubscription = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+// Create a Stripe Checkout Session and return URL to frontend
+const createCheckoutSession = catchAsync(async (req: Request, res: Response) => {
+  const userId = req.user.id;
+  const { subscriptionPlanId, successUrl, cancelUrl } = req.body;
+
+  if (!subscriptionPlanId) {
+    return sendResponse(res, {
+      statusCode: StatusCodes.BAD_REQUEST,
+      message: "subscriptionPlanId is required",
+      success: false,
+    });
+  }
+
+  const session = await SubscriptionServices.createCheckoutSession(
+    userId,
+    subscriptionPlanId,
+    successUrl, // Optional - will use default if not provided
+    cancelUrl   // Optional - will use default if not provided
+  );
+
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    message: "Checkout session created",
+    data: { url: (session as any).url, id: (session as any).id },
+    success: true,
+  });
+});
+
 const getMySubscription = catchAsync(async (req: Request, res: Response) => {
   const userId = req.user.id;
   const result = await SubscriptionServices.getMySubscription(userId);
@@ -131,6 +159,7 @@ export const SubscriptionControllers = {
   updateSubscription,
   deleteSubscription,
   purchaseSubscription,
+  createCheckoutSession,
   getMySubscription,
   cancelMySubscription,
   changeSubscriptionPlan,
