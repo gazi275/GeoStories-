@@ -332,11 +332,12 @@ const purchaseSubscription = async (
     },
   });
 
-  // Update user subscription plan enum
+  // Update user subscription plan enum and isSubscribed
   await prisma.user.update({
     where: { id: userId },
     data: {
       subscriptionPlan: "PRO", // or based on plan type
+      isSubscribed: true,
     },
   });
 
@@ -453,6 +454,7 @@ const cancelMySubscription = async (
       where: { id: userId },
       data: {
         subscriptionPlan: "EXPIRED",
+        isSubscribed: false,
       },
     });
   }

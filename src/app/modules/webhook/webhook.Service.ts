@@ -5,6 +5,7 @@ import { prisma } from "../../../utils/prisma";
 import { Request, Response } from "express";
 import catchAsync from "../../../shared/catchAsync";
 import { addEmailJob, addNotificationJob } from "../../../utils/queue";
+import { CacheService } from "../../../utils/redis";
 
 const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
@@ -63,13 +64,19 @@ export const webHookService = catchAsync(async (
         },
       });
 
-      // ✅ Update User.isSubscribed based on subscription status
+      // ✅ Update User.isSubscribed to false and subscriptionPlan to EXPIRED
       await prisma.user.update({
         where: { id: subscription.metadata.userId },
         data: {
-          isSubscribed: subscription.status === 'active',
+          isSubscribed: false,
+          subscriptionPlan: "EXPIRED",
         },
       });
+
+      // Clear user and subscription caches
+      await CacheService.deletePattern(`cache:*/api/v1/users/me*`);
+      await CacheService.deletePattern(`cache:*/api/v1/users/${subscription.metadata.userId}*`);
+      await CacheService.deletePattern(`cache:*/api/v1/subscriptions/my-subscription*`);
 
       // await prisma.payment.create({
       //   data: {
@@ -208,6 +215,11 @@ export const webHookService = catchAsync(async (
               subscriptionPlan: "PRO",
             },
           });
+
+          // Clear user and subscription caches
+          await CacheService.deletePattern(`cache:*/api/v1/users/me*`);
+          await CacheService.deletePattern(`cache:*/api/v1/users/${userId}*`);
+          await CacheService.deletePattern(`cache:*/api/v1/subscriptions/my-subscription*`);
         }
       } catch (err: any) {
         console.error('Error handling checkout.session.completed:', err.message || err);
@@ -287,6 +299,11 @@ export const webHookService = catchAsync(async (
               where: { id: userId },
               data: { isSubscribed: true },
             });
+
+            // Clear user and subscription caches
+            await CacheService.deletePattern(`cache:*/api/v1/users/me*`);
+            await CacheService.deletePattern(`cache:*/api/v1/users/${userId}*`);
+            await CacheService.deletePattern(`cache:*/api/v1/subscriptions/my-subscription*`);
           }
         }
       } catch (err: any) {
@@ -331,6 +348,11 @@ export const webHookService = catchAsync(async (
               body: `Your subscription payment of ${(invoice.amount_due || 0) / 100} ${invoice.currency?.toUpperCase() || ''} failed. Please update your payment method.`,
             },
           });
+
+          // Clear user and subscription caches
+          await CacheService.deletePattern(`cache:*/api/v1/users/me*`);
+          await CacheService.deletePattern(`cache:*/api/v1/users/${userId}*`);
+          await CacheService.deletePattern(`cache:*/api/v1/subscriptions/my-subscription*`);
         }
       } catch (err: any) {
         console.error('Error handling invoice.payment_failed:', err.message || err);

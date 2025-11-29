@@ -45,7 +45,7 @@ import { CacheService } from "../../utils/redis";
  *    - GET /api/v1/subscriptions/my-subscription (180s = 3min)
  *    - GET /api/v1/subscriptions (300s = 5min)
  *    - GET /api/v1/subscriptions/:id (300s = 5min)
- *    - CLEAR ON: purchase, cancel, change-plan, create, update, delete
+ *    - CLEAR ON: purchase, cancel, change-plan, create, update, delete, webhook events (checkout.session.completed, customer.subscription.deleted, invoice.payment_succeeded, invoice.payment_failed)
  * 
  * CACHE INVALIDATION RULES:
  * - Story mutations clear all story caches using wildcard pattern
@@ -55,7 +55,8 @@ import { CacheService } from "../../utils/redis";
  * - Save/Unsave operations clear stories caches (affects isSaved field in response)
  * - Follow/Unfollow clear followers + user profile caches (affects follower counts)
  * - Points earning (share, comment >50 chars, story rating) clear user + points caches for real-time updates
- * - Subscription mutations (purchase, cancel, change-plan) clear subscription + user caches (affects user.subscriptionPlan)
+ * - Subscription mutations (purchase, cancel, change-plan) clear subscription + user caches (affects user.subscriptionPlan, isSubscribed)
+ * - Webhook events (Stripe) automatically clear subscription + user caches for real-time subscription status updates
  * - Cron jobs (premium story updates) clear stories + users + points caches after batch updates
  * 
  * WHY THIS STRATEGY:
