@@ -95,6 +95,9 @@ const getAllUsersFromDB = async (query: any) => {
       isVerified: true,
       createdAt: true,
       updatedAt: true,
+      points: true,
+      level: true,
+      badges: true,
     },
     orderBy: {
       createdAt: 'desc',
