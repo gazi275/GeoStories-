@@ -46,6 +46,28 @@ export const webHookService = catchAsync(async (
         return;
       }
 
+      // Get subscriptionPlanId from metadata (MongoDB ObjectID from local database)
+      // If not in metadata, try to find it by Stripe price ID
+      let subscriptionPlanId = subscription.metadata?.subscriptionPlanId;
+
+      if (!subscriptionPlanId) {
+        // Fallback: lookup by Stripe price ID
+        const stripePriceId = subscription.items?.data?.[0]?.price?.id;
+        if (stripePriceId) {
+          const plan = await prisma.subscription.findFirst({
+            where: { stripePriceId },
+            select: { id: true },
+          });
+          if (plan) subscriptionPlanId = plan.id;
+        }
+      }
+
+      if (!subscriptionPlanId) {
+        console.warn(`⚠️ Could not resolve subscriptionPlanId for subscription ${subscription.id}`);
+        res.status(400).send("Missing subscriptionPlanId in metadata and could not resolve from Stripe price");
+        return;
+      }
+
       // Upsert subscription user info
       await prisma.subscriptionUser.upsert({
         where: { userId },
@@ -58,7 +80,7 @@ export const webHookService = catchAsync(async (
             subscription.items.data[0].current_period_end * 1000
           ),
           subscriptionId: subscription.id,
-          subscriptionPlanId: subscription.items?.data[0]?.plan?.id || "",
+          subscriptionPlanId: subscriptionPlanId,
         },
         create: {
           userId,
@@ -69,7 +91,7 @@ export const webHookService = catchAsync(async (
           subscriptionEnd: new Date(
             subscription.items.data[0].current_period_end * 1000
           ),
-          subscriptionPlanId: subscription.items?.data[0]?.plan?.id || "",
+          subscriptionPlanId: subscriptionPlanId,
           subscriptionId: subscription.id,
         },
       });
@@ -278,6 +300,25 @@ export const webHookService = catchAsync(async (
           const subscriptionObj = stripeSubscription as Stripe.Subscription;
 
           if (userId) {
+            // Get subscriptionPlanId from metadata or lookup by Stripe price ID
+            let subscriptionPlanId = subscriptionObj.metadata?.subscriptionPlanId;
+
+            if (!subscriptionPlanId) {
+              const stripePriceId = subscriptionObj.items?.data?.[0]?.price?.id;
+              if (stripePriceId) {
+                const plan = await prisma.subscription.findFirst({
+                  where: { stripePriceId },
+                  select: { id: true },
+                });
+                if (plan) subscriptionPlanId = plan.id;
+              }
+            }
+
+            if (!subscriptionPlanId) {
+              console.warn(`⚠️ Could not resolve subscriptionPlanId for invoice ${invoice.id}`);
+              break;
+            }
+
             await prisma.subscriptionUser.upsert({
               where: { userId },
               update: (() => {
@@ -287,7 +328,7 @@ export const webHookService = catchAsync(async (
                   subscriptionStart: new Date(((s.items?.data?.[0]?.current_period_start) || 0) * 1000),
                   subscriptionEnd: new Date(((s.items?.data?.[0]?.current_period_end) || 0) * 1000),
                   subscriptionId: subscriptionObj.id,
-                  subscriptionPlanId: s.items?.data?.[0]?.plan?.id || "",
+                  subscriptionPlanId: subscriptionPlanId,
                 };
               })(),
               create: (() => {
@@ -297,7 +338,7 @@ export const webHookService = catchAsync(async (
                   subscriptionStatus: subscriptionObj.status === 'active' ? 'ACTIVE' : 'CANCELLED',
                   subscriptionStart: new Date(((s.items?.data?.[0]?.current_period_start) || 0) * 1000),
                   subscriptionEnd: new Date(((s.items?.data?.[0]?.current_period_end) || 0) * 1000),
-                  subscriptionPlanId: s.items?.data?.[0]?.plan?.id || "",
+                  subscriptionPlanId: subscriptionPlanId,
                   subscriptionId: subscriptionObj.id,
                 };
               })(),
