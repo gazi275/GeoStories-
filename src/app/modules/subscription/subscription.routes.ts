@@ -46,7 +46,11 @@ router.delete(
 router.post(
   "/purchase",
   auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
-  clearCacheAfterMutation(["cache:*/api/v1/subscriptions/my-subscription"]),
+  clearCacheAfterMutation([
+    "cache:*/api/v1/subscriptions/my-subscription",
+    "cache:*/api/v1/users/me*",
+    "cache:*/api/v1/users/*"
+  ]),
   SubscriptionControllers.purchaseSubscription
 );
 
@@ -54,7 +58,11 @@ router.post(
 router.post(
   "/checkout-session",
   auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
-  clearCacheAfterMutation(["cache:*/api/v1/subscriptions/my-subscription"]),
+  clearCacheAfterMutation([
+    "cache:*/api/v1/subscriptions/my-subscription",
+    "cache:*/api/v1/users/me*",
+    "cache:*/api/v1/users/*"
+  ]),
   SubscriptionControllers.createCheckoutSession
 );
 
@@ -68,14 +76,22 @@ router.get(
 router.post(
   "/cancel",
   auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
-  clearCacheAfterMutation(["cache:*/api/v1/subscriptions/my-subscription"]),
+  clearCacheAfterMutation([
+    "cache:*/api/v1/subscriptions/my-subscription",
+    "cache:*/api/v1/users/me*",
+    "cache:*/api/v1/users/*"
+  ]),
   SubscriptionControllers.cancelMySubscription
 );
 
 router.post(
   "/change-plan",
   auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
-  clearCacheAfterMutation(["cache:*/api/v1/subscriptions/my-subscription"]),
+  clearCacheAfterMutation([
+    "cache:*/api/v1/subscriptions/my-subscription",
+    "cache:*/api/v1/users/me*",
+    "cache:*/api/v1/users/*"
+  ]),
   SubscriptionControllers.changeSubscriptionPlan
 );
 

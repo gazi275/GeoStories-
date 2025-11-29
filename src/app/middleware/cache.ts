@@ -41,14 +41,21 @@ import { CacheService } from "../../utils/redis";
  *    - GET /api/v1/followers/:id/following (180s = 3min)
  *    - CLEAR ON: follow/unfollow
  * 
+ * 7. SUBSCRIPTIONS:
+ *    - GET /api/v1/subscriptions/my-subscription (180s = 3min)
+ *    - GET /api/v1/subscriptions (300s = 5min)
+ *    - GET /api/v1/subscriptions/:id (300s = 5min)
+ *    - CLEAR ON: purchase, cancel, change-plan, create, update, delete
+ * 
  * CACHE INVALIDATION RULES:
  * - Story mutations clear all story caches using wildcard pattern
  * - Comment mutations clear both comments and stories caches (+ user/points cache when earning points)
- * - Reaction mutations clear both reactions and related resource caches
+ * - Reaction mutations clear stories + reactions + user caches (affects user.totalLikesGiven stats)
  * - Report mutations clear both report cache and stories caches
  * - Save/Unsave operations clear stories caches (affects isSaved field in response)
  * - Follow/Unfollow clear followers + user profile caches (affects follower counts)
  * - Points earning (share, comment >50 chars, story rating) clear user + points caches for real-time updates
+ * - Subscription mutations (purchase, cancel, change-plan) clear subscription + user caches (affects user.subscriptionPlan)
  * - Cron jobs (premium story updates) clear stories + users + points caches after batch updates
  * 
  * WHY THIS STRATEGY:
@@ -56,11 +63,11 @@ import { CacheService } from "../../utils/redis";
  * - When any of these change, story cache must be cleared to show updated data
  * - Comments API returns replies and reactions
  * - When replies or reactions change, comment cache must be cleared
- * - User profile shows points, level, badges, followers count
- * - When points earned or follow status changes, user cache must be cleared for real-time feel
+ * - User profile shows points, level, badges, followers count, subscriptionPlan, totalLikesGiven
+ * - When points earned, follow status changes, subscription changes, or reactions given, user cache must be cleared for real-time feel
  * - Wildcard patterns ensure all related caches are properly invalidated
  * - Short TTL (60-120s) for frequently changing data (points, followers)
- * - Medium TTL (180-300s) for moderately changing data (comments, user profiles)
+ * - Medium TTL (180-300s) for moderately changing data (comments, user profiles, subscriptions)
  * - Longer TTL (600s) for rarely changing data (single story view, single user profile)
  */
 

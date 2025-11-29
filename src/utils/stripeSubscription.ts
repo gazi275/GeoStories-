@@ -247,6 +247,19 @@ export const createStripeCheckoutSession = async (
     throw new ApiError(StatusCodes.NOT_FOUND, "User not found");
   }
 
+  // Check if user already has an active subscription
+  const existingSubscription = await prisma.subscriptionUser.findUnique({
+    where: { userId },
+    include: { subscriptionPlan: true },
+  });
+
+  if (existingSubscription && existingSubscription.subscriptionStatus === "ACTIVE") {
+    throw new ApiError(
+      StatusCodes.BAD_REQUEST,
+      "You already have an active subscription. Please cancel it before purchasing a new one."
+    );
+  }
+
   const subscriptionPlan = await prisma.subscription.findUnique({
     where: { id: subscriptionPlanId },
   });

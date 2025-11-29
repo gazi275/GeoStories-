@@ -4,6 +4,7 @@ import { stripe } from "../../../config/stripe";
 import { prisma } from "../../../utils/prisma";
 import { Request, Response } from "express";
 import catchAsync from "../../../shared/catchAsync";
+import { addEmailJob, addNotificationJob } from "../../../utils/queue";
 
 const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
@@ -113,8 +114,19 @@ export const webHookService = catchAsync(async (
 
         // If we have a userId, upsert subscriptionUser (same logic as other cases)
         if (userId) {
+          // Check if user already has an active subscription
+          const existingSubscription = await prisma.subscriptionUser.findUnique({
+            where: { userId },
+            include: { subscriptionPlan: true },
+          });
+
+          if (existingSubscription && existingSubscription.subscriptionStatus === "ACTIVE") {
+            console.warn(`User ${userId} already has an active subscription. Skipping checkout session.`);
+            break;
+          }
+
           const s: any = subscriptionObj as any;
-          await prisma.subscriptionUser.upsert({
+          const subscriptionUser = await prisma.subscriptionUser.upsert({
             where: { userId },
             update: {
               subscriptionStatus: subscriptionObj.status === 'active' ? 'ACTIVE' : 'CANCELLED',
@@ -131,25 +143,70 @@ export const webHookService = catchAsync(async (
               subscriptionPlanId: s.items?.data?.[0]?.plan?.id || "",
               subscriptionId: subscriptionObj.id,
             },
+            include: {
+              subscriptionPlan: true,
+              userDetails: {
+                select: {
+                  id: true,
+                  name: true,
+                  email: true,
+                },
+              },
+            },
           });
 
-          // Create a simple notification to the user about successful checkout
-          try {
-            await prisma.notifications.create({
-              data: {
-                receiverId: userId,
-                title: 'Subscription activated',
-                body: `Your subscription is active. Next renewal: ${new Date(((subscriptionObj as any).items?.data?.[0]?.current_period_end || 0) * 1000).toISOString()}`,
-              },
+          // Send email notification
+          const user = subscriptionUser.userDetails;
+          if (user && user.email && subscriptionUser.subscriptionPlan) {
+            await addEmailJob({
+              to: user.email,
+              subject: "🎉 Subscription Activated Successfully!",
+              html: `
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                  <h2 style="color: #4F46E5;">Welcome to Premium!</h2>
+                  <p>Dear ${user.name || "Valued Customer"},</p>
+                  <p>Your subscription to <strong>${subscriptionUser.subscriptionPlan.name}</strong> has been activated successfully!</p>
+                  
+                  <div style="background-color: #F3F4F6; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                    <h3 style="margin-top: 0;">Subscription Details:</h3>
+                    <p><strong>Plan:</strong> ${subscriptionUser.subscriptionPlan.name}</p>
+                    <p><strong>Price:</strong> $${subscriptionUser.subscriptionPlan.price} ${subscriptionUser.subscriptionPlan.currency.toUpperCase()}</p>
+                    <p><strong>Start Date:</strong> ${new Date(subscriptionUser.subscriptionStart).toLocaleDateString()}</p>
+                    <p><strong>Next Billing:</strong> ${new Date(subscriptionUser.subscriptionEnd).toLocaleDateString()}</p>
+                  </div>
+
+                  <p>You now have access to all premium features!</p>
+                  <p>Thank you for subscribing!</p>
+                  
+                  <p style="color: #6B7280; font-size: 12px; margin-top: 30px;">
+                    If you have any questions, please contact our support team.
+                  </p>
+                </div>
+              `,
             });
-          } catch (notifyErr: any) {
-            console.error('Failed to create subscription notification:', notifyErr.message || notifyErr);
           }
 
-          // ✅ Update User.isSubscribed to true
+          // Send in-app notification
+          await addNotificationJob({
+            userId,
+            title: "🎉 Subscription Activated!",
+            body: subscriptionUser.subscriptionPlan 
+              ? `Your ${subscriptionUser.subscriptionPlan.name} subscription is now active. Enjoy premium features!`
+              : "Your subscription is now active. Enjoy premium features!",
+            data: {
+              type: "SUBSCRIPTION_ACTIVATED",
+              subscriptionId: subscriptionUser.id,
+              planName: subscriptionUser.subscriptionPlan?.name,
+            },
+          });
+
+          // ✅ Update User.isSubscribed and subscriptionPlan to true
           await prisma.user.update({
             where: { id: userId },
-            data: { isSubscribed: true },
+            data: { 
+              isSubscribed: true,
+              subscriptionPlan: "PRO",
+            },
           });
         }
       } catch (err: any) {

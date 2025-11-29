@@ -13,8 +13,12 @@ router.post(
   "/story",
   auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
   checkBanned,
-
-  clearCacheAfterMutation(["cache:*/api/v1/stories*", "cache:*/api/v1/reactions*"]),
+  clearCacheAfterMutation([
+    "cache:*/api/v1/stories*",
+    "cache:*/api/v1/reactions*",
+    "cache:*/api/v1/users/me*",
+    "cache:*/api/v1/users/*"
+  ]),
   ReactionControllers.reactToStory
 );
 
@@ -22,8 +26,12 @@ router.delete(
   "/story",
   auth(Role.USER, Role.ADMIN, Role.SUPER_ADMIN),
   checkBanned,
-
-  clearCacheAfterMutation(["cache:*/api/v1/stories*", "cache:*/api/v1/reactions*"]),
+  clearCacheAfterMutation([
+    "cache:*/api/v1/stories*",
+    "cache:*/api/v1/reactions*",
+    "cache:*/api/v1/users/me*",
+    "cache:*/api/v1/users/*"
+  ]),
   ReactionControllers.removeStoryReaction
 );
 
