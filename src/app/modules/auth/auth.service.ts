@@ -185,6 +185,7 @@ const socialLogin = async (payload: {
       customerId: true,
       status: true,
       connectAccountId: true,
+      isFirstLogin: true,
       createdAt: true,
       updatedAt: true,
     },
@@ -192,9 +193,9 @@ const socialLogin = async (payload: {
 
   if (userData) {
     // Existing user - check if first login
-    const isFirstLogin = userData.status === "PENDING" || !userData.phoneNumber;
+    const isFirstLogin = userData.isFirstLogin;
     
-    // Update isFirstLogin to false if it's their first social login
+    // Update isFirstLogin to false after first social login
     if (isFirstLogin) {
       await prisma.user.update({
         where: { id: userData.id },
@@ -209,7 +210,7 @@ const socialLogin = async (payload: {
     return {
       ...userData,
       accessToken,
-      isFirstLogin,
+      isFirstLogin, // Return true for first login, false for subsequent logins
     };
   } else {
     // New user - create account
