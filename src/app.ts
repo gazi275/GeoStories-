@@ -22,7 +22,7 @@ const app = express();
 app.set("trust proxy", 1);
 
 export const corsOptions = {
-  origin:  ["http://localhost:7200", ],
+  origin:  ["http://localhost:7200","http://206.162.244.141:6020" ],
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
